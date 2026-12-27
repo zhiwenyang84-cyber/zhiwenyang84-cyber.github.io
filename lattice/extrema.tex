@@ -1,0 +1,259 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice for references.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,caption,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\tablename}{Table}
+\renewcommand{\proofname}{Proof}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Lattice point extrema in rotating rectangles}\fancyhead[R]{\small Zhiwen Yang}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lattice point extrema in rotating rectangles of widths one to four},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers}}
+\title{\bfseries\LARGE Lattice point extrema in rotating rectangles of widths one to four}
+\author{Zhiwen Yang}
+\date{\small Preprint, 27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the least and greatest numbers of lattice points inside a freely placed $n\times h$ rectangle for integral $n\ge h$ and $1\le h\le 4$, subject to a lattice-free boundary. At width three the directions $(2,1)$ and $(1,1)$ always attain the two respective extrema. At width four the diagonal gives the minimum, while the maximum exceeds the diagonal count by one precisely at the lengths determined by $r^{2}-2n^{2}=1$. The proof for widths three and four combines exact finite enumeration with estimates on long strips. We give the complete decision procedure and separate the finite checks from the uniform estimates.
+\par\medskip\noindent\textbf{Keywords. }lattice points, rotating rectangles, Pell equation, exact enumeration
+\par\noindent\textbf{MSC 2020. }11H06, 11P21, 52C05
+\end{abstract}
+
+\section{Introduction and statement of results}
+
+Let $m(n,h)$ and $M(n,h)$ be the extrema over translations and rotations of an $n\times h$ rectangle in the plane. We count points of $\mathbb{Z} ^{2}$ in its interior and require that the boundary contain none. These are the placement rules in Pfoertner's two tables \cite{r1,r2}. In particular the minimum can change if one permits boundary points and then discards them. We seek formulas valid at every integer length, including the isolated cases when a small rotation improves on a rational direction.
+\begin{theorem}
+For positive integers $n\ge h$, put $k=\lfloor n\sqrt{2}\rfloor$, $r=k+1$, $P=\lfloor n\sqrt{5}\rfloor$ and $R=P+1$. Let $e$ be one if $R^{2}-5n^{2}=1$ or $n\in \{3,7,8,12\}$, and zero otherwise. Let $b$ be one if $r^{2}-2n^{2}=1$ and zero otherwise. Then the extrema are as follows.
+\end{theorem}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Exact extrema by width}
+\begin{tabular}{@{}ccc@{}}\toprule
+$h$ & $m(n,h)$ & $M(n,h)$ \\ \midrule
+1 & $\lfloor n/\sqrt{2}\rfloor$ & $r$ \\
+2 & $k$ & $R+e$ \\
+3 & $P+\lfloor P/5\rfloor$ & $\lceil 5r/2\rceil$ \\
+4 & $\lfloor 5k/2\rfloor$ & $3r+b$ \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+The earlier note \cite{r4} treated the first two rows. The last two rows extend that classification. For example, $M(12,4)=52$ although a diagonal placement gives at most 51. At width three no analogous correction occurs. Sections 2 and 3 give hand proofs for widths one and two. The last two rows use the finite lemma in Section 4 and the estimates in Sections 5 and 6.
+
+By symmetry the long side has unit direction $(c,s)=(\cos  \theta ,\sin  \theta )$ with $0\le \theta \le \pi /4$. Every admissible placement is stable under a small perturbation. Only finitely many lattice points are near the rectangle. We may therefore avoid critical angles and lattice points on the auxiliary cuts used below.
+
+\section{Projections and the first three bounds}
+
+For a primitive reference direction $(a,b)$ put $D=a^{2}+b^{2}$, $X=ax+by$, $Y=ay-bx$. These coordinates scale lengths by $\sqrt{D}$. If the angular offset has tangent $t$, the unnormalized coordinates along and across the rectangle are
+\begin{equation}
+  U=X+tY,\qquad V=Y-tX,\qquad \lambda =\sqrt{D(1+t^{2})}.
+\end{equation}
+
+The permissible spans are strictly less than $n\lambda$ and $h\lambda$. For $(1,1)$ the image lattice is $Y\equiv X$ modulo 2. For $(2,1)$ it is $Y\equiv 2X$ modulo 5. We can also reverse $Y$ if we reverse $t$ and the congruence accordingly. At $t=0$ the rows and columns selected by translation are consecutive integers. In $p$ consecutive rows and $q$ consecutive columns the parity condition gives a minimum of $\lfloor pq/2\rfloor$ and a maximum of $\lceil pq/2\rceil$. At slope $1/2$, five rows give one point per column. A sixth adds one point every fifth column. Thus the stated baselines for widths three and four are attainable.
+
+\subsection{Strips of unit width}
+
+Extend the long sides to an infinite strip. Let $z$ be the transverse distance of a point from the lower edge. For width one move east if $z>s$, north if $z<1-c$, and northeast otherwise. In the last case $1-s\le z+c-s\le c$. The point stays in the strip and advances by at most $c+s\le \sqrt{2}$. There are points arbitrarily far in both directions since each vertical section has length $1/c>1$ for a generic angle. Starting at the last projected point before the left edge gives at least $\lfloor n/\sqrt{2}\rfloor$ points inside.
+
+Distinct points in a unit strip have distinct $x+y$ since $(1,-1)$ has transverse projection of magnitude $c+s\ge 1$. The squared distance between extreme points is an integer below $n^{2}+1$. Their sums therefore differ by at most $n\sqrt{2}$. This proves the upper bound $r$. At the diagonal a unit strip can select either one or two rows. The spacings in projection are $\sqrt{2}$ and $1/\sqrt{2}$, attaining both bounds.
+
+\subsection{The minimum at width two}
+
+A piece of length $c+s$ contains two points by splitting the strip into unit strips. A piece of length $c$ contains one point since the east step works when $z>s$ and otherwise the north step works. Writing $k=2j+d$ with $d\in \{0,1\}$, we can fit $j$ pieces of the first kind and $d$ of the second because
+\begin{equation}
+  j(c+s)+dc \le  \sqrt{(j+d)^{2}+j^{2}} = \sqrt{\lceil k^{2}/2\rceil } \le  n.
+\end{equation}
+
+The diagonal with two rows gives equality.
+
+\section{The exceptional lengths at width two}
+
+Use $(2,1)$ coordinates. Two points in one column would differ by a nonzero multiple of $(-1,2)$, with transverse separation at least $s+2c\ge 2$. If the extreme columns differ by $d$ and their ordinates by $q$, the integer squared distance in the original coordinates gives
+\begin{equation}
+  d^{2}+q^{2} \le  5n^{2}+15,\qquad q\equiv 2d\quad (\mathrm{mod}\,  5).
+\end{equation}
+
+Since $(R+1)^{2}>5n^{2}+15$ for $n\ge 3$ and directly for $n=2$, an improvement over the five-row count $R$ requires precisely the columns $0,\ldots ,R$ after translation. Denote their ordinates by $Y_{i}$, with $Y_{0}=0$ and $Y_{R}=q$. Put $\Delta =R^{2}-5n^{2}$.
+
+\subsection{Constructions}
+
+When $\Delta =1$, take $Y_{i}$ to be the representative of $2i$ modulo 5 in $[-2,2]$. Then $q=\pm 2$. Set $t=-q/(6R)$. The span in $V$ is at most $4+1/3<2\sqrt{5}$. Since $4|t|<1$, the longitudinal coordinates increase strictly. Their span is $R-2/(3R)<\sqrt{R^{2}-1}=n\sqrt{5}$. Both bounds are strict. The lengths are the positive terms of the recurrence $0,4,72,1292,\ldots$ with $n_{j+2}=18n_{j+1}-n_{j}$, obtained from powers of $9+4\sqrt{5}$ \cite{r3}.
+
+Four short constructions are listed below. Use $X,Y$ in the indicated direction and take all lattice points in the inclusive ranges. Each span is strictly smaller than the corresponding scaled side. The counts follow from $bX+aY\equiv 0$ modulo $D$ with $b$ invertible.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Four exceptional placements at width two}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$n$ & $(a,b)$ & $X$ & $Y$ & $R+1$ \\ \midrule
+3 & $(1,1)$ & $0,\ldots ,4$ & $0,\ldots ,2$ & 8 \\
+7 & $(3,1)$ & $0,\ldots ,22$ & $0,\ldots ,6$ & 17 \\
+8 & $(3,1)$ & $0,\ldots ,25$ & $0,\ldots ,6$ & 19 \\
+12 & $(3,2)$ & $0,\ldots ,43$ & $6,\ldots ,13$ & 28 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+For $2\le n\le 20$ the values of $\Delta$ in order are
+\begin{equation}
+  5,4,1,19,16,11,4,36,29,20,9,55,44,31,16,76,61,44,25.
+\end{equation}
+
+The bound $\Delta +q^{2}\le 15$ leaves only $n=2$ beyond the constructions. Here $R=5$ forces $q=0$, so the original endpoints differ by $(2,1)$ and their longitudinal projection is at least two.
+
+\subsection{Exclusion of further exceptions}
+
+Suppose $n\ge 21$, $\Delta \ne 1$ and $R+1$ points fit. We have $R\ge 47$ and $\Delta +q^{2}\in \{5,10,15\}$. Since $\Delta \equiv R^{2}-n^{2}$ modulo 4, $\Delta \ne 6$. Inspection of $|q|\le 3$ gives $|q|\le 2$ and $\sqrt{\Delta +q^{2}}\ge |q|+1$. Subtracting the squared longitudinal bound from the sum of the two squared projections yields
+\begin{equation}
+  (|q|+1)\sqrt{1+t^{2}}<|q-Rt|<W=2\sqrt{5(1+t^{2})}.
+\end{equation}
+
+Initially $-1/2\le t\le 1/3$ gives $W\le 5$. Hence $1<R|t|<7$, $|t|<1/6$ and $W<4.55$. If $a\equiv 2d$ modulo 5 and $|a-dt|\le 5/12$, then $Y_{i+d}-Y_{i}=a$ whenever both indices occur. Any alternative is at distance at least $5-5/12>W$ from $dt$.
+
+When $|t|\le 1/12$ use $(d,a)=(5,0)$. Five successive rows repeat and span at least four units. Taking opposite extremes in the first and last five columns, in the order that increases the span in $V$, gives $4+(R-8)|t|>4+39/47>W$. Otherwise use $(8,1)$ for positive $t$ and $(7,-1)$ for negative $t$. Put $j=\lfloor R/d\rfloor$. The forced differences imply $Y_{jd}=ja$, whence
+\begin{equation}
+  W>|q-ja-(R-jd)t|\ge j-aq.
+\end{equation}
+
+For $R\ge 56$ this is at least five. For $47\le R<56$ the lengths $21,22,23,24$ have $\Delta =4,80,59,36$. Only $n=21$ remains. Then $R=47$, $q=-1$, and $j-aq$ is six or five. This completes the width-two proof.
+
+\section{An exact finite reduction}
+
+Call an angle near for width three if its offset from slope $1/2$ has tangent of absolute value at most $1/20$. For width four use slope one instead. The complementary angles are called far. The corresponding cuts in the ordinary slope are $18/41,22/39$ and $19/21$, respectively.
+\begin{lemma}
+The formulas of Theorem 1 hold for $3\le n\le 40$ at width three and $4\le n\le 34$ at width four. For far angles the width-three minimum at length 38 is 104. At width four and far angles, the minimum at length 31 is 110 and the maximum at length 29 is 122. Throughout $4\le n\le 34$ the far-angle maximum at width four is at most $3r$.
+\end{lemma}
+\begin{proof}
+We use the critical-angle idea of \cite{r5} with a one-edge sweep and direct root isolation. Fix an angle away from the critical set defined below. Move the rectangle forward along the strip until the first change. At a maximum a point must leave the trailing edge. At a minimum a point must enter the leading edge, which we take to the trailing edge by central reflection. Translate this point to the origin. In true length coordinates count the other points in
+\begin{equation}
+  0<u<n,\qquad z<v<z+h,\qquad -h<z<0.
+\end{equation}
+
+Sweep $z$ through the events $v$ and $v-h$. Take the smallest count directly and add one to the largest count for the anchor. A slight displacement realizes both. The strip lines may be assumed to miss all lattice points, and the existence of a next event follows from the unit-strip argument. Any change of eligibility or event order involves a lattice difference vector of length at most the diagonal. At a tie the two points lie in a common closed rectangle. Rotation by a quarter turn interchanges the two projection tests. Thus it suffices to cut at every root in $[0,1]$ of
+\begin{equation}
+  (x+ys)^{2}=j^{2}(1+s^{2}),\qquad x^{2}+y^{2}\le n^{2}+h^{2},\qquad j\in \{0,n,h\}.
+\end{equation}
+
+Here $s$ denotes slope and $(x,y)$ ranges over nonzero integer pairs. Reduce rational roots and identify other roots by a primitive quadratic with positive leading term and the choice of sign. Use integer square roots to compute $\lfloor Ss\rfloor$ for each root, increasing $S$ until consecutive bins differ by at least two. Between consecutive roots choose the first grid point strictly after the smaller root. A legal placement persists under small changes of angle, including at the added rational cuts.
+
+The file \texttt{verify.mjs} implements this procedure. At sample slope $m/S$ the scaled projections are $Sx+my$ and $Sy-mx$. Strict bounds use $\lfloor \sqrt{j^{2}(S^{2}+m^{2})-1}\rfloor$. The table reports interval counts, with restricted runs counted separately. The first two rows are redundant checks. The code asserts the stated finite comparisons.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Open slope intervals checked by exact enumeration}
+\begin{tabular}{@{}cccc@{}}\toprule
+Width & Lengths & All angles & Far angles \\ \midrule
+1 & 1–80 & 171567 & — \\
+2 & 2–80 & 171893 & — \\
+3 & 3–40 & 21518 & 1237 (38) \\
+4 & 4–34 & 13397 & 12578 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+\end{proof}
+
+\subsection{Eliminating far angles}
+
+At width three, increasing $n$ by 38 raises $P$ by at most 85 and $P+\lfloor P/5\rfloor$ by at most 102. A far-angle piece of length 38 contributes at least 104. At width four a length increase of 31 raises $k$ by at most 44, so the lower target rises by at most 110. An increase of 29 raises $r$ by at least 41, so $3r$ rises by at least 123. Cutting off these pieces and using the lemma proves the far-angle lower bounds by induction, and gives the stronger far-angle upper bound $3r$ at width four. We start the inductions at $n=41$ and $n=35$ respectively.
+
+\section{Lower bounds near the reference directions}
+
+Use $(D,h)=(5,3)$ or $(2,4)$ as in Section 2. Put $L=n\sqrt{D}$, $K=\lfloor L\rfloor$, $\tau =|t|\le 1/20$ and $w=K\tau$. Assume $n\ge 41$ or $n\ge 35$, respectively, so $K\ge 49$. Write $F_{3}(K)=K+\lfloor K/5\rfloor$ and $F_{4}(K)=\lfloor 5K/2\rfloor$. We prove that the count is at least $F_{h}(K)$.
+
+\subsection{Small accumulated drift}
+
+At a fixed $U$ the condition on $V=(1+t^{2})Y-tU$ gives an interval of admissible rows. The intersection of these intervals over the entire longitudinal span has length
+\begin{equation}
+  (h\sqrt{D}-L\tau )/\sqrt{1+\tau ^{2}}.
+\end{equation}
+
+For $h=3$ and $w\le 0.65$ this exceeds six, since $L\tau \le 0.70$. For $h=4$ and $w\le 0.58$ it exceeds five, since $L\tau \le 0.63$. Translate the selected consecutive rows to start at zero. If every point of a periodic projected sequence is at distance at most $n\lambda$ from its $N$th successor, then a generic interval of length $n\lambda$ contains at least $N$ points. Apply this to the point immediately preceding the interval.
+
+At width three write $K=5j+i$, $0\le i\le 4$. In five columns the rows in order are $0,5,2,4,1,3$ for $t\ge 0$ and $5,0,2,4,1,3$ for $t<0$. The first two entries have $X=0$, the rest have $X=1,2,3,4$. Subtracting cyclically shows that the advance over $6j+i$ steps is at most $K+d_{i} \tau$, with the following admissible bounds.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Bounds for the drift correction at width three}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$i$ & 0 & 1 & 2 & 3 & 4 \\ \midrule
+$t\ge 0$ & 0 & 2 & $-1$ & 1 & $-2$ \\
+$t<0$ & 0 & 3 & 1 & $-1$ & 2 \\
+$5n^{2}-K^{2}\ge$ & 5 & 4 & 1 & 1 & 4 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+The last row follows by reduction modulo five. Except for $d_{i}=3$, Cauchy's inequality gives $K+d_{i} \tau \le L\sqrt{1+\tau ^{2}}$. For that entry $6w+9\tau ^{2}\le 3.9225<4$, so even $(K+3\tau )^{2}<L^{2}$. At width four reflect so $t\ge 0$. One period consists of $0,2t,4t,1+t,1+3t$ in $U$, with period two. For $K=2j$ the advance in $5j$ steps is $K$. For $K=2j+1$ the advance in $5j+2$ steps is at most $2j+\max (4t,1-t)\le K$. This proves the small-drift bounds.
+
+\subsection{Counting full columns in blocks}
+
+For the remaining case reflect $Y$ if necessary so $t=\tau$. Let $W=h\sqrt{D(1+\tau ^{2})}$. The overlap of the two long sides projected on $X$ contains at least $m$ consecutive full columns, where
+\begin{equation}
+  m=\lfloor (L-h\sqrt{D} \tau )/\sqrt{1+\tau ^{2}}\rfloor ,\qquad d=K-m<1+h\sqrt{D} \tau +w\tau /2.
+\end{equation}
+
+The estimate uses $1-1/\sqrt{1+\tau ^{2}}\le \tau ^{2}/2$. Group the columns in $J=\lfloor m/D\rfloor$ blocks of $D$. If the first column has vertical interval $(z,z+W)$, all columns of its block share $(z+(D-1)\tau ,z+W)$. Each integer row in this intersection supplies exactly one point by the congruence. There are at least $p=6$ or $5$ such rows, respectively. A remaining column supplies at least one or two points, respectively. This gives $F_{h}(m)$ before any bonus blocks are counted.
+
+A block contributes an additional point whenever its starting value $z$ lies in the following open interval for some integer $l$. The starts form an arithmetic progression of step $D\tau$.
+\begin{equation}
+  l+p+1-W < z < l+1-(D-1)\tau .
+\end{equation}
+
+At widths three and four these good intervals have lengths greater than $0.508$ and $0.606$. The complementary gaps have lengths below $0.3+4\tau$ and $0.344+\tau$ respectively. If $w\le 5$, then $d\le 1$, so we need at most two or three good starts. If there are fewer, successive bad starts are at distance at most $10\tau$ or $6\tau$ respectively. They cannot cross a good interval, so all lie in one gap. Their span is at least $5\tau (J-2)\ge w-15\tau$ or $2\tau (J-3)\ge w-8\tau$. These exceed the gap lengths since $w>0.65$ or $w>0.58$ and $K\ge 49$.
+
+If $w>5$, the total span $T=D\tau (J-1)$ is at least $\tau (m-2D+1)$. Thus $T>0.998w-0.52$ for width three and $T>0.998w-0.215$ for width four. The span contains at least $T-2$ full unit periods, each supplying at least two or six good starts. For width three, $F_{3}(K)-F_{3}(m)\le d+\lceil d/5\rceil <2.604+0.03w$. For width four, $F_{4}(K)-F_{4}(m)\le 2.5d+0.5<3.708+0.0625w$. In either case the good starts more than cover the deficit.
+
+\section{Upper bounds at widths three and four}
+
+\subsection{Width three}
+
+Assume $n\ge 41$. Up to slope $1/2$ use $(2,1)$ and write $t=-u$, $0\le u\le 1/2$. The width $W=3\sqrt{5(1+u^{2})}$ allows at most two points per column. Two adjacent double columns would require span at least $5+\min (2+u,3-u)=7+u\ge W$, by the congruence. Thus for column span $d$ the count is at most $3(d+1)/2+1/2$. Since $d\le \sqrt{5(n^{2}+8)}$, this is below $5n\sqrt{2}/2$ for $n\ge 41$, using $\sqrt{n^{2}+8}\le n+4/n$.
+
+For slopes from $1/2$ to one use $X=x+y$, $Y=x-y$ and $0\le t\le 1/3$. Here $W=3\sqrt{2(1+t^{2})}\le \sqrt{20}$. There are at most three points per column. Adjacent triple columns are impossible since the required transverse span is at least $4+1-t>W$. Hence $r$ consecutive columns give at most $\lceil 5r/2\rceil$. The integral squared distance bound gives $d^{2}\le 2n^{2}+16<(r+1)^{2}$. An improvement therefore needs columns from 0 to $r$.
+
+Let $q$ run over differences of ordinates from the first to last columns. Then $q^{2}\le 16-(r^{2}-2n^{2})\le 15$ and $q\equiv r$ modulo 2. The inner $r-1$ columns contribute at most $\lceil 5(r-1)/2\rceil$. An improvement forces the two end columns to contain at least three points in total if $r$ is even, four if odd. Thus the range of $q$ has length at least two or four respectively. By parity it contains values on both sides of zero, allowing zero itself.
+
+In detail, the pair with $q\ge 0$ has $U$ span at least $r$, so $(rt)^{2}>r^{2}-2n^{2}\ge 1$. The pair with $q\le 0$ gives $rt<W$. Thus $t<\sqrt{20}/58$. The number of triple columns is at least $r/2-1$, by subtracting $2(r+1)$ from the hypothesized count. Their span is at least $r-4$ and their successive gaps at most six, because no two are adjacent. Their centers therefore differ successively by less than $W-4+6t<1$. All centers coincide, and $W>4+(r-4)t>4+1-4/r$, a contradiction.
+
+\subsection{Width four}
+
+Assume $n\ge 35$. It remains to consider $X=x+y$, $Y=x-y$, $0\le t\le 1/20$. Now $W=4\sqrt{2(1+t^{2})}<5.664$ and $d^{2}\le 2n^{2}+30<(r+1)^{2}$. Each column has at most three points. A count above $3r$ requires $r+1$ columns with a total deficit of at most two from three points per column. In each parity class consecutive full columns are at most six apart. Their centers have the same parity and differ by less than $W-4+6t<2$. Thus they coincide within each class. Two adjacent full columns exist, so the two center values differ by one.
+
+The first six and the last six columns each contain full columns of both parities. Taking the higher center early and the lower one late yields $5+(r-10)t<W$. Since $r\ge 50$, $rt<0.83$. Consequently $n\sqrt{2(1+t^{2})}<r$, and every endpoint difference $q=Y_{r}-Y_{0}$ must be negative. The end columns contain at least four points together, so the range of $q$ is at least four. As $rt-q<W<5.664$, the smallest and largest values must be $-5$ and $-1$. There are exactly four end points and the gain is at most one. Now $rt<W-5<0.664$, and the pair with $q=-1$ gives
+\begin{equation}
+  0<r^{2}-2n^{2}<2rt+(rt)^{2}<2.
+\end{equation}
+
+Conversely, when $r^{2}-2n^{2}=1$ take $t=1/(2r)$. In columns 0 through $r$ use the parity-matched rows from $-1$ to 4, deleting row 0 at the left end and row 3 at the right. Since $r$ is odd the end sets are $2,4$ and $-1,1$. The $3r+1$ points have spans $r-t$ and at most $5+rt$. The former is below $\sqrt{(r^{2}-1)(1+t^{2})}$ by squaring, and the latter is below $4\sqrt{2}$. This proves Theorem 1.
+
+\section{Reproducibility and scope}
+
+Run \texttt{node verify.mjs} and compare its standard output with \texttt{results.csv}. The 228 unrestricted and 32 restricted runs cover 392190 open angular intervals. The finite assertions are part of the proof at widths three and four. For widths one and two the computations are consistency checks. The counts for larger widths do not follow by a substitution into Theorem 1.
+
+\section*{Contributions and review status}
+
+Zhiwen Yang initiated the project and requested public release. An OpenAI language model selected the problems, developed the arguments, wrote the text and programs, and ran the reported computations. This preprint has not undergone independent peer review. The literature search was limited and no priority claim is made.
+\begin{thebibliography}{99}\small
+\bibitem{r1} H. Pfoertner. OEIS A354702. Minimum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354702}
+\bibitem{r2} H. Pfoertner. OEIS A354704. Maximum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354704}
+\bibitem{r3} The OEIS Foundation. Pell solutions, A060645 and A023039. \url{https://oeis.org/A060645}
+\bibitem{r4} Z. Yang. Lattice points in thin rectangles and exceptional lengths from Pell's equation. Online research note, v1.1, 2026. \url{https://lattice-rectangle-note.xavier-yang.chatgpt.site/}
+\bibitem{r5} Exact enumeration program linked from OEIS A354702. \url{https://oeis.org/A354702/a354702.py.txt}
+\end{thebibliography}
+\end{document}
