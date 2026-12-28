@@ -1,0 +1,325 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Frequency of one-point corrections}
+\fancyhead[R]{\small Zhiwen Yang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={How often does a slight rotation change a lattice point extremum?},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers},pdfkeywords={lattice points, rotating rectangles, Pell equations, natural density}}
+\title{\bfseries\LARGE How often does a slight rotation change a lattice point extremum?}
+\author{Zhiwen Yang}
+\date{\small Preprint, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an open rectangle of fixed integer width, a small tilt away from the directions that optimize the leading term can change the extremal lattice count by one. We compute the natural densities of widths for which this happens at infinitely many integer lengths. The densities are approximately $5.57465\%$ for the minimum and $32.21637\%$ for the maximum. We classify all widths admitting both phenomena and find their density in closed form, approximately $0.15036\%$. At these widths the two sets of exceptional lengths eventually obey Pell equations of opposite signs and have opposite parities. At every width the two corrections are mutually exclusive at each sufficiently large length.
+\par\medskip\noindent\textbf{Keywords. }lattice points, rotating rectangles, Pell equations, natural density
+\par\noindent\textbf{MSC 2020. }11H06, 11D09, 11K06, 52C05
+\end{abstract}
+\section{Exceptional lengths and the distribution of widths}
+Consider an open $n\times h$ rectangle with positive integer sides $n\ge h$. Allow arbitrary rotations and translations with no point of $\mathbb Z^2$ on the boundary, as in \cite{oeis}. Let $E_-(n,h)$ and $E_+(n,h)$ be the minimum and maximum numbers of lattice points inside. Throughout, $\sigma=-1$ means minimization and $\sigma=+1$ maximization. Write $[z]_\sigma$ for the floor or ceiling, respectively.
+
+By symmetry represent rational directions of the long side by primitive vectors $v=(a,b)$ with $a\ge b\ge0$. For $D=a^2+b^2$ write
+\[
+ q_D^\sigma=[h\sqrt D]_\sigma,\qquad
+ G_D^\sigma=\sigma(q_D^\sigma/\sqrt D-h),\qquad
+ t_\sigma=\max_v G_D^\sigma.
+\]
+At fixed $h$ and $v$, optimizing translation gives $nq_D^\sigma/\sqrt D+O_{h,v}(1)$ points \cite{directions}. Call a direction \emph{leading} for sign $\sigma$ if $G_D^\sigma=t_\sigma$. This set is finite because the diagonal gives a positive gain and every gain is less than $1/\sqrt D$. Let $B_\sigma(n,h)$ be the exact optimum over all translations at all leading directions for that sign.
+
+We ask how often varying the angle improves on this baseline. Put
+\[
+ \begin{gathered} N_h=2^{22}(h+1)^{11},\qquad
+ C_\sigma(h)=\{n\in\N:n\ge N_h,\ E_\sigma(n,h)\ne B_\sigma(n,h)\},\\
+  \mathcal A_\sigma=\{h:|C_\sigma(h)|=\infty\}.\end{gathered}
+\]
+This conservative starting bound comes from the one-point theorem \cite{correction}. The change at every such length is exactly $\sigma$. Although $C_\sigma(h)$ contains at most $O_h(\log X)$ integers up to $X$, the set of widths $\mathcal A_\sigma$ can be quite large. We use natural density $\dens S=\lim_{X\to\infty}|S\cap[1,X]|/X$.
+
+\begin{theorem}\label{th:main}
+For every positive integer width $h$, the sets $C_-(h)$ and $C_+(h)$ are disjoint. Both may be infinite. The width densities exist and satisfy
+\begin{align*}
+ 0.05574653176 &< \dens\mathcal A_- < 0.05574653179,\\
+ 0.32216367055 &< \dens\mathcal A_+ < 0.32216367058,\\
+ 0.00150360582 &< \dens(\mathcal A_-\cap\mathcal A_+) < 0.00150360583.
+\end{align*}
+\end{theorem}
+
+For instance, $h=537$ belongs to both sets. Above the stated bound, the minimum improves exactly when $5n^2-1$ is a square, the maximum exactly when $2n^2+1$ is a square. We prove the disjointness and give the complete two-sided classification in Section~\ref{sec:both}. Section~\ref{sec:joint} evaluates the joint density. Sections~\ref{sec:single} and~\ref{sec:compute} treat the individual densities, including ties among leading directions.
+
+\section{Why the two corrections cannot occur at one length}\label{sec:both}
+\subsection{The endpoint test}
+We recall the precise input from \cite[Theorem 1 and Corollary 1]{correction}. Fix a sign and a leading $v$. Suppress the sign on $q=q_D^\sigma$. Put
+\[
+ k=[n\sqrt D]_\sigma,\quad c_v=\sigma(k^2-Dn^2),\quad F_v=1-\sqrt D\,t_\sigma,\quad
+ \alpha_j=(-ba^{-1}j\bmod D).
+\]
+Here $D$ is nonsquare, $c_v$ is a positive integer, $0<F_v<1$, and residues are in $[0,D)$. In coordinates $(ax+by,ay-bx)$, the row numbers in column $j$ are precisely the integers congruent to $\alpha_j$ modulo $D$. Write
+\[
+ A_j=\#\{0\le i<q:i\in\Z,\ i\equiv\alpha_j\bmod D\},
+ \qquad W_j=\sum_{r=0}^{k-1}A_{j+r}.
+\]
+The translation optimum $B_v$ is the corresponding extreme of $W_j$ over $j\bmod D$. Let $g_v$ be the largest $|\alpha_j-\alpha_{j+k}|$ with $W_j=W_{j+1}=B_v$ and $A_j=A_{j+k}>0$, or zero if no such pair exists. The endpoint test for $n\ge N_h$ states
+\begin{equation}\label{eq:test}
+n\in C_\sigma(h)\ \Longleftrightarrow\
+ \exists v\ \text{leading with}\quad B_v=B_\sigma(n,h),\qquad c_v<2g_v F_v+\sigma F_v^2.
+\end{equation}
+Each successful test has $1\le g_v\le D-1$ and $c_v<2D$.
+
+\subsection{Classification}
+Write $x=t_-$, $y=t_+$, and define
+\[
+ A=1/\sqrt2,\qquad B=\sqrt2-1,\qquad R=A-B,\qquad
+ u_d=\frac{\sqrt{d(d-2)}-(d-2)}{\sqrt d}\quad (d=5,10).
+\]
+Since the two gains at the diagonal add to $A$, we have $x+y\ge A$.
+
+\begin{theorem}\label{th:joint}
+Both sets $C_-(h)$ and $C_+(h)$ are nonempty if and only if, for some $d\in\{5,10\}$,
+\begin{equation}\label{eq:both}
+ x=G_d^-<u_d,\qquad q_d^-\equiv0\pmod d,\qquad
+ y=G_2^+<B,\qquad q_2^+\equiv0\pmod2.
+\end{equation}
+In this case both sets are infinite. For every $n\ge N_h$,
+\[
+ n\in C_-(h)\ \Longleftrightarrow\ dn^2-1\in\mathcal Q,
+ \qquad n\in C_+(h)\ \Longleftrightarrow\ 2n^2+1\in\mathcal Q,
+\]
+where $\mathcal Q=\{j^2:j\in\Z\}$ denotes the integer squares.
+\end{theorem}
+
+\begin{proof}
+Suppose a lower and an upper correction occur, possibly at different lengths. Choose a passing direction for each. For the lower test $D=2$ is impossible because $2F_v-F_v^2<1$. At $D=5$ a lower correction requires $8F_v-F_v^2>1$, hence $x<u_5$. An upper correction at $D=5$ requires
+\[
+ y<(4-\sqrt{10})/\sqrt5.
+\]
+Indeed, if $c_v=1$ then $k\equiv\pm1\pmod5$, and $\alpha_j=2j\bmod 5$ gives $g_v\le3$, forcing $F_v>\sqrt{10}-3$. If $c_v\ge2$ use $g_v\le4$ to obtain $F_v>\sqrt{18}-4>\sqrt{10}-3$.
+
+Both signs cannot lead at $D=5$ since their gains there sum to $1/\sqrt5<A$. After $2,5$ the next nonsquare primitive squared norm is $10$. The bounds
+\[
+ 1/\sqrt{10}<(4-\sqrt{10})/\sqrt5<u_5,\qquad
+ u_5+1/\sqrt{10}<A
+\]
+therefore force the upper passing direction to be the diagonal. Here $c_v<3$ and $c_v=2$ would make $k$ even, hence $g_v=0$. So $c_v=1$, and $g_v=1$ requires two equal column counts, or equivalently even $q_2^+$. The strict test is now $y<B$.
+
+Thus $x>R=0.29289\ldots>1/\sqrt{13}$, leaving only $d=5,10$ for the lower direction. There is no tie for either sign. In fact equal leading coefficients require a rational ratio of square roots since $q_D^\sigma>0$, and hence a common squarefree part. Any additional multiplier for a primitive squared norm would be at least $5$, since neither $4$ nor $9$ divides a primitive sum of two squares. Such a direction cannot reach $x>R$ or $y\ge A-1/\sqrt5$. Each of $2,5,10$ has only one representative in our sector.
+
+In the lower test $F_v<1-R\sqrt d$. For $d=5$ this gives $c_v<3$, and $c_v=2$ is impossible modulo five. For $d=10$ it gives $c_v<2$. Thus $c_v=1$ in both cases. The solutions of $k^2\equiv-1\bmod d$ are $k\equiv\pm w\bmod d$ with $w=\sqrt{d-1}$. Since $\alpha_j=wj\bmod d$, the positive gap must be $1$ or $d-1$. Only the latter can pass. This requires equal nonempty columns at residues $0$ and $d-1$, which is equivalent to $d\mid q_d^-$. Conversely this divisibility makes all columns equal and the gap $d-1$ attainable for either residue of $k$. The remaining inequality $2(d-1)F_v-F_v^2>1$ is exactly $x<u_d$.
+
+Under \eqref{eq:both}, uniqueness follows from the same gain bounds. A positive square root of $dn^2-1$ or $2n^2+1$ automatically uses the required rounding, so the two tests are sufficient. Odd powers of $w+\sqrt d$ and positive powers of $3+2\sqrt2$ give infinitely many solutions for the respective signs. Finally, modulo four the lower equation forces $n$ odd and the upper one forces $n$ even. This also proves disjointness in Theorem~\ref{th:main}.
+\end{proof}
+
+\section{Closed form for the two-sided density}\label{sec:joint}
+We use a refinement of the width distribution in \cite{directions}. Let $\cS$ consist of the squarefree sums of two squares exceeding one. Write $r_j=1/\sqrt j$. For distinct $j\in\cS$, the gains $G_j^-$ have the limiting law of independent uniforms on $[0,r_j]$, and $G_j^+=r_j-G_j^-$. For each selected $j$ one can also prescribe $q_j^\sigma$ modulo an arbitrary fixed integer $L_j\ge1$. This residue is uniform and independent of the gain and of the other indices. Only one sign is prescribed at each index.
+
+Indeed, for any finite list, $1$ and the numbers $\sqrt j/L_j$ are rationally independent by the independence of distinct squarefree radicals. Weyl's criterion \cite{weyl} gives uniform distribution of the vector $(h\sqrt j\bmod L_j)_j$ in the corresponding box. The integer and fractional parts in each coordinate give the assertion. These indices suffice to test the winners. Every primitive nonsquare $D$ is $m^2d$ for some $d\in\cS$, and $G_D^\sigma\le G_d^\sigma$ by rounding. The two-square theorem and the details of this reduction are given in \cite{directions}.
+
+\begin{proposition}\label{prop:formula}
+Set $z_d=u_d-R$ for $d=5,10$. The joint density is $P_5+P_{10}$, where
+\begin{align}
+ P_5&=\frac1{\sqrt{10}}\left(\frac{z_5^2}2-\frac{\sqrt{10}}6(r_{10}-R)^3\right),\label{eq:p5}\\
+ P_{10}&=\frac1{\sqrt{20}}\left((\sqrt5 A-1)\frac{z_{10}^2}2+\frac{\sqrt5}6 z_{10}^3\right).\label{eq:p10}
+\end{align}
+\end{proposition}
+\begin{proof}
+The two selected gains $x=G_d^-$ and $y=G_2^+$ have joint density $\sqrt{2d}$. The two residue conditions contribute a factor $1/(2d)$. Comparison with the other sign at either selected index requires just $x+y>A$, up to a set of measure zero. Thus we integrate with weight $1/\sqrt{2d}$ over
+\[
+ R<x<u_d,\qquad A-x<y<B.
+\]
+Both coordinates exceed $r_{13}$, so there is just one remaining index to check. For $d=5$ we have $y>A-u_5>r_{10}$, and index $10$ contributes $\min(1,\sqrt{10}\,x)$. The integral without this factor is the area $z_5^2/2$. Subtract the loss $\sqrt{10}\int_R^{r_{10}}(x-R)(r_{10}-x)\,dx$ to obtain \eqref{eq:p5}, after applying the weight. For $d=10$ both coordinates lie below $r_5$. The admissible interval for $G_5^-$ is $[r_5-y,x]$, so the remaining factor is $\sqrt5(x+y)-1$. Integrating first in $y$ gives \eqref{eq:p10}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=64cm,y=35cm,shift={(-.29,-.30)}]
+\fill[inkblue!10] (.292893219,.414213562)--(.390410021,.414213562)--(.390410021,.316696760)--cycle;
+\fill[copper!28] (.292893219,.414213562)--(.316227766,.414213562)--(.316227766,.390879015)--cycle;
+\draw[inkblue,line width=.9pt] (.292893219,.414213562)--(.390410021,.414213562)--(.390410021,.316696760)--cycle;
+\draw[copper,dashed] (.316227766,.414213562)--(.316227766,.310);
+\draw[->] (.286,.31)--(.401,.31) node[right]{$x$};
+\draw[->] (.286,.31)--(.286,.43) node[above]{$y$};
+\draw (.286,.414213562) node[left]{$B$}--(.288,.414213562);
+\foreach \v/\t in {.292893219/R,.316227766/r_{10},.390410021/u_5}
+ \draw (\v,.310)--(\v,.307) node[below]{$\t$};
+\node at (.354,.393) {$1$};
+\node[rotate=-28.7] at (.335,.355) {$x+y=A$};
+\node at (.34,.434) {$d=5$};
+\end{scope}
+\begin{scope}[shift={(8.45,0)}]
+\fill[inkblue!10] (.41,4)--(5,4)--(5,.55)--cycle;
+\draw[inkblue,line width=.9pt] (.41,4)--(5,4)--(5,.55)--cycle;
+\draw[->] (.09,.35)--(5.55,.35) node[right]{$x$};
+\draw[->] (.09,.35)--(.09,4.55) node[above]{$y$};
+\draw (.09,4) node[left]{$B$}--(.19,4);
+\draw (.41,.35)--(.41,.245) node[below]{$R$};
+\draw (5,.35)--(5,.245) node[below]{$u_{10}$};
+\node at (3.35,3.34) {$\sqrt5(x+y)-1$};
+\node[rotate=-36.9] at (2.32,2.26) {$x+y=A$};
+\node at (2.75,4.69) {$d=10$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two integration domains, shown at different scales. The remaining comparison has probability $\sqrt{10}\,x$ in the shaded corner at left. In the right panel this probability varies throughout the triangle.}
+\end{figure}
+
+The values are $P_5=0.00150147058\ldots$ and $P_{10}=0.00000213524\ldots$. The program \texttt{dual.py} independently examines the first million widths. It enumerates the primitive leading directions for each width, testing every end residue and every positive $c_v\equiv\sigma k^2\bmod D$ below the strict bound. This gives necessary conditions even without resolving ties or proving that the norm occurs. At every surviving width the two leaders are unique, and all surviving residues are realized by the Pell families in Theorem~\ref{th:joint}. There are $1\,504$ widths with $d=5$, starting at $537$. For $d=10$ the entire list is $116\,214$, $530\,621$, $665\,957$.
+
+\section{A finite calculation for each gain interval}\label{sec:single}
+We now fix a single sign. Write $t=t_\sigma$ and let $d\in\cS$ be its winning squarefree part, unique since distinct squarefree radicals have irrational ratio. Put $Q=q_d^\sigma$. For each primitive $v$ with $D=m^2d$, rounding gives
+\begin{equation}\label{eq:tie}
+v\ \text{is leading}\quad\Longleftrightarrow\quad
+ q_D^\sigma=mQ\quad\Longleftrightarrow\quad t<1/(m\sqrt d).
+\end{equation}
+Fix a cutoff $T>2$. Restrict first to widths with $t>1/\sqrt T$, so all leading squared norms are below $T$. For each possible $d$ partition $(1/\sqrt T,1/\sqrt d)$ at the values $1/(m\sqrt d)$ in \eqref{eq:tie}. In each resulting interval $I=(a_I,b_I)$, the leading list $V$ for this $d$ is constant. The endpoints have zero density. Write
+\[
+ L=\lcm_{v\in V}(m d).
+\]
+
+\subsection{Alignment of the longitudinal counts}
+A small norm $c_v$ at one direction initially only places $n\sqrt d$ near a rational with denominator $m$. The next observation reduces all contributing rationals to integers.
+
+\begin{lemma}\label{lem:align}
+At all sufficiently large widths in the fixed interval and core, every sufficiently large exceptional length satisfies
+\begin{equation}\label{eq:norm}
+ \ell=[n\sqrt d]_\sigma,\qquad
+ 0<c=\sigma(\ell^2-dn^2)<2d,\qquad
+ [n\sqrt D]_\sigma=m\ell\quad(v\in V).
+\end{equation}
+Conversely, if $\ell,n$ are large positive integers satisfying the norm condition in \eqref{eq:norm}, all the indicated roundings follow.
+\end{lemma}
+\begin{proof}
+Take a passing $v$ of multiplier $m$ and set $k=[nm\sqrt d]_\sigma$. Since $c_v<2D$, the rational $k/m$ differs from $n\sqrt d$ by $O_T(1/n)$, on the side specified by $\sigma$. Every period of $D$ columns contains $q_D^\sigma=mQ$ sites. A partial period differs from its mean by at most $D$ because the column counts differ by at most one. Consequently $|B_v-Qk/(md)|\le D$. A leading direction of multiplier one has favorable count at least its mean in the chosen ordering, which is $Q\ell/d$.
+
+If $m\nmid k$, rounding to an integer gives $\sigma(\ell-k/m)\ge1/m$ for all sufficiently large $n$. The latter direction would beat $v$ by at least $Q/(md)-D$, positive at large widths. This contradicts $B_v=B_\sigma$. Thus $k=m\ell$, and dividing $c_v$ by $m^2$ gives \eqref{eq:norm}. Whenever the norm condition holds, $\ell-n\sqrt d$ has sign $\sigma$ and size $O_T(1/n)$. Multiplying by any of the finitely many multipliers preserves the required rounding for large $n$.
+\end{proof}
+
+\subsection{A threshold for each width residue}
+At fixed $Q,\ell$ modulo $L$, the ordering of the $B_v$ and all gaps $g_v$ are determined for large $h$ under \eqref{eq:norm}. To see this, put $r=Q\bmod(md)$, $s=\ell\bmod(md)$. Subtract $\lfloor Q/(md)\rfloor$ points from each column. The remaining word is $\mathbf1_{\alpha_j<mr}$ of period $D$. If $U_v$ is the optimum sum in $ms$ consecutive letters of this word, then
+\begin{equation}\label{eq:window}
+ dB_v-Q\ell=dU_v-rs.
+\end{equation}
+This identity follows by restoring the full periods and the subtracted points. The same window starts are optimal in the two calculations. At large $h$ all original columns are nonempty, so the gap test needs only the residues.
+
+For a residue $s_0\bmod L$ let $c(s_0)$ be the least positive $c<2d$ for which $\ell^2-dn^2=\sigma c$ has a solution in positive integers with $\ell\equiv s_0\bmod L$. Ignore residues with no such solution. One solution yields arbitrarily large solutions in the same residue by multiplying by powers of a norm-one unit congruent to $1$ modulo $L$ in $\Z[\sqrt d]$ \cite{pell}. This unit exists by taking a suitable power, since units modulo $L$ form a finite group.
+
+Fix $Q\equiv r_0\bmod L$. For each retained $s_0$, keep only directions attaining the best value in \eqref{eq:window}, and put $c=c(s_0)$ and $g=g_v$. If $m^2c\ge2g+\sigma$ discard this test. Otherwise define
+\[
+ \tau(v,c,g)=
+ \frac{1+\sigma\bigl(g-\sqrt{g^2+\sigma m^2c}\bigr)}{m\sqrt d}.
+\]
+Let $\tau_{r_0}$ be the largest of these values over directions and residues, or zero for an empty list. Since $F_v=1-m\sqrt d\,t$ and $c_v=m^2c$, the strict test is equivalent to $t<\tau(v,c,g)$. For fixed $s_0$ a larger $c$ can only make it harder to pass. Lemma~\ref{lem:align} and the residue argument therefore prove, apart from finitely many widths in this interval and core,
+\begin{equation}\label{eq:width}
+ h\in\mathcal A_\sigma\quad\Longleftrightarrow\quad t<\tau_{Q\bmod L}.
+\end{equation}
+
+\subsection{The density formula}
+For $j\in\cS$ write $r_j=1/\sqrt j$ as before and set
+\[
+ f_{d,T}(t)=\sqrt d\!
+ \prod_{\substack{j\in\cS,\ j\le T\\j\ne d}}\min(1,t\sqrt j),
+ \qquad H(T)=\prod_{\substack{j\in\cS\\j\le T}}\sqrt{j/T}.
+\]
+For every $d<T$ in $\cS$ and every interval $I$ for that $d$, form the contribution
+\begin{equation}\label{eq:mass}
+ P_\sigma(d,I)=\frac1L\sum_{r_0=0}^{L-1}
+ \int_{a_I}^{\min(b_I,\tau_{r_0})} f_{d,T}(t)\,dt,
+\end{equation}
+with empty intervals contributing zero. Let $S_\sigma(T)$ be the sum of these contributions.
+
+\begin{proposition}\label{prop:truncation}
+Both single-sign densities exist and satisfy
+\[
+ S_\sigma(T)\le\dens\mathcal A_\sigma\le S_\sigma(T)+H(T).
+\]
+\end{proposition}
+\begin{proof}
+For $t>1/\sqrt T$ the other gains to compare are exactly those in the finite product. The joint distribution proved in Section~\ref{sec:joint} and \eqref{eq:width} give \eqref{eq:mass}. Equality cases on interval boundaries or thresholds have zero density. Omitted widths have every gain at most $1/\sqrt T$, an event of density $H(T)$. Thus the upper and lower densities differ by at most $H(T)\le\sqrt{2/T}$ for every $T$. This proves existence and the bound.
+\end{proof}
+
+\section{Numerical enclosures and checks}\label{sec:compute}
+We describe how \texttt{tilt.py} evaluates Proposition~\ref{prop:truncation} with integer and rational arithmetic. Take $T=240$, which retains $46$ squarefree indices. Only $d=2,5$ allow a multiplier above one, namely $5$. Distinct representations at the same squared norm, such as $(8,1)$ and $(7,4)$ at $65$, are tested separately.
+
+To compute $c(s_0)$, choose a unit $\eta=X+Y\sqrt d>1$ of norm $1$ or $-1$ with $X,Y>0$ by continued fractions. Multiplying a solution of absolute norm $c$ by an integral power of $\eta$, possibly negative, we may arrange
+\[
+ \sqrt{c/\eta}\le\ell+n\sqrt d<\sqrt{c\eta}.
+\]
+The conjugate has absolute value at most $\sqrt{c\eta}$, so $|n|\le\sqrt{c\eta/d}<\sqrt{4X+2}$. Enumerate the signed seeds with this bound, $0<|\ell^2-dn^2|<2d$ and $\ell+n\sqrt d>0$. Iterate multiplication by $\eta$ on $(\ell\bmod L,n\bmod L,\operatorname{sgn}(\ell^2-dn^2))$ until the state returns. The map is invertible, so the cycle includes negative powers as well. Each state recurs for arbitrarily large positive coordinates since the conjugate tends to zero in absolute value. Keeping the least absolute norm in every residue and sign is therefore exact.
+
+The code bounds $\sqrt j$ between $\lfloor U\sqrt j\rfloor/U$ and the next grid point with $U=10^{32}$, using integer square roots. It propagates bounds outward through the thresholds. Replacing each square root in $f_{d,T}$ by its lower or upper bound gives bounding functions. Between reciprocal breakpoints these functions are monomials. Integrate each exactly, round the result outward to the same grid, and subtract bounds on the two cumulative integrals in opposite directions.
+\begin{table}[htbp]
+\centering\small
+\caption{Selected contributions in \eqref{eq:mass}, rounded to ten decimal places. The multiplier column gives the largest multiplier on the indicated interval.}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & Multiplier & Minimum & Maximum\\
+\midrule
+ 2 & 1 & 0.0000000000 & 0.0957507096\\
+ 2 & 5 & 0.0000001595 & 0.0000253090\\
+ 5 & 1 & 0.0322951638 & 0.1274459244\\
+ 5 & 5 & 0.0000000111 & 0.0000000286\\
+10 & 1 & 0.0101851345 & 0.0465115222\\
+13 & 1 & 0.0088465496 & 0.0303249289\\
+17 & 1 & 0.0025680987 & 0.0132524202\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The output \texttt{tilt.csv} gives $H(240)<2.2061\cdot10^{-11}$. Before adding this tail, the finite sums satisfy
+\begin{align*}
+ 0.0557465317660 &< S_-(240)<0.0557465317661,\\
+ 0.3221636705514 &< S_+(240)<0.3221636705515.
+\end{align*}
+Together with Proposition~\ref{prop:formula}, this completes the bounds in Theorem~\ref{th:main}. The distinction between the two densities is substantial. The two signs have the same distribution of leading directions \cite{directions}, but the strict tests for the end columns are different. In particular the diagonal alone accounts for nearly ten percentage points of the upper density and contributes nothing on its own to the lower one.
+
+
+\section*{Contributions and review status}
+Zhiwen Yang initiated the project and requested its public release. OpenAI language models identified the questions, developed and checked the arguments, drafted the manuscripts, and wrote and ran the accompanying programs. This preprint has not undergone independent peer review. The literature search was limited, and no claim of priority is made.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{directions} Z. Yang. How often is a direction optimal for lattice points in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/directions.pdf}.
+\bibitem{correction} Z. Yang. A one-point correction for lattice counts in long rectangles and exact extrema at width five. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/correction.pdf}.
+\bibitem{weyl} H. Weyl. \"Uber die Gleichverteilung von Zahlen mod. Eins. \emph{Math. Ann.} \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}.
+\bibitem{pell} E. J. Barbeau. \emph{Pell's Equation}. Problem Books in Mathematics. Springer, New York, 2003. \url{https://doi.org/10.1007/b97610}.
+
+\end{thebibliography}
+\end{document}

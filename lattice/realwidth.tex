@@ -1,0 +1,319 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Exceptional lengths on planar lattices}
+\fancyhead[R]{\small Zhiwen Yang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Exceptional lengths for lattice point extrema in long rectangles},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers},pdfkeywords={geometry of numbers, planar lattices, rotating rectangles, natural density}}
+\title{\bfseries\LARGE Exceptional lengths for lattice point extrema in long rectangles}
+\author{Zhiwen Yang}
+\date{\small Preprint, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed real width on any planar lattice, compare an optimally placed rectangle with the best translation in the directions optimizing the leading term. At all sufficiently large real lengths, changing the direction can improve either count by at most one. The exceptional lengths form half-open intervals at finitely many phases of a common period. Their total length up to $T$ is $C\log T+C_0+O(T^{-1})$, with a finite formula for $C$. For the maximum, $C$ is always positive. Sampling only integer lengths on the square lattice instead gives eventual periodicity or at most logarithmically many exceptions. At width $24.19$ the minimum requires a correction at four lengths out of every five, eventually.
+\par\medskip\noindent\textbf{Keywords. }geometry of numbers, planar lattices, rotating rectangles, natural density
+\par\noindent\textbf{MSC 2020. }11H06, 11P21, 52C05, 11K06
+\end{abstract}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\Lv}{\mathcal V}
+\newcommand{\ph}{\mathcal A}
+\newcommand{\Exc}{\mathcal E}
+\newcommand{\Leb}{\operatorname{meas}}
+\section{The effect of changing direction}
+How much can a slight rotation improve the lattice point count of a long rectangle? On the square lattice with integer side lengths, a one-point improvement may occur at sparse lengths associated with Pell equations \cite{correction}. Real side lengths change the picture. For example, at width $\sqrt2$ the best axial placement holds $2n$ points at each integer length $n$, yet a free placement holds $2n+1$ for every sufficiently large $n$. We derive a formula for the size and location of the exceptional intervals on a general planar lattice and then return to sampling at integer lengths.
+
+\subsection{Reference directions}
+Normalize the lattice $\Lambda\subset\R^2$ to have covolume one by scaling both lengths and lattice together. Fix a real width $h>0$ and vary the real length $x>0$. Count interior lattice points, requiring the boundary to contain none, as in the integer problem \cite{oeis}. Fix $\sigma=1$ for a maximum or $\sigma=-1$ for a minimum. Write $\opt$ for that extremum and $[\,\cdot\,]_\sigma$ for the ceiling or floor, respectively. Write $E(x)$ for the optimum over rotations and translations. For each primitive lattice vector $v$, considered up to sign, put
+\begin{equation}\label{eq:rho}
+ R_v=|v|,\qquad q_v=[hR_v]_\sigma,\qquad
+ \rho=\opt_v q_v/R_v,\qquad
+ \Lv=\{v:q_v/R_v=\rho\}.
+\end{equation}
+At fixed direction $v$, write $B_v(x)$ for the best count by translation alone. Put
+\[
+ B(x)=\opt_{v\in\Lv}B_v(x),\qquad \Exc=\{x\ge h:E(x)\ne B(x)\}.
+\]
+
+We record why these definitions are finite. Some primitive $v$ has $hR_v\notin\Z$. Indeed, for a lattice basis $a,b$ the second differences of $h|a+jb|$ are strictly positive and tend to zero as $j$ tends to infinity, which rules out an integer sequence. Thus $\sigma(\rho-h)>0$, since one can improve the coefficient $h$ and each gain is less than $1/R_v$. Only finitely many vectors can match or beat any fixed positive gain. In particular $\Lv$ is finite and every $v\in\Lv$ has $hR_v\notin\Z$.
+
+Drop the subscript $v$ locally and choose a lattice basis $v,w$ with $\det(v,w)=1$. In scaled orthogonal coordinates the lattice has the form
+\begin{equation}\label{eq:xy}
+ X=v\cdot p,\qquad Y=\det(v,p),\qquad
+ (X,Y)=(di+\beta j,j),\quad i,j\in\Z,\quad d=R^2,\quad\beta=v\cdot w.
+\end{equation}
+In these coordinates the width and length are $hR$ and $xR$. At the exact direction, a generic translation selects $q$ or the other adjacent number of rows. A small perturbation removes any alignment with the extended sides without changing the count. By inclusion the optimum uses $q$ consecutive rows, and a lattice translation puts them at $0,\ldots,q-1$. Each row has spacing $d$, so $B_v(x)=qx/R+O(q)$. If $\rho=0$ the minimum is identically zero by taking an empty strip. Henceforth suppose $\rho>0$.
+
+\subsection{Main theorem}
+All the winning directions have commensurable lengths $R_v=q_v/\rho$. Define the common period
+\begin{equation}\label{eq:P}
+ P=\frac{\lcm_{v\in\Lv} q_v}{\rho}.
+\end{equation}
+Each row acquires $P/R_v$ new sites when the length increases by $P$, so $B_v(x+P)=B_v(x)+\rho P$ for $v\in\Lv$, and likewise for $B$.
+
+\begin{theorem}\label{th:main}
+For all sufficiently large real $x$,
+\[
+ E(x)=B(x)+\sigma\mathbf 1_{\Exc}(x).
+\]
+There are finitely many phases $a\in\ph\subset(0,P]$ with positive weights $W_a$, given below. Up to a bounded initial range, $\Exc$ is the disjoint union of the intervals
+\begin{equation}\label{eq:bands}
+ 0\le \sigma(x_0-x)<b(x_0),\qquad
+ x_0=a+jP,\qquad b(x_0)=\frac{W_a}{x_0}+O(x_0^{-2})
+\end{equation}
+for all sufficiently large integers $j$. Consequently
+\begin{equation}\label{eq:measure}
+ \Leb(\Exc\cap[h,T])=C\log T+C_0+O(T^{-1}),\qquad C=\frac1P\sum_{a\in\ph}W_a .
+\end{equation}
+For a maximum $P\in\ph$ and $C>0$. For a minimum, $C=0$ precisely when $\Exc$ is bounded.
+\end{theorem}
+
+\subsection{A finite formula for the weights}
+For each $v\in\Lv$, keep only rows $0,\ldots,q-1$ in \eqref{eq:xy}. Call an abscissa with at least one retained site a column. Write $Y_p$ for the set of ordinates in column $p$. For every pair of columns $p<p'$ such that $0\le p<d$ and $0<p'-p\le PR$, form
+\[
+ a=(p'-p)/R,\qquad A=|Y_p|,\qquad D=|Y_{p'}|,\qquad T=\sum_{p<r<p'}|Y_r| .
+\]
+The sum runs over the interior columns. Retain a pair only if
+\begin{equation}\label{eq:admit}
+ T+A=T+D=B(a).
+\end{equation}
+In particular the comparison uses all reference directions. Each $B_v(a)$ is obtained by sliding an open interval of length $aR$ over one period of columns, avoiding endpoint hits. Set
+\begin{equation}\label{eq:weight}
+ F=\sigma(hR-q+\sigma),\qquad g=|\min Y_p-\min Y_{p'}|,\qquad
+ W(v,p,p')=\frac{Fg+\sigma F^2/2}{R^2}.
+\end{equation}
+Here $0<F<1$. Discard nonpositive weights. Let $\ph$ consist of the remaining phases, and take $W_a$ to be the largest remaining weight at $a$. All comparisons are unchanged by increasing $a$ by $P$ and $p'$ by $PR$, since both sides of \eqref{eq:admit} increase by $\rho P$. At $a=P$ all directions tie, with identical end columns. Thus $g=0$ still yields a positive weight for the maximum.
+
+\section{%
+Localization on a general lattice}
+We give the slicing argument of \cite{diagonal,correction} in the present coordinates. The row shifts $\beta j$ in \eqref{eq:xy} may be incommensurable with $d$.
+
+\begin{lemma}\label{le:loc}
+For all sufficiently large $x$, each optimal rectangle admits a reference $v\in\Lv$ with signed angular offset of tangent $t$ satisfying
+\begin{equation}\label{eq:tilt}
+ L|t|\le F+O(L^{-1}),\qquad L=xR.
+\end{equation}
+After a lattice translation, a maximum has all its sites in rows $0,\ldots,q-1$. For a minimum, every site in these rows satisfying the longitudinal constraint lies strictly between the extended long sides, including sites at either longitudinal endpoint.
+\end{lemma}
+\begin{proof}
+Consider a sequence of optimal angles converging modulo $\pi$ as $x\to\infty$. First take any primitive reference vector whose angle with the limit is strictly less than $\pi/2$. For angular offset $\delta$ and $t=\tan\delta$, the long sides project onto a common $X$-interval $I$ of length $L\cos\delta-hR|\sin\delta|$. Vertical sections over $I$ have the form $(z,z+H)$, where $z=z_0+tX$ and $H=hR/\cos\delta$. Let $f(X)$ count the integers in the section. Each row contributes its intersection length divided by $d$ with an error at most one. The two end pieces have bounded size and there are at most $L|\sin\delta|+O(1)$ rows. Hence
+\begin{equation}\label{eq:slice}
+ \left|E(x)-\frac1d\int_I f(X)\,dX\right|\le L|\sin\delta|+O(1).
+\end{equation}
+For $t\ne0$ the function $f$ has mean $H$ over a period $1/|t|$. The incomplete period has integral discrepancy at most $1/|t|$ and $H|I|/d=hx+O(1)$.
+
+If the limiting unit vector $e$ is not parallel to a lattice vector, these estimates give $\limsup|E(x)/x-h|\le|\det(v,e)|$. This determinant can be arbitrarily small. Indeed in a lattice basis $e$ has irrational coordinate ratio, so the pigeonhole principle gives nonzero integer combinations of the coordinates arbitrarily close to zero, and division by a common factor only decreases the error. This contradicts the gain from $B(x)=\rho x+O(1)$.
+
+Use the primitive vector in the limiting direction as reference. The same contradiction arises if $x|t|\to\infty$ along a subsequence. Hence $t=O(1/x)$. If $hR$ is integral and $t\ne0$, the excess of $f$ over $hR$ has integral $(H-hR)/|t|=O(|t|)$ over a period, with only boundedly many periods involved. At $t=0$ a long side on an integer row is inadmissible once $L>d$. Thus integral $hR$ would again give limiting coefficient $h$.
+
+Otherwise $f$ takes only the two integers adjacent to $hR$ for large $x$. Since $\sigma(f-q)\le0$, comparison in \eqref{eq:slice} with $B(x)$ forces $v\in\Lv$ and
+\[
+ \int_I|f(X)-q|\,dX=O(1).
+\]
+The good intervals of $z$ on which $f=q$ have length $F+O(L^{-2})$, separated by gaps of length $1-F+O(L^{-2})$. Crossing a whole gap would cost order $L$ or more in the integral. Thus one fixed block of $q$ rows occurs on a central interval of length $L-O(1)$, proving \eqref{eq:tilt}. During this interval, outside rows for a maximum and inside rows for a minimum have a margin bounded away from zero relative to the extended long sides. Over the remaining bounded ends the drift is $O(1/L)$, even if one extends the selected rows to their full longitudinal intervals of length $L\sqrt{1+t^2}$. This proves the asserted exclusions and inclusions. Compactness makes the bounds uniform, since any violating sequence admits a convergent subsequence as above.
+\end{proof}
+
+\section{Two end columns and the width of an interval}
+\subsection{Finding the relevant pair}
+Suppose the unrestricted optimum improves on $B(x)$. Use Lemma~\ref{le:loc} and write
+\begin{equation}\label{eq:UV}
+ U=X+tY,\qquad V=Y-tX,\qquad S=L\sqrt{1+t^2}.
+\end{equation}
+The longitudinal interval in $U$ has length $S$, so the $X$-intervals it gives on the $q$ rows have left endpoints differing by at most $(q-1)|t|$. Their union and intersection are intervals of lengths $L+O(1/L)$. Distinct columns in our rows are separated by a fixed positive minimum distance, since the pattern is periodic and finite per period.
+
+For a maximum let $p,p'$ be the extreme occupied columns. If $k=p'-p<L$, a length $L$ interval at the exact direction could include all the occupied sites, which is impossible. Thus $L\le k\le L+O(1/L)$. For a minimum, write the common intersection as $(u_1,u_2)$. Let $p$ be the last column at or to the left of $u_1$, and $p'$ the first at or to the right of $u_2$. Every site in every interior column is included by the lemma. If $k=p'-p>L$, an exact interval of length $L$ inside $(p,p')$ would have no more sites than the optimum, again impossible. Hence $L-O(1/L)\le k\le L$.
+
+Set $x_0=k/R$. For every reference direction, as the length increases, the best translation count is a nondecreasing step function. Its only possible changes occur when the two endpoints simultaneously meet columns, since away from such coincidences the cyclic order of the endpoint events is unchanged. At a change the value equals its left limit for a maximum and its right limit for a minimum. Indeed any admissible optimal placement keeps its count under a sufficiently small length perturbation. The combined set of possible changes over all directions in $\Lv$ is finite modulo $P$ and includes $x_0$. Since $0\le\sigma(x_0-x)=O(1/x_0)$, for large $x$ we have
+\begin{equation}\label{eq:frozen}
+ B(x)=B(x_0).
+\end{equation}
+
+Mark the sites in the two end columns that are included for a maximum, or omitted for a minimum. Write $m$ for the total number of marks. A slight shift of the exact length $k$ interval from $(p,p')$ in either direction gives counts $T+A$ and $T+D$. Thus
+\[
+ \begin{array}{ll}
+ T+m\ge E(x)>B(x_0)\ge T+\max(A,D) &(\sigma=1),\\
+ T+A+D-m\le E(x)<B(x_0)\le T+\min(A,D)&(\sigma=-1).
+ \end{array}
+\]
+Hence $m>\max(A,D)$ and both columns have marks. For a marked pair with ordinates $y$ on the left and $z$ on the right,
+\begin{equation}\label{eq:marked}
+ \sigma\big(S-k-t(z-y)\big)>0.
+\end{equation}
+For a minimum the marked sites must lie strictly beyond opposite longitudinal ends, by the common intersection and the positive margin from the long sides. A true improvement has $t\ne0$. For a maximum
+\[
+ S-k\le S-L\le Lt^2/2<|t|/2.
+\]
+As $z-y$ is integral, all marked ordinates of one column are at most all those of the other. For a minimum $S>k$, and the separation is strict. Allowing equality for a maximum is essential for real lengths.
+
+\subsection{Interlacing with possible equality}
+The ordinate sets of the columns are residue classes in $\{0,\ldots,q-1\}$ for a common modulus $b$. If $\beta/d$ is rational, take its reduced denominator. Otherwise every column is a singleton, so one may take $b=q$.
+\begin{lemma}\label{le:interlace}
+Under the marking and ordering conditions above, $A=D$, $m=A+1$, and the closest marks from opposite columns have ordinate difference $g=|\min Y_p-\min Y_{p'}|$.
+\end{lemma}
+\begin{proof}
+Let $r,s\in[0,b)$ be the initial ordinates of the columns giving the lower and upper marks respectively. If the upper column has $N$ sites, of which $l$ are marked, and the lower column has $i$ marks, the nearest gap is at most
+\[
+ s+(N-l)b-r-(i-1)b=s-r+(N+1-m)b .
+\]
+Since $m>N$ and the gap is nonnegative, $s\ge r$ and $m=N+1$. The column starting at $r$ contains at least $N$ sites but fewer than $m$, hence exactly $N$. Any failure to mark the lowest $i$ or highest $l$ sites would reduce the gap by at least $b>s-r$. Thus the gap is $s-r$.
+\end{proof}
+
+The preceding count inequalities now force $T+A=T+D=B(x_0)$ and $E(x)=B(x)+\sigma$. After reduction modulo the periods this is precisely \eqref{eq:admit}. For a minimum we have $g\ge1$. Applying \eqref{eq:marked} to the closest marks and writing $u=k|t|\le F+O(1/k)$ gives
+\begin{equation}\label{eq:bound}
+ \sigma k(k-L)<ug+\sigma u^2/2+O(k^{-2})\le Fg+\sigma F^2/2+O(k^{-1}).
+\end{equation}
+Indeed $S=L+u^2/(2k)+O(k^{-3})$, and $ug+\sigma u^2/2$ is increasing on $[0,1]$ in both relevant cases. Since $k(k-L)=R^2x_0(x_0-x)$, this proves the required upper estimate with positive weight.
+
+\subsection{Construction and summation}
+Fix a retained pair of positive weight, translated through the periods to $x_0$ with $k=x_0R$ large. We shall realize every length with
+\begin{equation}\label{eq:lower}
+ 0\le\sigma k(k-L)\le Fg+\sigma F^2/2-M/k
+\end{equation}
+for some fixed sufficiently large $M$. Mark the entire left column and one right site. If the left initial ordinate is at least the right one, choose the lowest right site. Otherwise choose the highest right site. The gap between the two groups is $g$, by equal multiplicities. Set $u=F-1/k$ and $|t|=u/k$. Choose the sign so that for the nearest marked pair $t(z-y)=-\sigma |t|g$, taking $t>0$ when $g=0$. This pair gives the largest longitudinal separation for a maximum and the smallest for a minimum. The expansion used in \eqref{eq:bound} now gives the strict inequality \eqref{eq:marked}, since replacing $F$ by $u$ costs $O(1/k)$.
+
+Center the $U$-interval of length $S$ at the midpoint $U_0$ of this defining pair. It includes all marks for a maximum and omits them for a minimum. Its endpoints are $p+O(1/k)$ and $p'+O(1/k)$. Since the column separation is bounded below, every interior column is captured and no column beyond the two ends enters, within the selected rows.
+
+Finally choose the center of the $V$-interval of length $hR\sqrt{1+t^2}$ so that the section in $Y$ at $U=U_0$ is centered at $(q-1)/2$. At each fixed $U$ the section has length $hR/\sqrt{1+t^2}$ and the center travels a total distance $|t|S/(1+t^2)$. These are $hR+O(k^{-2})$ and $u+O(k^{-2})$, respectively. Both
+\[
+ hR-u-(q-1),\qquad q+1-hR-u
+\]
+are at least $1/k$, so exactly the desired rows occur throughout. A generic small translation avoids all boundary sites. This proves improvement by one under \eqref{eq:lower}.
+
+To complete Theorem~\ref{th:main}, note that $E$ is nondecreasing by inclusion and a small perturbation to avoid boundary hits. As for $B$, it takes its left limit for a maximum and its right limit for a minimum. On the relevant side of $x_0$, the baseline is constant up to a fixed positive distance by the finite phase list. Hence improvement occurs on a single half-open interval with the endpoint $x_0$ included. The bounds \eqref{eq:bound} and \eqref{eq:lower}, using the largest available weight, give \eqref{eq:bands}. These intervals are eventually disjoint. Over a progression $a+jP$, the sum of $1/(a+jP)$ up to $T$ equals $P^{-1}\log T$ plus a constant and $O(T^{-1})$, by comparison with the integral on each period. The summable errors have tail $O(T^{-1})$, as does any one partially included interval. This proves \eqref{eq:measure}.
+\hfill$\square$
+
+\subsection{Two checks on the formula}
+On the square lattice at width $h=\sqrt2$, the axes are the only reference directions for both problems. For a maximum the axial gain $2-\sqrt2$ exceeds $1/\sqrt5$. The diagonal is resonant, with $hR=2$, and has zero gain. For a minimum, the only further candidate is $R=\sqrt5$, whose coefficient $3/\sqrt5$ exceeds the axial value $1$. Thus $P=1$, and every column has the same initial ordinate. For the maximum, $C=(\sqrt2-1)^2/2$. For the minimum $C=0$. In particular for all sufficiently large integers $n$ the maximum is $2n+1$ and the minimum is $n$.
+
+At width $4$ the only reference direction up to symmetry is the diagonal in both cases, by comparing squared norms $1,2,5,10,13$ and using the gain bound $1/R$ thereafter. For the maximum, $q=6$, $F=4\sqrt2-5$, $P=\sqrt2$. The two alternating columns each have three sites. The phases $P/2,P$ have gaps $1,0$, respectively. Thus
+\[
+ C=\frac{F+F^2}{2\sqrt2}.
+\]
+For the minimum, $q=5$ and the multiplicities are unequal. Only the phase $P$ can satisfy \eqref{eq:admit} and its gap is zero, giving $C=0$.
+
+\section{Integer lengths on the square lattice}
+Return to $\Lambda=\Z^2$, retaining an arbitrary real width $h>0$. Continue to assume $\rho>0$, since the zero case has no exceptions.
+\begin{theorem}\label{th:sample}
+If an axis belongs to $\Lv$, then $P$ is an integer and $\Exc\cap\N$ eventually consists of the residue classes $a\bmod P$ for $a\in\ph\cap\Z$. Otherwise
+\[
+ \#\{n\in\Exc\cap\N:n\le T\}=O(\log T).
+\]
+In particular, for a maximum the exceptional integers have positive natural density if and only if an axis belongs to $\Lv$.
+\end{theorem}
+\begin{proof}
+The coefficient $\rho$ is rational exactly when an axis wins. One direction is immediate. Conversely, a rational $\rho$ makes $R=q/\rho$ rational for every winner. As $R^2$ is an integer, $R$ must be an integer. Then $\lceil hR\rceil\le R\lceil h\rceil$ and $\lfloor hR\rfloor\ge R\lfloor h\rfloor$, so this direction cannot beat an axis. In the rational case $P$ is a multiple of the axial period one. A phase not itself integral stays a fixed positive distance from every integer under these shifts. Theorem~\ref{th:main} gives the first assertion, with a nonempty residue class for a maximum since $P\in\ph$.
+
+Otherwise every winning $R$ is the square root of a nonsquare integer, and in \eqref{eq:xy} both $d$ and $\beta$ are integral. For any large exceptional integer $n\in[N,2N)$ there is such a direction and an integer column difference $k$ with $|nR-k|\le K/N$ for a fixed $K>0$. For two solutions in the same direction with difference $m>0$ in their lengths and corresponding difference $l$ in their columns,
+\[
+ 1\le |m^2d-l^2|\le(2K/N)(2mR+2K/N).
+\]
+Hence $m$ is bounded below by a positive multiple of $N$. Each dyadic block contains only boundedly many solutions for each of finitely many directions.
+\end{proof}
+
+\subsection{A family with period five}
+Fix $1/\sqrt{29}\le\varepsilon<1/5$ and take $h=m-\sigma\varepsilon$ for integers $m\ge5$. At an axis the coefficient is $m$. Any competing primitive direction that ties or beats it has $R<1/\varepsilon\le\sqrt{29}$. Listing the primitive sums of two squares in this range leaves $R=1,5$ and the square roots of
+\[
+ \mathcal D=\{2,5,10,13,17,26\}.
+\]
+At $R=5$ the row count is $5m$. Thus the axis wins exactly when
+\begin{equation}\label{eq:axis}
+ \sigma\big([ (m-\sigma\varepsilon)\sqrt d]_\sigma-m\sqrt d\big)<0
+ \quad(d\in\mathcal D).
+\end{equation}
+In this case the winners up to symmetry are the axis and $(4,-3)$, and $P=5$.
+
+For $(4,-3)$ take $w=(-1,1)$ so that $\beta=-7$, $d=25$. The initial ordinate of column $j$ is $\alpha_j=7j\bmod25$ in $\{0,\ldots,24\}$. Every column occurs because $5m\ge25$. At integer length $n$, sliding an interval of length $5n$ gives the cyclic sums
+\begin{equation}\label{eq:cyc}
+ A_j=\left\lfloor\frac{5m+24-\alpha_j}{25}\right\rfloor,\qquad
+ H_j=\sum_{i=0}^{5n-1}A_{j+i}.
+\end{equation}
+The comparison is with the axial value $mn$. The mean of $H_j$ is $mn$, and changing $m$ or $n$ by $5$ adds the same amount to all $H_j$ and to $mn$. Testing $5\le m\le9$ and $1\le n\le5$ gives
+\begin{equation}\label{eq:base5}
+ B(n)=mn+\sigma\mathbf1_{\{5\nmid m,\ 5\nmid n\}} .
+\end{equation}
+For example, the finite test can be shortened by subtracting the common number $\lfloor m/5\rfloor$ from every $A_j$ and keeping only $5(n\bmod 5)$ terms in each cyclic sum. An improving pair in this direction requires $H_j=H_{j+1}=B(n)$, with $g=|\alpha_j-\alpha_{j+5n}|$. If $5\nmid n$ this gap is positive whenever the pair exists. If $5\mid n$ the gap is zero, so only the maximum can improve. The axis contributes a correction for a maximum whenever it matches $B(n)$. Table~\ref{tab:five} records the resulting classes.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Eventual exceptional classes of $n\bmod5$ under \eqref{eq:axis}.}\label{tab:five}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$m\bmod5$ & Maximum at $m-\varepsilon$ & Minimum at $m+\varepsilon$\\
+\midrule
+$0,1,4$ & $0,1,2,3,4$ & $1,2,3,4$\\
+$2$ & $0,2,3,4$ & $1,2,3$\\
+$3$ & $0,1,2,3$ & $2,3,4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Take $\varepsilon=19/100$. Condition \eqref{eq:axis} holds for $m=22$ with the plus sign and $m=24$ with the minus sign. Combining \eqref{eq:base5} with Table~\ref{tab:five} gives, for all sufficiently large integer lengths $n$,
+\begin{equation}\label{eq:examples}
+ \begin{aligned}
+ E_+(n;21.81)&=22n+1+\mathbf1_{\{n\bmod5\in\{2,3,4\}\}},\\
+ E_-(n;24.19)&=24n-2\mathbf1_{\{5\nmid n\}} .
+ \end{aligned}
+\end{equation}
+Here the second argument denotes the width. The two-point difference from the axial value combines one point from another leading direction and one from a further tilt.
+
+\subsection{How often does the period-five family occur?}
+For each fixed $\sigma$, condition \eqref{eq:axis} has natural density
+\begin{equation}\label{eq:prod}
+ D(\varepsilon)=\prod_{d\in\mathcal D}\varepsilon\sqrt d .
+\end{equation}
+Indeed for $\sigma=1$ the fractional part $\{m\sqrt d\}$ must be at most $\varepsilon\sqrt d$, and for $\sigma=-1$ it must be at least $1-\varepsilon\sqrt d$. All six square roots correspond to distinct nonconstant squarefree monomials in $\sqrt2,\sqrt5,\sqrt{13},\sqrt{17}$. Independent sign changes in their multiquadratic field prove their rational linear independence together with one. Weyl's theorem \cite{weyl} gives the product, including along each fixed residue class of $m\bmod5$. Consequently, for a maximum the exceptional-length density equals $1$ or $4/5$ on sets of $m$ of densities $3D/5$ and $2D/5$, respectively. For a minimum the corresponding values are $4/5$ and $3/5$. The remaining $m$ have exceptional-length density zero by Theorem~\ref{th:sample}.
+
+The accompanying program \texttt{realwidth.py} reproduces the $50$ cyclic tests and the comparisons in \eqref{eq:examples} using integer arithmetic. For $5\le m\le10^6$ and $\varepsilon=19/100$, the axis wins for $35\,625$ choices of $m$ in the maximum problem and $35\,652$ in the minimum problem. The limiting proportion \eqref{eq:prod} is about $0.035662$.
+
+The program also constructs ten placements at $1000\le n\le1004$ with the counts in \eqref{eq:examples}. For instance, for $n=1001$ at width $24.19$, the reference count is $24\,023$. Using $t=-997/100\,200\,100$ relative to $(4,-3)$ gives $24\,022$. The output \texttt{realwidth.txt} lists the longitudinal centers. Clearing denominators and squaring the interval constraints in the coordinates of \eqref{eq:UV} verifies the row counts and the absence of boundary points. These constructions do not establish a starting length for \eqref{eq:examples}.
+
+\section*{Contributions and review status}
+Zhiwen Yang initiated the project and requested its public release. OpenAI language models identified the questions, developed and checked the arguments, drafted the manuscripts, and wrote and ran the accompanying programs. This preprint has not undergone independent peer review. The literature search was limited, and no claim of priority is made.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{diagonal} Z. Yang. When does the diagonal miss both lattice point extrema in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/diagonal.pdf}.
+\bibitem{correction} Z. Yang. A one-point correction for lattice counts in long rectangles and exact extrema at width five. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/correction.pdf}.
+\bibitem{weyl} H. Weyl. Über die Gleichverteilung von Zahlen mod. Eins. Mathematische Annalen \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}.
+\end{thebibliography}
+\end{document}

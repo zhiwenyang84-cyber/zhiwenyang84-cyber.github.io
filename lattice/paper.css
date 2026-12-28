@@ -11,3 +11,19 @@
 .viewer{width:100%;height:min(86vh,65rem);border:1px solid #bbc5cd;margin:1rem 0;background:#fafafa}
 @media(max-width:600px),print{.viewer{display:none}}
 .paperbar{justify-content:center;margin:auto}
+
+#square{margin:2.2rem 0 2.5rem}#square h2{margin:.65rem 0}
+#square-form{padding:1.2rem 1.35rem;background:#f2f6f6;border-top:2px solid #184b65;border-bottom:1px solid #bccdd4;margin:1.1rem 0 .65rem;font:1rem/1.65 "Segoe UI","PingFang SC",Arial,sans-serif}
+#square-form input,#square-form button{font:inherit;min-width:0;border:1px solid #93a7b1;border-radius:4px;padding:.25em .65em;color:#19394a;background:#fff}
+#square-form input{flex:1;max-width:20rem;width:5.5rem;font-variant-numeric:tabular-nums}
+#square-form button{cursor:pointer}#square-form button[type=submit]{background:#184b65;color:white;border-color:#184b65}
+#square-form button:hover{box-shadow:0 0 0 1px #184b65}
+#square-form .examples{font-size:.84rem;margin:.85rem 0 1.2rem;display:flex;gap:.6em;flex-wrap:wrap;align-items:center;color:#455d69}
+#square-form .examples button{padding:.06em .6em}
+.sq-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;border-top:1px solid #cbd7db;padding-top:1rem}
+.sq-results strong{font:600 clamp(1.18rem,3vw,1.75rem)/1.35 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#183943;display:block;overflow-wrap:anywhere;margin:.15rem 0}
+.sq-results span,.sq-results div div{font-size:.92rem;color:#445d69}#sq-upper strong{color:#874122}
+#square-info{margin:1.25rem 0 0;line-height:1.65;text-align:left}
+.jump{display:flex;gap:.5rem 1rem;flex-wrap:wrap;font:500 .9rem/1.6 system-ui,sans-serif;margin-top:1rem}
+.jump a{padding:.2em 0;text-decoration:none;border-bottom:1px solid #c6d5df}#list .entry:first-child{margin-top:1.2rem}
+@media(max-width:640px){.sq-results{grid-template-columns:minmax(0,1fr);gap:.8rem}#square-form{padding:1rem}#square-form .controls{gap:.45rem}#square-form .controls label{font-size:.94rem}#square{margin:2rem 0}nav span{gap:.7em}}

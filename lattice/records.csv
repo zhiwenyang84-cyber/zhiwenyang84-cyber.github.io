@@ -1,0 +1,8 @@
+scope,upper_n,lower_positive,upper_nonnegative,strict_records,last_record_at,last_value
+all_angles,41,10,12,6,41,16
+all_angles,64,15,19,7,53,18
+diagonal_only,100,26,29,10,82,30
+diagonal_only,1000,289,293,32,956,380
+diagonal_only,10000,2924,2928,113,9920,4088
+diagonal_only,100000,29283,29288,407,99806,41172
+diagonal_only,1000000,292886,292892,1193,999482,413642
