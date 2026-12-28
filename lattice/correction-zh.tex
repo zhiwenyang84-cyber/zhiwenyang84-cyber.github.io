@@ -1,0 +1,571 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{example}{例}
+\newtheorem{remark}{注}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 长矩形的一点修正与宽五极值}
+\fancyhead[R]{\small 杨质文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={长矩形整点计数的一点修正与宽度为五时的精确极值},pdfauthor={杨质文},pdfsubject={Geometry of numbers},pdfkeywords={整点，旋转矩形，佩尔方程，极值几何}}
+\title{\bfseries\LARGE 长矩形整点计数的一点修正与宽度为五时的精确极值}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 28 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+固定正整数宽度，在使主项最优的各个有理方向上，利用周期性即可计算任一整数长度下的最佳整点数。本文证明，宽度为 $h$ 且整数长度 $n\ge 2^{22}(h+1)^{11}$ 时，全局极值与这些方向中的最佳计数至多相差一个整点。通过首末两列的严格不等式，可以判定这一差异是否出现，判据也适用于多个方向并列的情形。由此得到例外长度所在佩尔轨道的有限分类。对于宽度为五的矩形，进一步求出所有整数长度下的两个极值。斜率一总能达到最大值，斜率三分之一除长度为七外总能达到最小值。
+\par\medskip\noindent\textbf{关键词\quad }整点，旋转矩形，佩尔方程，极值几何
+\par\noindent\textbf{MSC 2020. }11H06, 11P21, 11D09, 52C05
+\end{abstract}
+\section{一点修正与有限判据}
+即使转角很小，也可能改变点数极值。以 $12\times4$ 矩形为例，长边沿对角方向时至多容纳 $51$ 个整点，改取斜率 $33/35$ 后可以放入 $52$ 个 \cite{extrema}。固定宽度后，多处这样的改进能否累积？本文通过首末两列中格点行号的交错关系回答这个问题，分别处理最大值与最小值。再用判据确定宽度为五时的候选公式，结合独立估计和有限检验覆盖全部长度。
+
+设 $h,n$ 为正整数且 $n\ge h$。任意平移和旋转 $n\times h$ 矩形，要求边界不含整点，统计内部的 $\mathbb Z^2$ 点数，约定同文献 \cite{oeis}。求最大值时取 $\sigma=1$，求最小值时取 $\sigma=-1$。记 $\operatorname{opt}$ 为相应的取极值运算，$[x]_\sigma$ 分别表示向上、向下取整。记不限制方向的极值为 $E(n)$。
+
+由对称性，只考虑满足 $a\ge b\ge0$ 的本原向量 $v=(a,b)$。对每个这样的向量，记
+\[
+ d=a^2+b^2,\qquad R=\sqrt d,\qquad q=[hR]_\sigma,
+ \qquad k=[nR]_\sigma .
+\]
+令 $\rho=\operatorname{opt}_v q/R$，以 $\mathcal F$ 表示达到 $\rho$ 的向量集合。对角方向在两个问题中相对于面积系数 $h$ 的改进量都大于 $1/(4h+2)$，只需取 $h\sqrt2$ 两侧相邻整数之一为 $m$，分解 $|m^2-2h^2|\ge1$ 即得。每个方向的改进量小于 $1/R$。故 $\mathcal F$ 有限，只需查找 $R<4h+2$ 的方向，且入选方向的 $R$ 均为无理数。以下各局部量均对应 $v\in\mathcal F$。定义
+\begin{equation}\label{corr:slack}
+ J=q-\sigma,\qquad F=\sigma(hR-J)\in(0,1),\qquad
+ c=\sigma(k^2-dn^2)>0 .
+\end{equation}
+求最大值时，$F$ 是 $hR$ 的小数部分。求最小值时，$F$ 是一减去该小数部分。
+
+在放大坐标 $X=ax+by$、$Y=ay-bx$ 下，整数列 $j$ 上的行号同余于
+\[
+ \alpha_j\equiv -ba^{-1}j\pmod d,\qquad 0\le\alpha_j<d .
+\]
+这里 $a$ 在模 $d$ 下可逆，因 $v$ 为本原向量。将行号限制到 $0,\ldots,q-1$，记
+\[
+ \begin{gathered}
+ P_j=\{y\in\mathbb Z:0\le y<q,\ y\equiv\alpha_j\pmod d\},\qquad
+ A_j=|P_j|,\\
+ W_j=\sum_{r=0}^{k-1}A_{j+r},\qquad
+ B_v=\operatorname{opt}_{j\bmod d}W_j .
+ \end{gathered}
+\]
+精确取方向 $v$ 时，可通过平移选取连续 $q$ 行和连续 $k$ 列。由包含关系可知，这样的行列数最优。再作格平移使所选首行为零。因此 $B_v$ 是方向 $v$ 的精确极值，记这些方向中的最优值为 $B(n)=\operatorname{opt}_{v\in\mathcal F} B_v$。
+
+对每个方向计算
+\begin{equation}\label{corr:delta}
+ \Delta_v=\max\bigl(\{0\}\cup
+ \{|\alpha_j-\alpha_{j+k}|: W_j=W_{j+1}=B_v,\ A_j=A_{j+k}>0\}\bigr).
+\end{equation}
+这里取两个指定剩余数之差的绝对值，不取它们在圆周上的距离。各下标均可按模 $d$ 理解。允许出现空列，但空列不能作为式~\eqref{corr:delta} 中的端列。
+
+\begin{theorem}\label{corr:main}
+固定宽度 $h$，无论取哪一种极值，对一切充分大的 $n$ 均有
+\begin{equation}\label{corr:rule}
+ E(n)=\operatorname{opt}_{v\in\mathcal F}\bigl(B_v+\sigma I_v\bigr),
+ \qquad
+ I_v=\mathbf 1\{c<2F\Delta_v+\sigma F^2\}.
+\end{equation}
+特别地，$E(n)-B(n)\in\{0,\sigma\}$。出现修正当且仅当达到基准值 $B(n)$ 的方向中至少有一个满足上述严格不等式。由推论~\ref{corr:poly}，取 $n\ge 2^{22}(h+1)^{11}$ 即可。
+\end{theorem}
+
+每连续 $d$ 列恰含 $q$ 点。因此比较连续列段时只需考虑 $k\bmod d$，计算 $B_v$ 时再加回完整周期的点数。公式容许多个方向并列，也适用于 $q<d$ 的情形。
+
+\section{修正公式的证明}
+\subsection{方向定位与倾斜量的限制}
+我们使用文献~\cite{diagonal} 的固定宽度定位引理。下面重述所需结论，附录~\ref{corr:effective} 给出带显式界的证明。对充分大的 $n$，每个最优摆法均有参考方向 $v\in\mathcal F$，其带符号角差的正切 $t=O_h(1/n)$。记
+\[
+ U=X+tY,\qquad V=Y-tX,\qquad S=nR\sqrt{1+t^2}.
+\]
+沿长边的 $U$ 区间长为 $S$，横向 $V$ 区间长为 $hR\sqrt{1+t^2}$。在一个长为 $nR-O_h(1)$ 的中间 $X$ 区间上，各纵截面都与同一组连续 $q$ 个整数行相交。将行号规范为 $0,\ldots,q-1$。求最大值时，所有整点都在这些行上。求最小值时，这些行上满足纵向约束的格点全都计入。这两点分别源于对外部行的正间隔和对内部行的正余量，因两端余长有界，延长的长边在两端只移动 $O_h(1/n)$。
+
+中间区间内，截面下端的纵坐标 $z$ 是斜率为 $t$ 的仿射函数。令 $H=hR\sqrt{1+t^2}$、$f'=H-\lfloor H\rfloor$。为了保持上述同一组行，$z$ 必须留在一个区间内，求最大值时其长为 $f'$，求最小值时其长为 $1-f'$。由 $H=hR+O_h(n^{-2})$ 得
+\begin{equation}\label{corr:tilt}
+ u=k|t|\le F+O_h(1/n).
+\end{equation}
+求最大值时，由 $S^2=(k^2-c)(1+t^2)$、$c\ge1$ 和 $F<1$ 可知最终 $S<k$。求最小值时则有 $S>k$。
+
+\subsection{首末两列}
+考虑优于 $B_v$ 的最优摆法。求最大值时，$q$ 行上各纵向区间在 $X$ 轴上的总跨度至多为 $S+(q-1)|t|<k+1$。若有改善，首末两个含点整数列之间的距离至少为 $k$，否则一个连续 $k$ 列的区间已经可以容纳全部点。因此首末列必可写成 $j,j+k$。
+
+求最小值时，这些区间的交集长为 $S-(q-1)|t|>k-1$。若其中含有 $k$ 个整数列，就已贡献至少 $B_v$ 点。因此交集恰含 $k-1$ 个整数列，记为 $j+1,\ldots,j+k-1$。求最大值时也用这些下标表示中间各列。记 $T=\sum_{i=1}^{k-1}A_{j+i}$。
+
+只在选定行的首末两列上作标记。求最大值时标出被纳入的点，求最小值时标出被排除的点。记标记总数为 $m$，并置 $A=A_j$、$D=A_{j+k}$。则
+\[
+ \begin{array}{ll}
+  T+m\ge E(n)>B_v\ge T+\max(A,D) & (\sigma=1),\\
+  T+A+D-m\le E(n)<B_v\le T+\min(A,D) & (\sigma=-1).
+ \end{array}
+\]
+故 $m>\max(A,D)$，两列都有标记。左列任意标记点的行号 $y$ 与右列任意标记点的行号 $z$ 满足
+\begin{equation}\label{corr:ends}
+ k+t(z-y)<S\quad(\sigma=1),\qquad
+ k+t(z-y)>S\quad(\sigma=-1).
+\end{equation}
+求最小值时，中间各列都在每个行区间内，故两个被排除点必分别位于纵向区间的两端之外。由边界条件和横向余量，等号不成立。结合两种情形下的 $S<k$ 或 $S>k$，可知一列的所有标记点都严格低于另一列的所有标记点，具体次序由 $t$ 的符号决定。
+
+\begin{lemma}\label{corr:interlacing}
+设 $P_j,P_{j+k}$ 如前。若两列都有标记，一列的标记全部严格低于另一列的标记，且 $m>\max(A,D)$，则 $A=D>0$、$m=A+1$，两列最接近的标记点之间的行号差为 $|\alpha_j-\alpha_{j+k}|>0$。
+\end{lemma}
+\begin{proof}
+设提供较低、较高两组标记的列，其起始行号分别为 $r,s$。若提供较高标记的列共含 $N$ 点，两组标记分别有 $i,l$ 个，则两组的间隔至多为
+\[
+   s+(N-l)d-r-(i-1)d=s-r+(N+1-m)d.
+\]
+因 $m\ge N+1$ 且 $|s-r|<d$，要使间隔为正，必须有 $s>r$ 且 $m=N+1$。起始行号较小的列至少有 $N$ 点，又少于 $m$ 点，故恰有 $N$ 点。较低一列的前 $i$ 个点或较高一列的末 $l$ 个点中，若有任何一点未作标记，间隔就会减少至少 $d$。所述间隔随之得到。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.54cm,y=.62cm,font=\small]
+\draw[->,black!70] (-.5,-.85)--(17,-.85) node[right]{$Y$};
+\foreach \i in {0,...,16} \draw[black!30] (\i,-.98)--(\i,-.74);
+\draw[black!18] (0,0)--(16,0) (0,1.5)--(16,1.5);
+\foreach \i in {1,6,11}{\draw[inkblue,line width=1pt,fill=white] (\i,0) circle (3pt);}
+\foreach \i in {4,9,14}{\draw[copper,line width=1pt,fill=white] (\i,1.5) circle (3pt);}
+\foreach \i in {1,6}{\fill[inkblue] (\i,0) circle (3pt);}
+\foreach \i in {9,14}{\fill[copper] (\i,1.5) circle (3pt);}
+\foreach \i in {1,4,6,9,11,14}{\node[below] at (\i,-1){$\i$};}
+\draw[densely dashed] (6,0)--(6,.9) (9,1.5)--(9,.59);
+\draw[<->] (6,.75)--(9,.75) node[pos=.5,fill=white,inner sep=2pt]{$g$};
+\node[left] at (-.35,0){$P_j$};
+\node[left] at (-.35,1.5){$P_{j+k}$};
+\end{tikzpicture}
+\caption{当 $d=5$、$q=15$ 时的两列。实心点为标记。每列各有三点，两组标记的行号范围互不相交时可标出四点。最近的两标记间隔 $g=9-6=3$。}
+\end{figure}
+
+
+
+此时两个连续列段的点数都等于 $T+A$。由上面的不等式和整数性可得 $W_j=W_{j+1}=B_v$ 及 $E(n)=B_v+\sigma$。记 $g=|\alpha_j-\alpha_{j+k}|$。将式~\eqref{corr:ends} 用于两列最接近的一对标记点，得到
+\[
+ \sigma\bigl(S-(k-\sigma |t|g)\bigr)>0 .
+\]
+两个长度均为正，平方整理得
+\begin{equation}\label{corr:squared}
+ c(1+t^2)< 2ug+\sigma u^2-\sigma g^2t^2.
+\end{equation}
+当 $g\ge1$ 时，函数 $2ug+\sigma u^2$ 在 $[0,1]$ 上递增。由式~\eqref{corr:tilt}，必有 $c\le 2Fg+\sigma F^2+O_h(1/n)$。因 $g$ 仅取有限个值且 $c$ 为整数，对充分大的 $n$ 可在此弱不等式中去掉误差项。
+
+去掉误差后的右端等于
+\[
+ \sigma\bigl((hR-J+g)^2-g^2\bigr).
+\]
+它只有在 $g=J$ 时才可能是整数。求最小值时 $g\le q-1<J$。求最大值时，若等号成立，则 $k^2+g^2=d(n^2+h^2)$，两个纳入的标记点之间的距离恰为矩形对角线长，内部点不可能满足此条件。故式~\eqref{corr:rule} 中的严格不等式为必要条件。
+
+\subsection{严格不等式下的构造}
+设某个方向满足判据，取式~\eqref{corr:delta} 中达到最大值的下标。置 $g=\Delta_v$，由 $c\ge1$ 和 $F<1$ 知 $g>0$。取常数 $0<u<F$ 使 $c<2ug+\sigma u^2$。固定 $h$ 时，满足判据的三元组 $(v,c,g)$ 只有有限个，可分别选取这样的常数。令
+\[
+ t=\sigma\,\operatorname{sgn}(\alpha_j-\alpha_{j+k})\,u/k .
+\]
+标出左端列的全部点和右端列的一个点。若 $\alpha_j>\alpha_{j+k}$，在右列选最低点，否则选最高点。两列的标记在行号上严格分开，最小间隔为 $g$。
+
+求最大值时，这些标记的纵向跨度为 $k-|t|g$。求最小值时，按 $U$ 坐标计算，左端最后一个标记到右端第一个标记的间隔为 $k+|t|g$。所选的 $u$ 保证对充分大的 $n$ 有式~\eqref{corr:squared}。因此长度为 $S$ 的纵向区间在求最大值时能容纳全部标记，在求最小值时能严格放在两组标记之间。将其中心置于上述两个纵向端值的中点。由 $c$ 有界及 $t=O_h(1/k)$ 得 $S=k+O_h(1/k)$，故区间两端分别为 $j+O_h(1/k)$ 和 $j+k+O_h(1/k)$。因 $(q-1)|t|=o(1)$，求最大值时中间各列均被纳入，求最小值时两端以外的列均不进入。
+
+最后，记纵向中心为 $U_0$，选取横向中心 $V_0$ 使 $(V_0+tU_0)/(1+t^2)=(q-1)/2$。固定 $U$ 时，允许的行号区间长为 $hR/\sqrt{1+t^2}$，其中心的总移动量为 $|t|S/(1+t^2)=u+o(1)$。由 $u<F$，两种情形下均有严格不等式
+\[
+ hR-u>q-1,\qquad hR+u<q+1 .
+\]
+因而整个纵向区间内都恰好选中指定的各行。充分小的一般位置平移可保持所需的严格不等式并避开边界整点。如此求最大值时至少达到 $B_v+1$，求最小值时至多为 $B_v-1$。将构造与任一全局最优摆法所满足的界结合，即证定理~\ref{corr:main}。
+
+\section{例外轨道尾部的有效判定}
+文献~\cite{diagonal} 中佩尔轨道的定性描述可进一步化为最终成员关系的显式判定。以 $i$ 枚举 $\mathcal F$ 中的方向，置
+\[
+ L=\operatorname{lcm}_i q_i,\qquad e_i=L/q_i,\qquad
+ \lambda=L/\rho=e_iR_i,\qquad A=\lambda^2,\qquad
+ M=\operatorname{lcm}_i(e_i d_i).
+\]
+这里 $A$ 为非平方正整数。由 $\Delta_i\le d_i-1$ 和 $F_i<1$，在方向 $i$ 上若有改善，$K=e_i k_i$ 必须满足
+\begin{equation}\label{corr:pell}
+ K^2-An^2=C,\qquad 0<\sigma C<2A .
+\end{equation}
+固定 $C$ 和 $K\bmod M$。因 $n\lambda=K+O_h(1/K)$ 且 $n\lambda-K$ 与 $C$ 异号，对所有充分大的正解均有 $k_i=[K/e_i]_\sigma$。若 $e_i$ 不整除 $K$，则 $|k_i^2-d_i n^2|$ 趋于无穷，该方向无法满足判据。若整除，则 $c_i=|C|/e_i^2$。由于 $k_i$ 模 $d_i$ 的余数固定，$\Delta_i$ 固定。又有
+\[
+ B_{v_i}=\frac{q_i}{d_i}k_i+\text{常数}
+         =\frac{L}{A}K+\text{常数}.
+\]
+计算不足一周期的列数贡献，并利用 $K/e_i$ 已知的取整方式，即能得到两个常数。故在每个剩余类上均可判定达到基准极值的方向中是否有满足严格不等式者。
+
+具体地，在 $\mathbb Z[\sqrt A]$ 中由佩尔方程解的存在性 \cite{pell}，取范数为一的佩尔单位 $\eta>1$，取其合适次幂使两个系数模 $M$ 为 $(1,0)$，仍记作 $\eta$。这样的幂存在，因为模 $M$ 的可逆元群有限。将 $K+n\sqrt A$ 乘以 $\eta$ 的整数次幂约化至 $[1,\eta)$。其共轭量的绝对值至多为 $|C|$，故枚举初值时只需检验
+\[
+ |K|\le (\eta+|C|)/2,\qquad |n|\le (\eta+|C|)/(2\sqrt A)
+\]
+及范数和区间条件。初值坐标可为负。每个初值都给出一条最终为正的轨道，其剩余类保持不变。因 $n\lambda$ 的 $O_h(1/n)$ 邻域内的整数 $K$ 最终唯一，不同入选轨道在 $n$ 上的尾部互不相交。若有 $N_0$ 个初值入选，则不超过 $T$ 的例外长度个数为
+\[
+ \frac{N_0}{\log\eta}\log T+O_h(1).
+\]
+该过程可以计算最终的例外类和对数项系数，附录~\ref{corr:effective} 给出可计算的起始界。
+
+\section{斜率为二分之一的方向}
+对 $v=(2,1)$，记 $e=q\bmod5$、$s=k\bmod5$。宽度为一时，该方向未达到最优主项。当 $h\ge2$ 时，行数至少为四。五个初始行号依次为 $0,2,4,1,3$。从每列点数中减去 $\lfloor q/5\rfloor$，余下的序列在初始行号小于 $e$ 处取一，其他位置取零。比较五个长为 $s$ 的循环段之和，再用式~\eqref{corr:delta}，得到表~\ref{corr:five}。当 $q=4$ 时只有一个剩余类对应空列，模五不同的两列不可能同时为空，故不影响表中结果。
+\begin{table}[htbp]
+\centering\small
+\caption{方向 $(2,1)$ 的端列间隔 $\Delta_v$。省略的 $s=0$ 列全为零。}\label{corr:five}
+\begin{tabular}{c@{\qquad}rrrr@{\qquad}rrrr}
+\toprule
+&\multicolumn{4}{c}{求最大值，$s$}&\multicolumn{4}{c}{求最小值，$s$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$e$&1&2&3&4&1&2&3&4\\\midrule
+0&3&4&4&3&3&4&4&3\\
+1&0&1&1&3&3&1&1&0\\
+2&0&1&0&2&2&0&1&0\\
+3&2&0&1&0&0&1&0&2\\
+4&3&1&1&0&0&1&1&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+求最大值时有 $c<9$，求最小值时有 $c<7$。当 $s\ne0$ 时，由 $\sigma c\equiv k^2\pmod5$ 和 $\sigma c\equiv k^2-n^2\pmod4$ 可排除 $c=1,4$ 以外的所有可能值。特别地，候选值 $6$ 不合模四条件。若 $s=0$，则端列间隔为零。满足判据的完整情形如下。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+极值 &$k^2-5n^2$&$\Delta_v$&余量条件\\\midrule
+最大值 &$1$&3&$F>\sqrt{10}-3$\\
+最大值 &$1$&2&$F>\sqrt5-2$\\
+最大值 &$4$&4&$F>\sqrt{20}-4$\\
+最小值 &$-1$&4&$F>4-\sqrt{15}$\\
+最小值 &$-4$&3&$F>3-\sqrt5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{三个实例}
+记最小值、最大值分别为 $m(n,h)$ 和 $M(n,h)$。置 $k_+=\lceil n\sqrt5\rceil$、$k_-=\lfloor n\sqrt5\rfloor$ 及 $C_\pm=k_\pm^2-5n^2$。对充分大的 $n$，有
+\begin{align}
+ M(n,14)&=\left\lceil 32 k_+/5\right\rceil+
+       \mathbf 1\{C_+=1,\ k_+\equiv4\pmod5\},\label{corr:14}\\
+ m(n,27)&=12 k_- -\mathbf 1\{C_-=-1\},\label{corr:27}\\
+ M(n,485)&=217 k_++\mathbf 1\{C_+\in\{1,4\}\}.\label{corr:485}
+\end{align}
+事实上，三个例子中 $(2,1)$ 方向的主项系数改进量分别大于 $1/\sqrt{11}$、$1/6$、$1/\sqrt{20}$。因此只需分别考察 $d<11$、$d<36$ 和 $d<20$ 的情形。剔除完全平方数后，最长的候选列表为 $2,5,10,13,17,26,29,34$。将取整后的系数平方比较，三例均由 $d=5$ 唯一胜出，相应 $q=32,60,1085$。当 $q=32$ 时，每个周期的两个额外点位于模五为 $0,3$ 的位置，故 $k$ 列中额外点数的最大值为 $\lceil 2k/5\rceil$。另两个行数均为五的倍数。由表~\ref{corr:five} 与余量条件即得式~\eqref{corr:14} 至式~\eqref{corr:485}。在式~\eqref{corr:14} 中，$9+4\sqrt5$ 的正整数次幂的第一坐标模五交替为 $4$ 和 $1$，故正佩尔方程的解每隔一项才产生一次修正。
+
+这些结论针对充分大的长度。例如 $h=2,n=3$ 时，方向 $(2,1)$ 有 $q=5$、$k=7$、$c=4$ 且 $F=\sqrt{20}-4$，未满足严格不等式。但对角方向可以放入八个点，比基准多一点~\cite{extrema}。这说明应用判据前需要先完成方向定位。
+
+\subsection{端点判据的数值核对}
+程序 \texttt{verify-correction.py} 直接生成两端列的行号集合，遍历非空标记子集对。对第一八分角内满足 $2\le d\le34$ 的每个本原方向（含 $d=25$），分别检验 $1\le q\le3d$、$1\le k\le d$ 和两种极值。共计 $23\,310$ 个窗口问题、$6\,709\,986$ 对非空子集。穷举结果与 $\Delta_v$ 的公式全部一致。这一步独立于几何估计，核对的是组合论证。
+
+\begin{table}[htbp]
+\centering\small
+\caption{四种具体摆法。相对于方向 $(2,1)$ 取表中倾角正切值，可实现末列点数。}\label{tab:witness}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$h$&$n$&$\sigma$&$t$&$B(n)$&实际点数\\
+\midrule
+14&1292&$+1$&$1/10700$&18490&18491\\
+27&305&$-1$&$1/2728$&8184&8183\\
+485&987&$+1$&$-12/55175$&478919&478920\\
+485&1292&$+1$&$-1/8667$&626913&626914\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:witness} 中的中心由第 2 节的构造确定，起始列由程序选出。逐行计数在平方后使用严格的整数不等式。每种摆法均证实对应长度下可以改进，但没有据此断言这些长度已超过定理~\ref{corr:main} 给出的充分界。
+
+\section{宽度为五时的全长公式}\label{sec:five}
+\subsection{渐近判据给出的结论}
+上述判据可用来确定全长问题的目标。宽度为五时，对角方向的上界改进量 $8/\sqrt2-5>1/\sqrt5$，故唯一胜出。此时 $F=5\sqrt2-7<0.072$，$\Delta_v\le1$，没有正整数 $c$ 能通过式~\eqref{corr:rule}。求最小值时，方向 $(3,1)$ 的改进量 $5-15/\sqrt{10}>1/4$。直接比较 $d=2,5,10,13$ 即知它唯一胜出。此时 $F=16-5\sqrt{10}<0.189$，$\Delta_v\le9$，故判据要求 $c<4$。因 $c=10n^2-k^2$，模十比较只余 $c=1$、$k\equiv3,7\pmod{10}$。由下文的循环列计数，在两种余数下均有 $\Delta_v=1$，从而 $2F\Delta_v-F^2<1$。因此充分大时两个极值都没有修正项。
+
+下文将结论落实到每个整数长度，并找出唯一的短长度例外。本节余下部分重新约定方向、角度和偏移量的局部记号，$F$ 改用于表示整数值函数。
+\subsection{公式与参考摆法}
+
+对 $n\times5$ 开矩形作任意旋转和平移，要求边界不含整点。设内部整点数的最小值和最大值分别为 $m(n,5)$ 与 $M(n,5)$。记
+\[
+ K=\lfloor n\sqrt{10}\rfloor,\qquad r=\lceil n\sqrt2\rceil,\qquad
+ F(10j+i)=15j+f_i\quad(0\le i<10),
+\]
+其中
+\[
+ (f_0,\ldots,f_9)=(0,1,2,4,5,6,8,10,11,13).
+\]
+
+\begin{theorem}
+对每个整数 $n\ge5$，都有
+\[
+ m(n,5)=F(K)-\mathbf{1}_{\{n=7\}},\qquad M(n,5)=4r.
+\]
+长边斜率为一时可达最大值。长边斜率为 $1/3$ 时可达最小值，唯一的例外是 $n=7$，此时斜率为一可达最小值。
+\end{theorem}
+
+由对称性，设长边斜率 $s$ 属于 $[0,1]$。合法摆法的整点数在充分小的扰动下保持不变，因此证明上下界时可避开指定的临界角度，也可使辅助分割线避开整点。
+
+当斜率为 $1/3$ 时，令 $X=3x+y$，$Y=3y-x$。长度放大 $\sqrt{10}$ 倍，格条件为 $Y\equiv3X\pmod {10}$。一般位置的平移可取到连续的 $15$ 个整数行和 $K$ 个整数列，其他一般位置的平移所取行列数均不低于此。由格平移，可将任意连续的 $15$ 行化为第 $0,\ldots,14$ 行。此时第 $0,\ldots,9$ 列的点数依次为
+\[
+ 2,2,1,1,2,1,1,2,2,1,
+\]
+此后周期重复。连续 $i$ 项的最小循环和为 $f_i$，得到该方向的精确最小值 $F(K)$。斜率为一时，令 $X=x+y$，$Y=x-y$，格条件为 $X\equiv Y\pmod2$。连续八行和 $r$ 列给出 $4r$ 个整点。当 $n=7$ 时，取连续七行和九列，使首行与首列奇偶性相反，可得 $31$ 个点，恰比 $F(22)=32$ 少一个。
+
+\subsection{有限检验及远离参考方向时的归纳}
+
+\begin{lemma}
+两式在 $5\le n\le28$ 时成立。当 $n=21$ 且 $s\notin[37/121,43/119]$ 时，最小值为 $101$。当 $n=10$ 且 $s<19/21$ 时，最大值为 $56$。
+\end{lemma}
+
+\begin{proof}
+采用文献 \cite{extrema} 的有限扫描法，参数见程序 \texttt{verify5.mjs}。固定一般位置的斜率，将一个极值摆法沿长边方向平移至点数第一次变化。无限长带的每个竖直截面长度至少为五，故前方任意远处都有整点，首次变化必然存在。极大时必有一点从后方短边离开，极小时必有一点从前方短边进入，后一情形再作中心反射。将该点平移至原点，在沿长边和短边的正交单位坐标 $(u,v)$ 中，令 $z$ 扫过 $-5<z<0$，统计满足
+\[
+ 0<u<n,\qquad z<v<z+5
+\]
+的其他整点。最小值直接取扫描下界，最大值取扫描上界加一。通过任意小的适当位移即可分别排除或纳入原点。
+
+扫描事件发生在 $v$ 和 $v-5$ 处。候选点资格或事件次序发生变化时，相关两点可落在同一闭矩形中，故差向量长度至多为 $\sqrt{n^2+25}$。将向量旋转直角即可交换两个投影检验。因此应在下列方程的所有根处切分斜率区间
+\[
+ (x+ys)^2=j^2(1+s^2),\qquad
+ 0<x^2+y^2\le n^2+25,\quad (x,y)\in\mathbb Z^2,\quad j\in\{0,5,n\}.
+\]
+有斜率限制时再加入引理中的有理分界点。由稳定性，无须对临界斜率另作检验。
+
+程序将有理根约分，用本原二次多项式及根号前的符号标识无理根。逐步增大正整数网格尺度 $S$，直至任意两个相邻的不同根乘以 $S$ 后的整数部分至少相差二。每个区间取一个内部样本 $a/S$，两投影乘以 $\sqrt{S^2+a^2}$ 后均为整数。通过整数平方根即可判定严格界和所有事件的相对次序。不限斜率的计算共检查 $7669$ 个开区间，两项限制斜率的计算分别检查 $408$ 和 $100$ 个。文后所附程序包含断言，数据表给出全部 $26$ 项结果。
+
+另以程序 \texttt{crosscheck5.py} 交叉检验。该程序固定下方长边经过原点，沿长边扫描长度为 $n$ 的窗口，使用半角参数 $a=\tan(\theta/2)$，对应的单位方向向量为 $(1-a^2,2a)/(1+a^2)$。取有理数样本时投影均为有理数，临界参数仍满足至多二次的多项式方程。两套程序所得各项区间数与两个极值完全相同。
+\end{proof}
+
+现设 $n\ge29$。若斜率在 $[37/121,43/119]$ 之外，切下长为 $21$ 的一段。由于 $n-21\ge8$，余段避开了唯一的例外长度。又有 $\lceil21\sqrt{10}\rceil=67$，逐一核对十个剩余类可得对所有非负整数 $j$ 均有 $F(j+67)-F(j)\le101$，由归纳即得下界。若斜率小于 $19/21$，则切下长为 $10$ 的一段。由 $\lfloor10\sqrt2\rfloor=14$，目标上界随长度增加十至少增长 $56$，由归纳即得上界。
+
+\subsection{斜率在三分之一附近时的最小值}
+
+回到坐标 $X=3x+y$，$Y=3y-x$。令
+\[
+ t=\frac{3s-1}{3+s},\quad \tau=|t|\le\frac1{40},\quad
+ L=n\sqrt{10},\quad w=K\tau,\quad W=5\sqrt{10(1+\tau^2)}.
+\]
+在 $U=X+tY$，$V=Y-tX$ 坐标中，两边长为 $L\sqrt{1+\tau^2}$ 和 $W$。这里 $K\ge91$。
+
+\paragraph{累计偏移较小时}
+设 $w\le0.77$。固定 $U$ 时，由 $V=(1+t^2)Y-tU$ 确定允许的行区间。对整个纵向跨度上的行区间取交集，其长度为
+\[
+ \frac{5\sqrt{10}-L\tau}{\sqrt{1+\tau^2}}>15,
+\]
+因为 $L\tau\le0.795$。将其中连续十五个共有行的行号平移至 $0,\ldots,14$。因 $14\tau<1$，按 $U$ 递增排列各点，等价于先按 $X$ 递增排列，同列内在 $t\ge0$ 时再按 $Y$ 递增排列，在 $t<0$ 时按 $-Y$ 递增排列。$t=0$ 时同列可任意排序。所得 $U$ 序列每个长为十的周期有十五项。
+
+设 $i=K\bmod 10$。从任一点到它的第 $F(K)$ 个后继点，$X$ 的增量至多为 $K$。在增量恰为 $K$ 的点对中，$t\ge0$ 时取 $\Delta Y$ 的最大值，$t<0$ 时取 $-\Delta Y$ 的最大值，将其记作 $d_i$。各值列于下表。
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+ $i$&0&1&2&3&4&5&6&7&8&9\\
+\midrule
+ $f_i$&0&1&2&4&5&6&8&10&11&13\\
+ $d_i$ ($t\ge0$)&0&3&$-4$&$-1$&2&$-5$&$-2$&1&$-6$&$-3$\\
+ $d_i$ ($t<0$)&0&$-3$&$-6$&1&$-2$&$-5$&2&$-1$&$-4$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+取 $0\le X<10$，$0\le Y<15$ 且 $Y\equiv3X\pmod{10}$ 的十五个点，按两种顺序分别列出，作周期延拓，将每个点与其后第 $f_i$ 个点比较即可得表。当 $d_i>0$ 时，模十运算给出 $10n^2-K^2\ge d_i^2$，由柯西不等式得 $K+d_i\tau\le L\sqrt{1+\tau^2}$。若 $X$ 增量小于 $K$，则 $U$ 增量至多为 $K-1+14\tau<K$。因此，从纵向区间左端之前的最后一点算起，第 $F(K)$ 个后继点仍在纵向区间内，所求下界成立。
+
+\paragraph{累计偏移较大时}
+设 $w>0.77$。必要时反转 $Y$ 使 $t=\tau$。此时格条件为 $Y\equiv\pm3X\pmod{10}$，最小循环和保持不变。两长边在 $X$ 轴上的投影交集至少含 $m$ 个连续完整列，其中
+\[
+ m=\left\lfloor\frac{L-5\sqrt{10}\,\tau}{\sqrt{1+\tau^2}}\right\rfloor,
+ \qquad d=K-m<1+15.812\tau+\tfrac12w\tau .
+\]
+上式使用了 $1-(1+\tau^2)^{-1/2}\le\tau^2/2$。
+每十列分为一块，共得 $J=\lfloor m/10\rfloor$ 个整块，末尾可能另有余块。若块首列的截面为 $(z,z+W)$，则块中各列共有区间 $(z+9\tau,z+W)$，长度大于十五。取连续十五个整数行，每个整块至少含十五点，余块至少含 $f_{m\bmod 10}$ 点，合计至少 $F(m)$ 点。
+
+若整块的起点满足
+\[
+   j+16-W<z<j+1-9\tau\qquad(j\in\mathbb Z),
+\]
+则各列共有连续十六个整数行，至少多得一点。这样的有利区间长度大于 $0.586$，其间空隙长度小于 $0.189+9\tau$。各整块起点构成公差为 $10\tau$ 的等差数列。若 $w\le5$，则 $d\le1$，只需两个有利起点即可。若至多有一个，则相继的不利起点间距至多为 $20\tau\le0.5$，故全部落在同一间隙内。但其跨度至少为
+\[
+ 10\tau(J-2)\ge w-30\tau>0.189+9\tau ,
+\]
+末步使用 $w>0.77$ 及 $K\ge91$，矛盾。
+
+若 $w>5$，则所有起点的总跨度 $T=10\tau(J-1)$ 满足
+\[
+ T\ge\tau(m-19)>0.999w-0.511.
+\]
+以相邻有利区间的左端点为一个周期的两端，跨度内至少有 $T-2$ 个完整周期。因 $10\tau\le0.25$，每个完整周期至少含两个有利起点。它们提供的额外点数足以补足差额，因为
+\[
+ F(K)-F(m)\le2d<2.791+0.025w<2(T-2).
+\]
+下界得证。
+
+\subsection{对角方向附近的最大值}
+
+取 $X=x+y$，$Y=x-y$，$t=(1-s)/(1+s)\le1/20$。在 $X+tY,Y-tX$ 坐标中，两边长为 $n\sqrt{2(1+t^2)}$ 与 $W=5\sqrt{2(1+t^2)}<7.081$。每列至多容纳四点。任意两整点在原坐标中的距离平方是小于 $n^2+25$ 的整数。由 $2n^2+48<(r+1)^2$，列跨度至多为 $r$。
+
+假设点数超过 $4r$。经平移可令首末列为第 $0,r$ 列。按每列四点计算，总缺额至多为三。每个满列包含连续四个与列号同奇偶的行。在任一奇偶类中，相继满列的间距至多为八，故中心行号相差小于 $W-6+8t<2$。中心行号同奇偶，故必相同。存在相邻满列，其中心行号奇偶相反，差小于 $W-6+t<2$，故相差一。首八列和末八列中均有两种奇偶性的满列。前端取较高中心，后端取较低中心，得到
+\[
+ 7+(r-14)t<W.
+\]
+因 $r\ge25$，故 $rt<0.185$，从而 $n\sqrt{2(1+t^2)}<r$。首末列各点对的行号差 $q=Y_r-Y_0$ 均为负。两端共至少五点，故 $q$ 的极差至少为六。又 $rt-q<W<7.081$，于是 $q$ 的最大值只能是 $-1$。取相应点对得 $r-t<n\sqrt{2(1+t^2)}$，因此
+\[
+ 1\le r^2-2n^2<2rt+(rt)^2<1.
+\]
+矛盾。上界成立，定理得证。
+
+\appendix
+\section{起始长度的有效计算}\label{corr:effective}
+下面分别给出两个阈值的显式充分条件。第一个阈值保证方向定位，第二个阈值保证严格修正判据生效。这些估计偏保守。本节所引入的常数均为局部记号。
+
+\subsection{有限个参考方向}
+置 $\gamma=\sigma(\rho-h)>0$，选整数 $Q>4/\gamma$。令 $\mathcal V$ 由所有满足 $0\le b\le a\le Q$ 的本原向量 $(a,b)$ 组成。每个胜出方向都满足 $R<1/\gamma$，故 $\mathcal V$ 包含 $\mathcal F$。对任意角 $\theta\in[0,\pi/4]$，对 $j\tan\theta$ 的小数部分（$0\le j\le Q$）应用抽屉原理，可得 $1\le a\le Q$ 和 $0\le b\le a$，使 $|a\tan\theta-b|\le1/Q$。约去公因数只会使误差减小或不变。对所得的 $v\in\mathcal V$，置 $\delta=\theta-\arctan(b/a)$ 及 $t=\tan\delta$，则
+\[
+ R|\sin\delta|=|a\sin\theta-b\cos\theta|\le 1/Q.
+\]
+现在令 $\theta$ 为最优矩形的方向角。在任一胜出的有理方向上固定所选 $q$ 行，沿长边作平移并在一个周期上取平均。各行在 $X$ 方向的间距都为 $d$，故平均点数为 $qn/R=\rho n$。只需使长边避开整数行，余下不允许的平移便构成零测集。因此 $\sigma(E(n)-hn)\ge\gamma n$。
+
+定义
+\[
+ C_0=2hQ+4h^2+2h+1,\qquad T_0=2/\gamma,\qquad
+ D_0=T_0^2/2+hT_0,\qquad B_0=T_0+C_0+(h+1)D_0 .
+\]
+令 $I$ 为两条长边在 $X$ 轴上投影的交集，其长度为 $nR\cos\delta-hR|\sin\delta|$。区间 $I$ 上的纵截面为 $(z,z+H)$，其中 $z$ 是斜率为 $t$ 的仿射函数，$H=hR/\cos\delta$。记截面所含整数个数为 $g(X)$。先按水平行计数，再舍去两端，得到
+\begin{equation}\label{corr:integral}
+ \left|E(n)-\frac1d\int_I g(X)\,dX\right|
+ \le nR|\sin\delta|+C_0-h^2 .
+\end{equation}
+事实上，总共至多有 $nR|\sin\delta|+hR+1$ 行，每行计数误差至多为一。区间 $I$ 以外的总投影长为 $2hR|\sin\delta|$，每个截面至多含 $\sqrt2hR+1$ 行。将两端的积分除以 $d$，至多增加 $3h^2+2h$ 的误差。再用 $R\le\sqrt2 Q$ 即得。
+
+当 $t\ne0$ 时，$g$ 在每个长为 $1/|t|$ 的周期上的均值为 $H$。不满一周期的积分偏差至多为 $1/|t|$，且 $H|I|/d=hn-h^2|t|$。从而
+\[
+ \gamma n\le n/Q+C_0+1/(d|t|).
+\]
+只要 $n>4C_0/\gamma$，就得到 $|t|\le T_0/(dn)$。这在 $t=0$ 时也成立。特别地，
+\begin{equation}\label{corr:rough}
+ nR|\sin\delta|\le T_0,\qquad
+ H-hR\le hT_0^2/(2n^2),\qquad
+ nR-|I|\le D_0/n .
+\end{equation}
+末式来自 $1-\cos\delta\le t^2/2$ 和 $|\sin\delta|\le |t|$。
+
+\subsection{方向定位的阈值}
+对 $v\in\mathcal V$，记 $\mu_v$ 为 $hR$ 与最近整数的距离，若该距离为零则令 $\mu_v=1$。要求
+\begin{equation}\label{corr:net}
+ \begin{gathered}
+ n>\max\{h,\sqrt2 Q,4C_0/\gamma\},\qquad
+ hT_0^2/n^2<\mu_v\quad(v\in\mathcal V),\\
+ n\,\sigma(\rho-q/R)>B_0\quad(v\in\mathcal V\setminus\mathcal F).
+ \end{gathered}
+\end{equation}
+若 $hR$ 非整数，则 $g$ 只可能取 $hR$ 两侧的相邻整数，故 $\sigma(g-q)\le0$。由式~\eqref{corr:integral} 和式~\eqref{corr:rough}，再用 $q/d\le h+1$，得到 $\sigma(E(n)-nq/R)\le B_0$。
+
+若 $hR$ 是整数且 $t\ne0$，则 $0<H-hR<1$，而 $g-hR$ 非负，其在一个周期内的积分为 $(H-hR)/|t|$。不满一周期的积分相对于均值的偏差至多为此数。因 $\sqrt{1+t^2}-1\le t^2/2$，除以 $d$ 后的误差至多为 $hR|t|/(2d)\le hT_0/2$。若 $t=0$，因 $nR>d$，长边不能落在整数行上，故 $g=hR$。仍有 $\sigma(E(n)-nq/R)\le B_0$。利用式~\eqref{corr:net} 中与 $\rho n$ 的比较可知，所取方向 $v$ 必在 $\mathcal F$ 中。
+
+对这样的胜出方向，由 $g-q$ 不变号且 $\sigma(E(n)-\rho n)\ge0$，得到
+\[
+ \frac1d\int_I|g(X)-q|\,dX\le B_0 .
+\]
+对每个 $v\in\mathcal F$，令 $D_v=dB_0+D_0$，另要求
+\begin{equation}\label{corr:core}
+ nR>D_v+1,\qquad
+ \frac{T_0}{dn}\left(D_v+T_0^2/2+2hR\right)<\frac{\mu_v}{2}.
+\end{equation}
+为说明这两个条件的作用，置 $f'=H-\lfloor H\rfloor$。使 $g=q$ 的 $z$ 所在区间，求最大值时为 $(j-f',j)$，求最小值时为 $[j,j+1-f']$，其中 $j\in\mathbb Z$。相邻区间的间隙长度至少为 $\mu_v/2$。若穿过整个间隙，所需的 $X$ 长度会超过 $dB_0$，与上述积分界矛盾。因此在一个长至少为 $nR-D_v$ 的区间内，始终选中同一组行。
+
+在此区间内，求最大值时与外部行的间距至少为 $1-f'$，求最小值时所选行的内部余量至少为 $f'$。二者均不小于 $\mu_v/2$。总投影超出中间区间的部分至多长 $D_v+2hR$。每个所选行的纵向区间都包含中间区间，且长度为 $S\le nR+T_0^2/2$，故超出的部分至多长 $D_v+T_0^2/2$。由式~\eqref{corr:core} 可知，两种情形中延长的长边所产生的额外偏移均小于相应的余量。这就证明了前文所用的全部定位结论。取任一整数 $N_{\rm loc}$，使之对规定的有限方向列表满足式~\eqref{corr:net} 和式~\eqref{corr:core}，即可作为定位阈值。
+
+\subsection{严格判据的生效阈值}
+对 $n\ge N_{\rm loc}$，由中间区间的长度得到显式界
+\[
+ k|t|\le U_v(n):=\frac{nR+1}{nR-D_v}
+                 \left(F+\frac{hT_0^2}{2n^2}\right).
+\]
+要求每个胜出方向满足 $U_v(n)<1$ 和 $(q-1)T_0/(dn)<1$。对每个整数 $1\le g\le\min(q-1,d-1)$，置 $r_g=2Fg+\sigma F^2$，再要求
+\begin{equation}\label{corr:uppertest}
+ 2gU_v(n)+\sigma U_v(n)^2+g^2\left(\frac{T_0}{dn}\right)^2
+       <\lfloor r_g\rfloor+1.
+\end{equation}
+左端单调下降至 $r_g$。由式~\eqref{corr:squared} 可得 $c\le\lfloor r_g\rfloor$。若 $r_g$ 为整数，关于矩形对角线长的论证排除了等号。
+
+为保证充分性，对每个这样的 $g$ 和每个整数 $1\le c<r_g$，选取有理数 $u$ 使 $0<u<F$ 且 $c<2ug+\sigma u^2$。置 $P=nR-1$ 并要求
+\begin{equation}\label{corr:lowertest}
+ \begin{gathered}
+ \frac{u(q-1)}P<1,\qquad
+ \frac{(c+g^2)u^2}{P^2}<2ug+\sigma u^2-c,\\
+ \frac{u}{P}+\frac{hR u^2}{2P^2}<
+       \min\{hR-u-q+1,\ q+1-hR-u\}.
+ \end{gathered}
+\end{equation}
+这里 $k\ge P$。取 $|t|=u/k$ 时，第一项条件保持不同列之间的次序，第二项推出式~\eqref{corr:squared}。对第三项，允许的行号区间中心移动总量至多为 $u+u/P$，区间长度与 $hR$ 之差的绝对值至多为 $hR u^2/(2P^2)$。因此前文的构造在此范围内有效。
+
+取满足以上有限项检验的 $N_{\rm test}\ge N_{\rm loc}$，其后的所有整数也均满足。这是一个会终止的计算过程。可以不断将 $n$ 加倍，直至各界成立，并用包围平方根的有理区间检验严格不等式。比较 $q/R$ 时的平局可通过平方判定。式~\eqref{corr:uppertest} 中需要取整，而 $r_g$ 恰在 $g=J$ 时为整数，可先单独判断。其余含代数常数的比较也可通过实代数数的精确运算判定等号。若只用有理区间处理关于 $n$ 的严格不等式，遇到无法判定的区间比较时，可同时增大 $n$ 和计算精度，因为各极限不等式都留有正余量。
+
+对佩尔轨道的分类，可再要求 $n>4\lambda$，其中 $\lambda$ 沿用轨道构造中的定义。事实上，$|C|<2\lambda^2$ 推出 $|K-n\lambda|<2\lambda/n<1/2$。当 $e_i$ 不整除 $K$ 时，必有 $|k_i-nR_i|>1/(2e_i)$，所以 $|k_i^2-d_i n^2|>nR_i/(2e_i)>2d_i$。故同一有限过程还给出了轨道判定的起始界。原则上，可对更短的长度使用文献~\cite{extrema} 中的精确有限枚举。
+
+
+\subsection{统一的多项式界}
+\begin{corollary}\label{corr:poly}
+对每个正整数 $h$，定理~\ref{corr:main} 中的最大值与最小值公式均在下列范围内成立：
+\begin{equation}\label{corr:polyn}
+ n\ge 2^{22}(h+1)^{11}.
+\end{equation}
+此为充分条件，不用于估计公式最早生效的长度。
+\end{corollary}
+\begin{proof}
+置 $z=h+1\ge2$，取 $Q=16z$。由对角方向的比较有 $\gamma>1/(4z)$，从而
+\[
+ T_0<8z,\quad D_0<40z^2,\quad C_0<40z^2,\quad B_0<64z^3 .
+\]
+在 $\mathcal V$ 中有 $d\le512z^2$、$R<23z$。在 $\mathcal F$ 中有 $d<16z^2$、$D_v<1100z^5$。把 $h^2d$ 与最近整数的平方作差并因式分解，连同 $hR$ 为整数时的约定，可得 $\mu_v\ge1/(2hR+1)>1/(48z^2)$。将任一未胜出方向 $v$ 与胜出方向 $w$ 比较，分别记平方范数为 $d_v,d_w$。两系数的平方之差的绝对值至少为 $1/(d_v d_w)$，两系数本身之和至多为 $2z$。故
+\[
+ \sigma(\rho-q/R)\ge\frac{1}{2z d_v d_w}\ge\frac{1}{16384z^5}.
+\]
+在式 \eqref{corr:polyn} 的范围内，这些界保证式 \eqref{corr:net} 与 \eqref{corr:core} 成立。特别地，式 \eqref{corr:core} 第二个不等式中的偏移量小于 $8z(1100z^5+40z^2)/n<1/(96z^2)$。
+
+对胜出方向，有 $q\le5z^2$、$nR-D_v>n/2$，于是
+\[
+ U_v(n)-F\le \frac{2(D_v+1)}n+\frac{128z^3}{n^2}
+ <\frac{2300z^5}{n}.
+\]
+由 $\mu_v$ 的界知该量小于 $1-F$，且 $(q-1)T_0/(dn)<1$。若 $g\ne J$，$r_g$ 中唯一的无理项为 $\sigma\,2h(g-J)R$，绝对值小于 $40z^4$。该项的平方为整数，故 $\dist(r_g,\mathbb Z)>1/(81z^4)$。若 $g=J$，则 $r_g$ 为整数。两种情形下式 \eqref{corr:uppertest} 左端超出 $r_g$ 的量都至多为
+\[
+ 2(g+1)\frac{2300z^5}{n}+\frac{1600z^6}{n^2}
+ <\frac{25000z^7}{n}<\frac{1}{81z^4}.
+\]
+因此，即使判定阈值非常接近整数，式 \eqref{corr:uppertest} 仍成立。
+
+最后置 $\varepsilon=1/(2048z^6)$，在 $F-\varepsilon$ 与 $F-\varepsilon/2$ 之间严格选取有理数 $u$。此区间位于正半轴。若 $1\le c<r_g$，则 $r_g-c>1/(81z^4)$。将 $F$ 换成 $u$ 的损失至多为 $2(g+1)\varepsilon<1/(162z^4)$。因 $P=nR-1>n/2$，式 \eqref{corr:lowertest} 三个左端的上界分别为
+\[
+ \frac{10z^2}{n}<1,\quad
+ \frac{100z^4}{n^2}<\frac1{162z^4},\quad
+ \frac3n<\frac{\varepsilon}{2}.
+\]
+这里使用了 $c+g^2<(g+1)^2$，且式 \eqref{corr:lowertest} 最后一项的右端为 $F-u>\varepsilon/2$。全部充分条件均成立。
+\end{proof}
+
+\section*{研究贡献与评议状态}
+杨质文发起研究并要求公开发布。选题、推导与复核、撰稿、编程和计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{extrema} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.pdf}.
+\bibitem{diagonal} Z. Yang. When does the diagonal miss both lattice point extrema in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/diagonal.pdf}.
+\bibitem{pell} E. J. Barbeau. \emph{Pell's Equation}. Problem Books in Mathematics. Springer, New York, 2003. \url{https://doi.org/10.1007/b97610}.
+\end{thebibliography}
+\end{document}

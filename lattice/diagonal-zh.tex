@@ -16,7 +16,7 @@
 \theoremstyle{definition}
 \newtheorem{theorem}{定理}
 \newtheorem{lemma}{引理}
-\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
 \renewcommand{\arraystretch}{1.16}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small 长矩形中的对角方向}\fancyhead[R]{\small 杨质文}\fancyfoot[C]{\thepage}
@@ -194,7 +194,7 @@
 \section*{研究贡献与评议状态}
 
 杨质文发起本研究并要求公开发布。选题、论证、撰文、编程及所报告的计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
-\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{r1} H. Pfoertner. OEIS A354702. Minimum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354702}
 \bibitem{r2} H. Pfoertner. OEIS A354704. Maximum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354704}
 \bibitem{r3} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Companion preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.html}

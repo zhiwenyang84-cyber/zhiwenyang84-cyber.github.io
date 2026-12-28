@@ -2,7 +2,7 @@
 % UTF-8. Run XeLaTeX twice for references.
 \documentclass[11pt,a4paper]{article}
 \usepackage{fontspec}
-\usepackage[a4paper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage[a4paper,top=26mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,caption,fancyhdr}
 \usepackage[unicode,hidelinks]{hyperref}
 \urlstyle{same}
@@ -17,7 +17,7 @@
 \theoremstyle{definition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
 \renewcommand{\arraystretch}{1.16}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small Lattice point extrema in rotating rectangles}\fancyhead[R]{\small Zhiwen Yang}\fancyfoot[C]{\thepage}
@@ -27,6 +27,7 @@
 \author{Zhiwen Yang}
 \date{\small Preprint, 27 December 2026}
 \begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \maketitle
 \begin{abstract}
 We determine the least and greatest numbers of lattice points inside a freely placed $n\times h$ rectangle for integral $n\ge h$ and $1\le h\le 4$, subject to a lattice-free boundary. At width three the directions $(2,1)$ and $(1,1)$ always attain the two respective extrema. At width four the diagonal gives the minimum, while the maximum exceeds the diagonal count by one precisely at the lengths determined by $r^{2}-2n^{2}=1$. The proof for widths three and four combines exact finite enumeration with estimates on long strips. We give the complete decision procedure and separate the finite checks from the uniform estimates.
@@ -249,7 +250,7 @@ Run \texttt{node verify.mjs} and compare its standard output with \texttt{result
 \section*{Contributions and review status}
 
 Zhiwen Yang initiated the project and requested public release. An OpenAI language model selected the problems, developed the arguments, wrote the text and programs, and ran the reported computations. This preprint has not undergone independent peer review. The literature search was limited and no priority claim is made.
-\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{r1} H. Pfoertner. OEIS A354702. Minimum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354702}
 \bibitem{r2} H. Pfoertner. OEIS A354704. Maximum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354704}
 \bibitem{r3} The OEIS Foundation. Pell solutions, A060645 and A023039. \url{https://oeis.org/A060645}

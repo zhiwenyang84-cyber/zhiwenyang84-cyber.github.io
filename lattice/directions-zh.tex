@@ -1,0 +1,278 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{example}{例}
+\newtheorem{remark}{注}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 长矩形的最优方向}
+\fancyhead[R]{\small 杨质文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={长矩形整点计数中各方向的最优频率},pdfauthor={杨质文},pdfsubject={Geometry of numbers},pdfkeywords={整点，最优方向，自然密度，均匀分布}}
+\title{\bfseries\LARGE 长矩形整点计数中各方向的最优频率}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 28 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+固定整数宽度，考察哪些长边方向能在正密度的整数长度集合上使矩形内部整点数达到全局极值。对平方范数 $D$ 非完全平方数的任一本原方向，本文给出满足该条件的宽度的精确自然密度 $p(D)$。最小值与最大值服从同一边缘分布。进一步刻画多个指定方向同时最优的条件，分类对应两个相反极值的方向对，并用朗道--拉马努金定理估计 $p(D)$ 的衰减速度。通过剥离平方因子，区分主项系数相同与精确计数相同的情形。
+\par\medskip\noindent\textbf{关键词\quad }整点，最优方向，自然密度，均匀分布
+\par\noindent\textbf{MSC 2020. }11H06, 11K06, 11N25, 52C05
+\end{abstract}
+\section{长度与宽度的两层计数}
+固定正整数 $h$。在单位方格上任意平移和旋转 $n\times h$ 开矩形，其中 $n\ge h$ 为整数，边界不经过 $\Z^2$ 中的点。考察内部整点数的最小值或最大值，约定与文献 \cite{oeis} 一致。若长边取某个方向时有一种平移实现全局极值，就说该方向在长度 $n$ 处\emph{达到}这一极值。不同方向、不同长度和不同极值可以各自选择平移。
+
+先让长度变化。若达到某一极值的整数长度集合具有正自然密度，就称该方向在宽度 $h$ 下对这一极值\emph{反复最优}。再让宽度变化，求使该方向反复最优的宽度集合的自然密度。区分这两层计数十分重要。例如，宽度为 $381$ 时，方向 $(1,1)$ 和 $(7,1)$ 对最大值均反复最优，但分别在密度为 $43/50$ 和 $1/5$ 的长度集合上达到最大值，二者交集的密度为 $3/50$。
+
+将方格对称变换下等价的方向视为同一方向。有理方向有唯一的本原代表 $(a,b)$，其中 $a\ge b\ge0$，记 $D=a^2+b^2$。若 $D$ 不是完全平方数，写成 $D=m^2d$，其中 $d$ 无平方因子，称为 $D$ 的无平方因子部分。定义
+\begin{align*}
+\cS&=\{d>1:\ d\text{ 无平方因子，且可写成两个整数的平方和}\},\\
+N(x)&=\#\{d\in\cS:d\le x\},\qquad H(x)=\prod_{\substack{d\in\cS\\d\le x}}\sqrt{d/x}.
+\end{align*}
+集合 $\cS$ 的前几项为 $2,5,10,13,17,26,29$，空积取一。对 $D\ge2$ 记
+\begin{equation}\label{eq:p}
+p(D)=\frac12\int_D^\infty H(x)\,\frac{dx}{x}.
+\end{equation}
+
+\begin{theorem}\label{th:main}
+对最小值或最大值任选其一，并给定有限个方向，至少一个。若这些方向均为有理方向，平方范数均非完全平方数且有相同的无平方因子部分，则存在自然密度为 $p(D_*)>0$ 的宽度集合，使所给各方向在同一个正密度长度集合上都能达到该极值。这里 $D_*$ 为所给方向的最大平方范数，密度取遍所有满足条件的正整数宽度。其余情形下没有满足要求的宽度。
+\end{theorem}
+
+
+特别地，两种极值的边缘分布相同。对角方向对指定极值反复最优的宽度比例约为 $60.42\%$。任给正整数 $k$，都有正密度的宽度允许至少 $k$ 个不同方向同时反复最优。事实上，平方范数 $2\cdot 5^{2j}$（$0\le j<k$）均有本原表示。取高斯整数 $(1+i)(2+i)^{2j}$ 的实部与虚部即可，因为共轭素元 $2-i$ 不整除此数，而因子 $1+i$ 只出现一次。
+
+先前的研究 \cite{extrema,diagonal} 处理了若干小宽度和对角方向的失效问题。定理~\ref{th:main} 涵盖任意固定方向。证明中要区分两种并列情形，即不同本原向量可有相同范数，以及不同范数可给出相同的单位长度计数主项。单凭主项的并列关系，尚无法判断给定长度下哪个方向真正达到极值。
+
+\section{从长带计数到精确极值}
+\subsection{几何约化}
+以负号表示求最小值，正号表示求最大值。对本原方向取坐标
+\[
+ X=ax+by,\quad Y=ay-bx,\quad R=\sqrt D.
+\]
+每个整数行均出现。若 $b>0$，格条件为 $Y\equiv ab^{-1}X\pmod D$，故每行每连续 $D$ 列恰有一个格点。记 $q_-(D)=\lfloor hR\rfloor$、$q_+(D)=\lceil hR\rceil$，并置
+\begin{equation}\label{eq:g}
+g_D^-=h-q_-(D)/R,\qquad g_D^+=q_+(D)/R-h .
+\end{equation}
+精确取该方向时，可通过平移选出连续 $q_\pm(D)$ 行和连续 $K_\pm(D)$ 列，其中 $K_\pm$ 对 $nR$ 作相同取整。合法摆法的计数局部不变，故可取一般位置。由集合包含关系可知，上述行列数对应最优取整，任意起始行列均可实现。借助格平移可使首行为零，试遍起始列模 $D$ 的各个余数即得该方向的精确极值，其值为 $nq_\pm(D)/R+O_D(q_\pm(D))$。
+
+对指定极值，使式 \eqref{eq:g} 的改进量最大的方向称为主项最优方向，所成集合记为 $\mathcal L$。对角方向的改进量为正，而任一方向的改进量小于 $1/R$，故 $\mathcal L$ 非空且有限，并且不含平方范数为完全平方数的方向。
+
+\begin{lemma}\label{lem:sparse}
+固定 $h$ 后，在不超过 $X$ 的长度中，除 $O_h(\log X)$ 个例外外，全局极值都等于 $\mathcal L$ 中的最佳计数。任一不属于 $\mathcal L$ 的固定方向，无论斜率有理与否，都至多在有限多个长度处达到全局极值。
+\end{lemma}
+\begin{proof}
+从文献 \cite[第 2 节]{diagonal} 的定位引理即可推出结论。该引理采用相同的开矩形和边界约定。它指出，任一最优角度与 $\mathcal L$ 中某个方向之差为 $O_h(1/n)$。在该方向的放大坐标中，求最大值时只能用连续的 $q_+(D)$ 行，求最小值时有连续 $q_-(D)$ 行在两短边间完整保留。仅由角度估计即得末项断言。
+
+角差为 $\delta$ 时，矩形在 $X$ 轴上的投影和两条长边投影的交集长度分别为 $nR\cos\delta\pm hR|\sin\delta|=nR+O_h(1/n)$。若 $\dist(nR,\Z)>C_h/n$，其中 $C_h$ 充分大，则外投影至多覆盖 $\lceil nR\rceil$ 列，内投影至少包含 $\lfloor nR\rfloor$ 列。由上述行的包含关系，精确方向的最佳计数至少能达到倾斜摆法的效果。
+
+当 $B\le n<2B$ 时，不同 $nR$ 的小数部分在圆周上的距离至少为 $1/(2BR+1)$。这是因为对 $1\le j<B$ 和最接近 $jR$ 的整数 $k$，有 $|j^2D-k^2|\ge1$。所以每个二进区间至多有 $O_h(1)$ 项不满足距离条件。对各区间和有限集 $\mathcal L$ 求和即可。
+\end{proof}
+
+\subsection{并列关系与共同周期}
+对 $d\in\cS$ 置 $r_d=d^{-1/2}$、$X_d=\fr{h\sqrt d}/\sqrt d$，其中大括号表示小数部分。两种改进量分别为 $X_d$ 与 $r_d-X_d$。每个 $d\in\cS$ 都有本原表示，由两平方和定理，本原向量的非完全平方范数 $D$ 的无平方因子部分也在 $\cS$ 中。当 $D=m^2d$ 时有
+\begin{equation}\label{eq:tie}
+g_D^\pm\le g_d^\pm,\qquad
+g_D^\pm=g_d^\pm\quad\Longleftrightarrow\quad g_d^\pm<1/(m\sqrt d).
+\end{equation}
+对最小值，这正是 $u=h\sqrt d$ 时的不等式 $\fr{mu}\le m\fr u$ 及其等号条件。对最大值改用 $-u$ 即可。不同 $d$ 的同号改进量不可能相等，否则两平方根之比为有理数。因此对每种极值，都有唯一胜出的无平方因子部分，记作 $W_\pm(h)$。
+
+\begin{proposition}\label{prop:period}
+每个主项最优方向都反复最优。固定极值种类后，全部主项最优方向在同一长度集合上同时达到极值，该集合的密度是正有理数。指定其中哪些方向达到极值、哪些未达到，相应的长度密度也存在且为有理数。
+\end{proposition}
+\begin{proof}
+写 $d=W_\pm(h)$，用 $i$ 标记主项最优方向，令 $D_i=m_i^2d$。各方向行数为 $m_iq$，其中 $q=q_\pm(d)$。令 $L$ 为各 $m_i d$ 的最小公倍数，$M=\max_i m_i$，令 $z=n\sqrt d\bmod L$ 取值于 $[0,L)$。计数规则中若将 $n\sqrt d$ 增加 $L$，方向 $i$ 就增加 $m_i L$ 列，恰为整数个周期。每个计数都增加同一整数 $qL/d$，故各方向计数的次序只取决于 $z$，且只可能在有理分点 $j/m_i$ 处改变。
+
+求最小值时取 $0<z<1/M$，求最大值时取 $L-1/M<z<L$。在相应区间内各方向列数均为完整周期，所有方向并列。由 $z$ 的均匀分布，共同达到极值的比例至少为 $1/(LM)$，有限划分则给出各类情形的有理比例。引理~\ref{lem:sparse} 排除的仅为零密度集合。
+\end{proof}
+
+\section{按宽度计的分布律}
+\subsection{有限维分布与统一尾界}
+对任意有限个不同的 $d\in\cS$，数 $1$ 和各 $\sqrt d$ 在 $\mathbb Q$ 上线性无关。事实上，添加所涉及的各个素数的平方根。由唯一分解，素数在模平方的乘法群中独立，因此在所得多二次扩张中可以独立改变各个素数平方根的符号。不同无平方因子单项式对应不同的符号特征。将线性关系乘以各特征并对变号取平均，即可逐一分离其系数。
+
+由外尔判据 \cite{weyl}，当宽度变化时，任意有限组 $X_d$ 的极限分布是区间 $[0,r_d]$ 上相互独立的均匀分布。单看一种极值时，可同时反射全部变量，因此两种改进量服从同一分布。联合考察两种极值时，必须保留关系 $g_d^-+g_d^+=r_d$。
+
+固定一种极值。对 $T\ge2$，所有被略去的 $d>T$ 的改进量均小于 $1/\sqrt T$。由有限维均匀分布，保留的改进量均不超过 $1/\sqrt T$ 的极限概率为 $H(T)$。当 $T$ 增大时，$H(T)\le\sqrt{2/T}\to0$。故将比较截断至 $T$，对任一胜出事件上下密度的影响至多为 $H(T)$，若同时考虑两种极值则至多为 $2H(T)$。这样就可以对无穷多个竞争方向作极限比较。
+
+\begin{proof}[定理~\ref{th:main} 的证明]
+必要性来自引理~\ref{lem:sparse} 和式 \eqref{eq:tie}。设给定方向有相同的无平方因子部分 $d$。由命题~\ref{prop:period} 和式 \eqref{eq:tie}，所求事件等价于 $d$ 胜出且其改进量 $t$ 小于 $1/\sqrt{D_*}$。对固定的 $t>0$，仅有限多个竞争者有机会超过 $t$。将独立均匀分布积分得到
+\begin{align*}
+ \int_0^{1/\sqrt{D_*}}\sqrt d\!
+ \prod_{\substack{e\in\cS\\e\ne d}}\min(1,t\sqrt e)\,dt
+ &=\int_0^{1/\sqrt{D_*}}\! H(t^{-2})\,\frac{dt}{t}
+ =p(D_*).
+\end{align*}
+第一个等号补回了因子 $t\sqrt d$。被积函数在正数处为正，所以积分严格为正。证毕。
+\end{proof}
+
+\subsection{哪些方向可以同时出现？}
+\begin{theorem}\label{th:joint}
+对最小值和最大值各指定一个有理方向，其平方范数 $D,E$ 均非完全平方数。存在正密度的宽度，使两方向在同一个正密度长度集合上分别达到对应极值，当且仅当满足以下条件之一。
+\begin{enumerate}
+\item 至少一项为 $2$，另一项只须满足上述假设。
+\item 无序对为 $\{5,10\}$ 或 $\{5,13\}$。
+\end{enumerate}
+其余情形下不存在这样的宽度。
+\end{theorem}
+\begin{proof}
+记 $A=1/\sqrt2$，两无平方因子部分分别为 $d,e$。与对角方向比较可知，两个胜出改进量之和至少为 $A$。若 $d=e$，此和等于 $r_d$，故 $d=e=2$。若两个平方范数都不是 $2$，则两个改进量都不超过 $1/\sqrt5$，且因 $2/\sqrt{10}<A$，必有一项为 $5$。又因 $1/\sqrt5+1/\sqrt{17}<A$，另一项必小于 $17$。在 $5,10,13$ 中，刚证明的同一无平方因子部分条件排除了 $5$。
+
+若 $d\ne e$，宽度的精确联合密度为
+\begin{equation}\label{eq:joint}
+ \sqrt{de}\int_{\mathcal R}
+ \prod_{j\in\cS\setminus\{d,e\}}
+ \frac{\min(r_j,x)-\max(0,r_j-y)}{r_j}\,dx\,dy ,
+\end{equation}
+其中 $\mathcal R$ 由 $0<x<1/\sqrt D$、$0<y<1/\sqrt E$ 和 $x+y>A$ 给出。事实上，固定 $X_d=x$ 和 $r_e-X_e=y$ 后，其他各 $X_j$ 必须落在 $[0,r_j]$ 与 $[r_j-y,x]$ 的交集中。两个选定指标自动满足另一侧的比较。区域内点处各因子均为正，且除有限项外都等于一。在定理列出的无平方因子部分不同的情形，$\mathcal R$ 有非空内部。
+
+若 $d=e=2$，则令 $y=A-x$，从乘积中剔除 $2$，在 $0<x<1/\sqrt D$、$0<A-x<1/\sqrt E$ 上按测度 $dx/A$ 积分。只要 $D,E$ 至少一项为 $2$，该区间就非空。至此已证主项最优意义下的正密度。
+
+最后，固定一个满足条件的宽度。若 $d\ne e$，则由 $1,\sqrt d,\sqrt e$ 的有理线性无关性，命题~\ref{prop:period} 中的两个相位联合均匀分布，因此两个有利区间以正密度同时出现。若 $d=e=2$，两个互补改进量中至少一个不小于 $A/2$。由式 \eqref{eq:tie}，该侧的主项最优方向只有对角方向，除零密度的例外外所有长度都达到极值。另一侧使用命题~\ref{prop:period} 即可。这就证明了精确极值的结论。
+\end{proof}
+
+\section{尾部、并列与数值界}
+\subsection{精确尾部公式}
+对任一极值种类，使 $W_\pm(h)>T$ 的宽度的密度为
+\begin{equation}\label{eq:tail}
+ H(T)-N(T)p(T).
+\end{equation}
+事实上，若胜出指标超过 $T$，则所有改进量都小于 $1/\sqrt T$。后一个事件的密度为 $H(T)$。从中减去各个 $d\le T$ 在该阈值以下胜出的互斥事件，由定理~\ref{th:main} 中的相同积分，每项密度为 $p(T)$。特别地，$\sum_{d\in\cS}p(d)=1$。
+
+在相邻分点之间，若对 $a\le x<b$ 都有 $N(x)=k>0$，直接积分得到
+\begin{equation}\label{eq:sum}
+ p(a)-p(b)=\frac{H(a)-H(b)}k,\qquad 0<p(T)\le\frac{H(T)}{N(T)}\quad(T\ge2).
+\end{equation}
+其中不等式来自式 \eqref{eq:tail}。因此，只需有限次开方和有理运算，就能为任一 $p(D)$ 给出严格数值区间。
+
+\subsection{大平方范数下的衰减速度}
+\begin{theorem}\label{th:asym}
+以 $\mathcal K$ 表示朗道--拉马努金常数。当 $D\to\infty$ 时，
+\[
+ p(D)\sim\frac{H(D)}{N(D)},\qquad
+ \log p(D)\sim-\frac{\mathcal K}{2\zeta(2)}\frac{D}{\sqrt{\log D}}.
+\]
+\end{theorem}
+\begin{proof}
+令 $B(x)$ 为不超过 $x$ 的正整数中可以写为两平方和的数的个数。剥离平方因子后使用默比乌斯反演，得到
+\[
+ B(x)=\sum_{m\le\sqrt x}\bigl(1+N(x/m^2)\bigr),\qquad
+ 1+N(x)=\sum_{m\le\sqrt x}\mu(m)B(x/m^2).
+\]
+由朗道定理 \cite{moree}，$B(x)\sim\mathcal K x/\sqrt{\log x}$。对 $m>x^{1/4}$，平凡上界给出总贡献 $O(x^{3/4})$。对较小的 $m$，除以 $x/\sqrt{\log x}$ 后各项绝对值由常数倍的 $m^{-2}$ 控制。由控制收敛可得 $N(x)\sim \mathcal K x/(\zeta(2)\sqrt{\log x})$。对乘积取对数得到
+\[
+ \log H(D)=-\frac12\int_1^D N(u)\frac{du}{u}
+ \sim -\frac{\mathcal K D}{2\zeta(2)\sqrt{\log D}} .
+\]
+在式 \eqref{eq:p} 中令 $x=D\exp(2s/N(D))$，则
+\[
+ \frac{N(D)p(D)}{H(D)}
+ =\int_0^\infty\exp\left(-\int_0^s
+ \frac{N(D\exp(2v/N(D)))}{N(D)}\,dv\right)ds.
+\]
+由 $N$ 的渐近式和单调性，内层积分中的比值在有界区间上一致趋于一。该比值不小于一，故外层被积函数由 $e^{-s}$ 控制。积分极限为一，两项结论随之成立。
+\end{proof}
+
+\subsection{两类并列现象}
+以 $\nu(d)$ 表示满足 $a\ge b\ge0$ 的本原表示 $a^2+b^2=d$ 的个数。固定极值种类后，至少有两个反复最优的平方范数、至少有两个反复最优的方向，这两类宽度的密度分别为
+\begin{equation}\label{eq:ties}
+ \sum_{d\in\cS}p(25d),\qquad
+ \sum_{\substack{d\in\cS\\\nu(d)>1}}p(d)+
+ \sum_{\substack{d\in\cS\\\nu(d)=1}}p(25d).
+\end{equation}
+事实上，本原向量的平方范数既不被四整除，也没有模四余三的素因子。因此大于一的倍率 $m$ 至少为五。反过来，对任一 $d\in\cS$，$25d$ 都有本原表示。在高斯整数中，对 $d$ 的每个分裂素因子选择其上方的一枚素元，若 $d$ 为偶数则再取一个 $1+i$。然后乘以 $(2+i)^2$，若 $d$ 含因子五，则在表示 $d$ 时也选 $2+i$。所得高斯整数不被任何有理素数整除。由式 \eqref{eq:tie}，存在第二个反复最优的平方范数当且仅当胜出指标 $d$ 对应的 $25d$ 反复最优。若 $\nu(d)>1$，则平方范数为 $d$ 的方向本身已足够。不同胜出指标的事件互斥，式 \eqref{eq:tail} 控制可数并的尾部。
+
+\section{数值核对与实例}
+\subsection{前一百万个宽度}
+表~\ref{tab:densities} 区分极限密度与有限计数。程序 \texttt{spectrum.py} 用整数平方比较取整系数。对每个宽度，只有当现有改进量经核实超过余下全部平方根的倒数后才停止比较，另行检验可能的平方因子。因此每个计数列统计的是宽度个数，不同行所含宽度可以重叠。
+
+\begin{table}[htbp]
+\centering\small
+\caption{若干平方范数的理论密度和有限计数。末两列分别统计在 $h\le10^6$ 时相应方向对最小值、最大值反复最优的宽度个数。}\label{tab:densities}
+\begin{tabular}{@{}rcrrr@{}}
+\toprule
+$D$ & 代表方向 & $p(D)$ & 最小值 & 最大值\\
+\midrule
+ 2 &(1,1)&0.6042458484&604310&604290\\
+ 5 &(2,1)&0.2367013805&236685&236625\\
+10 &(3,1)&0.0785874974& 78527& 78566\\
+13 &(3,2)&0.0442936519& 44283& 44282\\
+17 &(4,1)&0.0221469845& 22081& 22139\\
+26 &(5,1)&0.0058207410&  5865&  5810\\
+50 &(7,1)&0.0002527305&   238&   257\\
+65 &(8,1)&0.0000436310&    40&    48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对理论密度取 $T=1200$，此时 $N(T)=203$。在每个整数分点用整数平方根把 $H(x)$ 夹在两个相邻的 $10^{-65}$ 倍数之间，再以有理运算累加式 \eqref{eq:sum}。余项 $p(T)$ 小于 $2.80\cdot10^{-50}$。计算式 \eqref{eq:ties} 时，程序 \texttt{ties.py} 用 $H(T)$ 控制所有 $d>T$ 的项之和，对 $d\le T<25d$ 的未计算项逐一用 $p(T)$ 控制。两种密度保留小数点后十二位分别为 $0.000252785250$ 和 $0.000300897308$。上述区间计算保证所列舍入值正确。有限宽度计数则单独核对算术判据。
+
+\subsection{宽度 381 的并列实例}
+在宽度 $381$ 下，对最大值主项最优的方向恰为 $(1,1)$ 和 $(7,1)$，行数分别为 $539$ 和 $2695$。共同的改进量超过 $1/10$，因此只须比较 $D<100$ 的情况。令 $z=n\sqrt2\bmod 10$、$j=\lfloor5z\rfloor$。对有 $q=AD+r$ 行的方向，连续 $K$ 列中的最大计数为
+\[
+ AK+\max_{0\le s<D}\sum_{X=s}^{s+K-1}
+ \mathbf 1\{(ab^{-1}X\bmod D)<r\}.
+\]
+比较时可取约化列数 $\lfloor j/5\rfloor+1$ 和 $j+1$，因为剔除的完整周期贡献相同。当 $j=9,14,19,24,29,34,39$ 时第二个方向严格占优，当 $j=4,44,49$ 时二者并列。在 $j=19$ 处，两个约化计数为 $1080$ 和 $1078$，相差两点。这里比较的是两个固定方向。引理~\ref{lem:sparse} 中的稀疏例外则涉及全部主项最优方向中的最佳计数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.24cm,y=1cm,font=\small]
+\foreach \i in {0,...,49}{\fill[inkblue] ({\i/5},0) rectangle ++(.2,.46);}
+\foreach \i in {4,44,49}{\fill[black!20] ({\i/5},0) rectangle ++(.2,.46);}
+\foreach \i in {9,14,19,24,29,34,39}{\fill[copper] ({\i/5},0) rectangle ++(.2,.46);}
+\foreach \i in {1,...,49}{\draw[white,line width=.48pt] ({\i/5},0)--++(0,.46);}
+\foreach \i in {0,...,10}{\draw (\i,0)--++(0,-.07) node[below]{\i};}
+\foreach \i in {4,44,49}{\node[font=\scriptsize] at ({(\i+.5)/5},.23){$=$};}
+\foreach \i in {9,14,19,24,29,34,39}{\node[white,font=\scriptsize] at ({(\i+.5)/5},.23){$+$};}
+\node[anchor=west] at (10.16,.23){$z$};
+\end{tikzpicture}
+\caption{宽度 $381$ 时一个周期内的比较。加号表示 $(7,1)$ 占优，等号表示并列，无标记区间表示 $(1,1)$ 占优。每个区间长 $1/5$。}
+\end{figure}
+
+程序 \texttt{phases.py} 还处理了 $65$ 的两种表示 $(8,1)$ 与 $(7,4)$。宽度为 $6842$、求最小值时，在 $65$ 个等长区间中，第一方向单独胜出 $13$ 个，并列 $34$ 个，第二方向单独胜出 $18$ 个。宽度为 $7887$、求最大值时，相应个数为 $49,16,0$。后一例中的第二方向虽从不严格胜过第一方向，却仍能反复最优。这里对固定方向的比较是精确的，对全局极值给出的是极限比例，不能据此确定某宽度的最后一个例外长度。
+
+\section*{研究贡献与评议状态}
+杨质文发起研究并要求公开发布。选题、推导与复核、撰稿、编程和计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{extrema} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.pdf}.
+\bibitem{diagonal} Z. Yang. When does the diagonal miss both lattice point extrema in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/diagonal.pdf}.
+\bibitem{weyl} H. Weyl. \"Uber die Gleichverteilung von Zahlen mod. Eins. \emph{Math. Ann.} \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}.
+\bibitem{moree} P. Moree. Counting numbers in multiplicative sets: Landau versus Ramanujan. 2011, Section~1. \url{https://arxiv.org/abs/1110.0708}.
+\end{thebibliography}
+\end{document}

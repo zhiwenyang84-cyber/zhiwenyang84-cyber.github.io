@@ -1,0 +1,24 @@
+d=5 gaps, sign 1 rows q mod 5, columns k mod 5
+0 3 4 4 3
+0 0 1 1 3
+0 0 1 0 2
+0 2 0 1 0
+0 3 1 1 0
+d=5 gaps, sign -1 rows q mod 5, columns k mod 5
+0 3 4 4 3
+0 3 1 1 0
+0 2 0 1 0
+0 0 1 0 2
+0 0 1 1 3
+feasible (signed norm, gap) after congruence tests: [(-4, 3), (-1, 4), (1, 2), (1, 3), (4, 4)]
+h,n,sign,q,k,signed_norm,gap,t,u2,v2a,baseline,constructed
+14,1292,1,32,2889,1,2,1/10700,30955106,3518234925,18490,18491
+27,305,-1,60,682,-1,4,1/2728,1860610,437216505,8184,8183
+485,987,1,1085,2207,4,4,-12/55175,121745257,3301461296680,478919,478920
+485,1292,1,1085,2889,1,3,-1/8667,25036800,81451745560,626913,626914
+h=2 n=3 equality test fails, baseline 7, diagonal 8
+tied winners verified at h=381 (maximum), h=6842 (minimum)
+primitive directions d<=34: 9
+window tests (1<=q<=3d, 1<=k<=d, both signs): 23310
+nonempty pairs of marked subsets: 6709986
+counterexamples to the endpoint rule: 0

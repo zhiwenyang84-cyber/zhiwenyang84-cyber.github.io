@@ -1,8 +1,8 @@
 % !TeX program = xelatex
 % UTF-8. Run XeLaTeX twice for references.
 \documentclass[11pt,a4paper]{article}
-\usepackage{fontspec}
-\usepackage[a4paper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage{fontspec,needspace}
+\usepackage[a4paper,top=26mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,caption,fancyhdr}
 \usepackage[unicode,hidelinks]{hyperref}
 \urlstyle{same}
@@ -17,7 +17,7 @@
 \theoremstyle{definition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
-\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
 \renewcommand{\arraystretch}{1.16}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small The diagonal in long rectangles}\fancyhead[R]{\small Zhiwen Yang}\fancyfoot[C]{\thepage}
@@ -27,6 +27,7 @@
 \author{Zhiwen Yang}
 \date{\small Preprint, 27 December 2026}
 \begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \maketitle
 \begin{abstract}
 Fix a positive integer width and let the integer length grow. We ask when no translate at slope one attains either the least or the greatest lattice point count over all placements with lattice-free boundary. Up to finitely many lengths, the failure set is either all lengths, the denominators of the positive solutions of $m^{2}-2n^{2}=1$, or the empty set. We give an exact test using four squared norms and compute the natural densities of the three classes of widths. The proof separates localization of optimal directions from a parity effect at the ends of the rectangle.
@@ -48,6 +49,7 @@ The first elements of $P$ are $2,12,70,408$. For $j\in \{2,5,10,13\}$ set $r_{j}
 Up to a finite symmetric difference, $T_{h}$ is the set of all positive integers if the diagonal loses both comparisons. It is $P$ if the diagonal wins only above, $x>1-A$, and $\lceil h\sqrt{2}\rceil$ is even. In every other case $T_{h}$ is finite.
 \end{theorem}
 
+\Needspace{12\baselineskip}
 The first width in the first case is 322. The first in the second case is 59. These are width statements and do not give an effective threshold in the length. For the densities put
 \begin{equation}
   L=A-B,\qquad a=1-A,\qquad u=C-L,\qquad v=D-L.
@@ -195,7 +197,7 @@ For example, at $h=59$ the lower comparison is won by 5 and the upper by 2. At $
 \section*{Contributions and review status}
 
 Zhiwen Yang initiated the project and requested public release. An OpenAI language model selected the problems, developed the arguments, wrote the text and programs, and ran the reported computations. This preprint has not undergone independent peer review. The literature search was limited and no priority claim is made.
-\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{r1} H. Pfoertner. OEIS A354702. Minimum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354702}
 \bibitem{r2} H. Pfoertner. OEIS A354704. Maximum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354704}
 \bibitem{r3} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Companion preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.html}
