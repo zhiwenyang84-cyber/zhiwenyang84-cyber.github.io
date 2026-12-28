@@ -1,0 +1,495 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Lattice point ranges in rectangles}
+\fancyhead[R]{\small Zhiwen Yang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Lattice point ranges in rectangles and a transition in their upper tail},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers},pdfkeywords={lattice points, discrepancy, uniform distribution, shrinking targets}}
+\title{\bfseries\LARGE Lattice point ranges in rectangles and a transition in their upper tail}
+\author{Zhiwen Yang}
+\date{\small Preprint, 28 December 2026}
+\begin{document}
+\maketitle
+\vspace{-0.95em}
+\begin{abstract}
+We study the range of interior lattice point counts under translations and rotations of rectangles with lattice-free boundary. For long rectangles of varying integer width, the limiting range per unit length has an atom of mass $0.20910\ldots$ and a quadratic upper tail. When both integer sides vary freely, normalization by their sum gives a cubic upper tail. For rectangles with longer side between $H/2$ and $H$, we determine the exponent of the number of pairs within $H^{-\theta}$ of the limiting upper endpoint. It changes at $\theta=1/3$.
+\par\medskip\noindent\textbf{Keywords. }lattice points, discrepancy, uniform distribution, shrinking targets
+\par\noindent\textbf{MSC 2020. }11H06, 11K06, 11J68, 52C05
+\end{abstract}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Mean}{\mathbb E}
+\newcommand{\gain}{\gamma}
+\newcommand{\pplus}[1]{(#1)_+}
+\newcommand{\tail}{\Psi}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\section{The two deviations from area}
+Place an open rectangle with integer sides $n\ge h\ge1$ in the plane. Its boundary must avoid $\Z^2$. Let $m(n,h)$ and $M(n,h)$ be the least and greatest possible numbers of interior lattice points under arbitrary translation and rotation, as in \cite{oeis}. Write
+\[
+ D_-(n,h)=\frac{nh-m(n,h)}{n},\qquad
+ D_+(n,h)=\frac{M(n,h)-nh}{n}.
+\]
+Their sum is the range per unit length. How often can both deviations be large?
+
+For each width put $\gamma_\pm(h)=\lim_{n\to\infty}D_\pm(n,h)$ and $R_h=\gamma_-(h)+\gamma_+(h)$. Section~2 proves existence. The winning directions were studied in \cite{directions}. Put
+\begin{gather*}
+\cS=\{d>1:d\text{ is squarefree and a sum of two integer squares}\},\qquad r_d=d^{-1/2},\\
+ A=r_2,\quad B=r_5,\quad C=r_{10},\quad D=r_{13}.
+\end{gather*}
+Let $U_d$ be independent uniform random variables on $[0,1]$, indexed by $\cS$. Define
+\begin{equation}\label{range:model}
+ X=\max_{d\in\cS} r_d U_d,\qquad Y=\max_{d\in\cS} r_d(1-U_d),\qquad R=X+Y.
+\end{equation}
+
+\begin{theorem}\label{range:joint}
+Choose $h$ uniformly from any block of $H$ consecutive positive integers. As $H\to\infty$, $(\gamma_-(h),\gamma_+(h))$ converges in distribution to $(X,Y)$. The same weak limit holds for $(D_-(n,h),D_+(n,h))$ if $n=n(h)$ satisfies $n(h)/h\to\infty$. For $x,y>0$ the limit has distribution function
+\begin{equation}\label{range:cdf}
+ \Prob(X\le x,Y\le y)
+ =\prod_{d\in\cS}\frac{\pplus{\min(x,r_d)-\max(0,r_d-y)}}{r_d},
+\end{equation}
+where $s_+=\max(s,0)$. For $0<x,y<A$ this is strictly below $\Prob(X\le x)\Prob(Y\le y)$. We have $A\le R\le A+B$, with a single atom of mass $0.2091048136\ldots$ at $A$, and
+\begin{equation}\label{range:top}
+ \Prob(R>A+B-\delta)=\frac{\delta^2}{AB}\qquad(0\le\delta\le B-C).
+\end{equation}
+\end{theorem}
+
+For a finite rectangle the normalized range is rational and cannot equal $A$. The atom describes a concentration near $A$ in the weak limit. For $R_h$ itself it gives the density of exact equality. We give a convergence rate valid at the jump, then count widths approaching the other endpoint. Section~\ref{range:both} considers the actual finite counts with both sides varying, normalized by $n+h$ to account for the two pairs of edges.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=7cm,y=5.35cm]
+\def\aa{0.707107}\def\bb{0.447214}
+\fill[inkblue!12] (0,\aa)--(\bb,\aa)--(\bb,\bb)--(\aa,\bb)--(\aa,0)--cycle;
+\draw[inkblue] (0,\aa)--(\bb,\aa)--(\bb,\bb)--(\aa,\bb)--(\aa,0);
+\fill[inkblue!77] (\bb,\aa)--({\bb-.1},\aa)--(\bb,{\aa-.1})--cycle;
+\fill[inkblue!77] (\aa,\bb)--({\aa-.1},\bb)--(\aa,{\bb-.1})--cycle;
+\draw[thick,copper] (0,\aa)--(\aa,0) node[midway,below left]{$x+y=A$};
+\draw[->] (0,0)--(.81,0) node[right]{$x$};
+\draw[->] (0,0)--(0,.83) node[above]{$y$};
+\foreach \t/\a in {\bb/B,\aa/A}{
+\draw (\t,0)--++(0,-.015) node[below]{$\a$};
+\draw (0,\t)--++(-.012,0) node[left]{$\a$};
+}
+\end{scope}
+\begin{scope}[shift={(7.15,0)},x=10.9cm,y=3.78cm]
+\draw[->] (-.042,0)--(.525,0) node[right]{$e$};
+\draw[->] (0,0)--(0,1.18) node[above]{$\Prob(R\le A+e)$};
+\draw[black!30,densely dashed] (0,1)--(.447214,1)--(.447214,0);
+\foreach \t/\a in {.2091048/0.209,1/1}{
+\draw (0,\t)--++(-.008,0) node[left]{$\a$};
+}
+\foreach \t/\a in {0/0,.2/0.2,.447214/B}{
+\draw (\t,0)--++(0,-.022) node[below]{$\a$};
+}
+\draw[inkblue,very thick] plot coordinates {(0.000000,0.209105) (0.004472,0.221485) (0.008944,0.233939) (0.013416,0.246453) (0.017889,0.259013) (0.022361,0.271610) (0.026833,0.284238) (0.031305,0.296892) (0.035777,0.309562) (0.040249,0.322243) (0.044721,0.334928) (0.049193,0.347608) (0.053666,0.360277) (0.058138,0.372930) (0.062610,0.385579) (0.067082,0.398228) (0.071554,0.410877) (0.076026,0.423527) (0.080498,0.436176) (0.084971,0.448825) (0.089443,0.461474) (0.093915,0.474123) (0.098387,0.486771) (0.102859,0.499418) (0.107331,0.512063) (0.111803,0.524704) (0.116276,0.537337) (0.120748,0.549960) (0.125220,0.562566) (0.129692,0.575149) (0.134164,0.587701) (0.138636,0.600216) (0.143108,0.612683) (0.147580,0.625091) (0.152053,0.637424) (0.156525,0.649662) (0.160997,0.661787) (0.165469,0.673783) (0.169941,0.685637) (0.174413,0.697335) (0.178885,0.708874) (0.183358,0.720233) (0.187830,0.731393) (0.192302,0.742360) (0.196774,0.753120) (0.201246,0.763683) (0.205718,0.774052) (0.210190,0.784214) (0.214663,0.794155) (0.219135,0.803860) (0.223607,0.813316) (0.228079,0.822505) (0.232551,0.831412) (0.237023,0.840020) (0.241495,0.848311) (0.245967,0.856292) (0.250440,0.864010) (0.254912,0.871456) (0.259384,0.878622) (0.263856,0.885496) (0.268328,0.892068) (0.272800,0.898329) (0.277272,0.904269) (0.281745,0.909930) (0.286217,0.915366) (0.290689,0.920573) (0.295161,0.925547) (0.299633,0.930285) (0.304105,0.934784) (0.308577,0.939039) (0.313050,0.943047) (0.317522,0.946810) (0.321994,0.950415) (0.326466,0.953894) (0.330938,0.957246) (0.335410,0.960472) (0.339882,0.963571) (0.344354,0.966543) (0.348827,0.969389) (0.353299,0.972109) (0.357771,0.974702) (0.362243,0.977168) (0.366715,0.979508) (0.371187,0.981722) (0.375659,0.983809) (0.380132,0.985770) (0.384604,0.987604) (0.389076,0.989312) (0.393548,0.990893) (0.398020,0.992347) (0.402492,0.993675) (0.406964,0.994877) (0.411437,0.995952) (0.415909,0.996901) (0.420381,0.997723) (0.424853,0.998419) (0.429325,0.998988) (0.433797,0.999431) (0.438269,0.999747) (0.442741,0.999937) (0.447214,1.000000)} -- (.502,1);
+\draw[copper,very thick] (0,0)--(0,.2091048);
+\fill[copper] (0,.2091048) circle (1.8pt);
+\draw[copper,fill=white] (0,0) circle (1.6pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Joint support and range distribution. The sloping segment carries the atom of the range. The two dark triangles correspond to $\delta=0.1$ in \eqref{range:top}. The curve is computed from \eqref{range:tail}.}
+\end{figure}
+
+\section{A geometric estimate and the limiting variables}
+\subsection{Uniform control in the thin regime}
+Write $\{t\}$ for fractional part. We give a short estimate sufficient for weak convergence. For a sharper estimate at all aspect ratios see \cite{uniform}.
+
+\begin{lemma}\label{range:geo}
+Put $G_\pm(h)=\max_{d\in\cS} r_d\{\mp h\sqrt d\}$. For $n\ge4h$,
+\[
+ 0\le D_\pm(n,h)-G_\pm(h)\le 8\sqrt{h/n}.
+\]
+In particular $G_\pm(h)=\gamma_\pm(h)$.
+\end{lemma}
+\begin{proof}
+For a primitive direction $(a,b)$ use coordinates $s=ax+by$, $w=ay-bx$, and put $d=a^2+b^2$, $L=\sqrt d$. The lattice in these coordinates has one residue class modulo $d$ in $s$ on each integer row $w$. In this direction a suitable transverse placement selects $\lfloor hL\rfloor$ or $\lceil hL\rceil$ consecutive rows. Averaging the longitudinal translation gives $n/L$ sites per row. This proves the lower bound for every $d\in\cS$, since each has a primitive representation. The maxima exist because the diagonal gains are positive and $r_d\to0$. For any other primitive norm squared $d=m^2d_0$ with $d_0>1$ squarefree, the two-square theorem gives $d_0\in\cS$, and $\{mt\}\le m\{t\}$ bounds its gains by those for $d_0$. A square gives zero gain.
+
+For a placement of angle $\theta\in[0,\pi/4]$ by symmetry, put $Q=\lfloor\sqrt{n/h}\rfloor$. The pigeonhole principle applied to the fractional parts of $j\tan\theta$ for $0\le j\le Q$ gives a primitive $(a,b)$ with $0\le b\le a\le Q$ such that, writing $\delta=\theta-\arctan(b/a)$,
+\[
+ L|\sin\delta|=|a\sin\theta-b\cos\theta|\le 1/Q,\qquad L\le\sqrt2\,Q.
+\]
+On the common projection $I$ of the two long sides onto the $s$ axis, the vertical section is $(z,z+W)$ with $z=z_0+ts$, $t=\tan\delta$ and $W=hL/\cos\delta$. Let $g$ count the integers in this section. If $N$ denotes the actual count, then
+\begin{equation}\label{range:rows}
+ \left|N-nh-\frac1d\int_I(g-W)\,ds\right|
+ \le nL|\sin\delta|+hL+1+\frac{2h|\sin\delta|}{L}
+ \le 5\sqrt{nh}.
+\end{equation}
+Indeed, replacing each horizontal count by the row length divided by $d$ costs at most one per row. Their sum is the integral of the vertical integer count divided by $d$. At the ends the integer count differs from section length by at most one, over a total projected length $2hL|\sin\delta|$. The integral of section length over the full projection is $dnh$.
+
+If $d|t|\ge1/\sqrt{nh}$, the integrand $g-W$ has period $1/|t|$, mean zero and absolute value at most one. The incomplete period contributes at most $\sqrt{nh}$ after division by $d$. Otherwise
+\[
+ 0\le W-hL\le hLt^2/2<1/(2L^3n)<1/(2hL+1).
+\]
+For nonintegral $hL$ the last quantity is at most the distance from $hL$ to an integer by factoring the difference of squares. Hence $g$ takes only the two integers adjacent to $hL$ almost everywhere. Since $|I|\le nL$, each signed contribution in \eqref{range:rows} is bounded above by $nG_\pm(h)+1$, allowing one for the change from $hL$ to $W$.
+
+For integral $hL$ and $t\ne0$, the nonnegative excess $g-hL$ has integral $(W-hL)/|t|$ over one period. Thus the incomplete period contributes to $d^{-1}\int_I(g-W)\,ds$ at most $(W-hL)/(d|t|)\le1$ in absolute value. For $t=0$ the long sides cannot lie on integer rows since $n>L$. In every case \eqref{range:rows} gives the asserted bound.
+\end{proof}
+
+\subsection{Independence and the diagonal constraint}
+For distinct $d\in\cS$, the square roots $\sqrt d$ together with $1$ are linearly independent over $\mathbb Q$. Indeed the prime square classes involved in any finite list are independent by unique factorization. In the resulting multiquadratic extension, independent sign changes on the prime roots give distinct characters for the squarefree monomials. Averaging against each character isolates its coefficient.
+
+Thus any finite vector $(\{h\sqrt d\})_d$ is uniformly distributed on its torus as $h$ ranges over a block of $H$ consecutive integers, uniformly in the starting point. Each fixed nonconstant Fourier mode has mean $O(1/H)$ by geometric summation. Omitting all $d>T$ changes either maximum by at most $T^{-1/2}$. By uniform approximation this gives the weak limit in \eqref{range:model}, and Lemma~\ref{range:geo} transfers it to the actual counts because bounded widths have vanishing frequency.
+
+The event in \eqref{range:cdf} restricts $r_dU_d$ to $[0,r_d]\cap[r_d-y,x]$. Multiplication gives the product, which has only finitely many nontrivial factors for $x,y>0$. At each $d$ the factor is at most the product of the marginal factors $\min(1,x/r_d)$ and $\min(1,y/r_d)$. This inequality is strict at $d=2$ if $0<x,y<A$.
+
+The diagonal alone gives $X+Y\ge A$. If the two maxima occur at a common index then it must be $2$ and $R=A$. Distinct indices give $R\le A+B$. Almost surely each variable has a unique maximizing index, by continuity and the decay of $r_d$. On any fixed pair of distinct indices their joint law restricted to that event is absolutely continuous, being dominated by the unrestricted law of those two coordinates. The only singular mass therefore lies on $x+y=A$. The remaining support is the closure of the region $0<x,y<A$, $x+y>A$, $\min(x,y)<B$. For example, if $y<B$, choose $r_2U_2$ near $x$ and $B(1-U_5)$ near $y$. Every other constraint has positive slack on some interval, and all but finitely many are automatic. Reflection handles $x<B$.
+
+\section{An exact law for the range}
+Remove the diagonal and write
+\[
+ U=\max_{d\ge5}r_d U_d,\qquad V=\max_{d\ge5}r_d(1-U_d),\qquad
+ \tail(t)=\Prob(U>t)=1-\prod_{d\ge5}\min(1,t/r_d)
+ \quad(t\ge0),
+\]
+with indices restricted to $\cS$. Set $u=B+C-A$, $v=B+D-A$, both positive, and define
+\begin{equation}\label{range:J}
+ J(e)=\frac{\pplus{u-e}^2+\pplus{v-e}^2}{BC}
+       -\frac{2\pplus{v-e}^3}{3BCD}\qquad(e\ge0).
+\end{equation}
+
+\begin{theorem}\label{range:sum}
+For $0\le e\le B$,
+\begin{equation}\label{range:tail}
+ \Prob(R>A+e)
+ =\frac{1}{A}\left(2\int_e^B\tail(t)\,dt+eJ(e)-\int_e^B J(t)\,dt\right).
+\end{equation}
+In particular, define $I_j=A^{-1}\int_0^B t^j\tail(t)\,dt$ and $J_j=A^{-1}\int_0^B t^jJ(t)\,dt$. Then $\Prob(R=A)=1-2I_0+J_0$ and, for integers $j\ge1$,
+\begin{equation}\label{range:moments}
+ \Mean[(R-A)^j]=2I_j+(j-1)J_j,\qquad
+ \Mean X^j=\Mean Y^j=\frac{A^j}{j+1}+jI_j.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First $J(e)=\Prob(U+V>A+e)$. Indeed, the event requires exactly one side to be won by $5$, since $2C<A$ and $B<A$. Write $W=\max_{d\ge10} r_d(1-U_d)$. By reflection and independence,
+\[
+ \Prob(U+V>A+e)=2\Prob(BU_5+W>A+e)
+ =\frac2B\Mean\pplus{W-(A-B+e)} .
+\]
+In fact $BU_5+W>A+e$ forces $BU_5>A-C>C$ and $W>B(1-U_5)$. Above $A-B>r_{17}$ only $10$ and $13$ matter for $W$, so its tail there is
+\[
+ \Prob(W>t)=\pplus{1-t/C}+(t/C)\pplus{1-t/D}.
+\]
+Integrating from $A-B+e$ to $C$ when the lower endpoint is smaller, and taking zero otherwise, gives \eqref{range:J}.
+
+Now condition on $U,V$. Put $Z=AU_2$, a uniform variable on $[0,A]$ independent of them. Since
+\[
+ R=\max(A,U+V,A+U-Z,Z+V),
+\]
+the conditional probability of $R\le A+e$ is
+\[
+ \mathbf1_{\{U+V\le A+e\}}
+ \left(1-\frac{\pplus{U-e}+\pplus{V-e}}A\right).
+\]
+Indeed $Z$ must lie between $\pplus{U-e}$ and $A-\pplus{V-e}$, an ordered pair of endpoints when $U+V\le A+e$. Without the indicator the expectation is $1-(2/A)\int_e^B\tail(t)\,dt$. On the omitted event both $U$ and $V$ exceed $e$, so the expression in parentheses equals $(2e-(U+V-A))/A$. Its contribution there is
+\[
+ \frac1A\left(eJ(e)-\int_e^B J(t)\,dt\right).
+\]
+Subtraction proves \eqref{range:tail}. For $C\le e\le B$, $J(e)=0$ and $\tail(e)=1-e/B$, giving \eqref{range:top}. The range moments follow by integrating the tail against $je^{j-1}$. For $0<t<A$ one has $\Prob(X\le t)=(t/A)(1-\tail(t))$, which gives the marginal moments.
+\end{proof}
+
+The correction involving $J$ vanishes in the first moment but affects the variance. In particular
+\begin{align*}
+ \operatorname{Var}(R)&=2I_2+J_2-4I_1^2,\\
+ \operatorname{Cov}(X,Y)&=-A^2/12+AI_1-I_2-I_1^2+J_2/2.
+\end{align*}
+We evaluate these quantities in Section~\ref{range:numerics}.
+
+\section{A uniform rate over width intervals}
+Write $\Prob_{b,H}$ for the uniform measure on $b<h\le b+H$, with $b\ge0$ integral. Let $\mathcal K$ be the Landau--Ramanujan constant and let $\zeta$ denote the Riemann zeta function. All logarithms are natural.
+
+\begin{theorem}\label{range:rate}
+For every $0<c<\mathcal K/(\zeta(2)\log 2)$, uniformly in $b$,
+\begin{align*}
+ &\sup_{x,y}\left|\Prob_{b,H}(\gamma_-(h)\le x,\gamma_+(h)\le y)-\Prob(X\le x,Y\le y)\right|\\
+ &\quad+\sup_s\left|\Prob_{b,H}(R_h\le s)-\Prob(R\le s)\right|\\
+ &\hspace{30mm}\ll_c \exp\left(-c\log\log H\sqrt{\log\log\log H}\right).
+\end{align*}
+In particular the second bound applies at $s=A$.
+\end{theorem}
+
+\begin{proof}
+Truncate at $d\le T$, retaining $k$ coordinates, and put
+\[
+ N(T)=\#\{d\in\cS:d\le T\}=k,\qquad
+ P(T)=\prod_{\substack{d\in\cS\\d\le T}}\sqrt{d/T}.
+\]
+The independent model has probability $P(T)$ that a specified truncated maximum is at most $1/\sqrt T$. Outside these two events the omitted coordinates cannot change either maximum. As in \cite{directions}, Landau's theorem \cite{moree} gives
+\begin{equation}\label{range:landau}
+ N(T)\sim\frac{\mathcal K T}{\zeta(2)\sqrt{\log T}},\qquad
+ \log P(T)=-\frac12\int_1^T\frac{N(v)}v\,dv
+ \sim-\frac{\mathcal K T}{2\zeta(2)\sqrt{\log T}} .
+\end{equation}
+Indeed if $B_0(x)$ counts positive integers up to $x$ that are sums of two squares, then $B_0(x)\sim\mathcal Kx/\sqrt{\log x}$ and
+\[
+ 1+N(T)=\sum_{m\le\sqrt T}\mu(m)B_0(T/m^2)
+\]
+by removing the square part and applying M\"obius inversion. The terms $m>T^{1/4}$ contribute $O(T^{3/4})$. For smaller $m$ the normalized summands are bounded by a constant times $m^{-2}$, giving the first equivalent by dominated convergence. Integrating gives the second.
+
+The key parameter in the Fourier estimate is the number of distinct primes involved. These are $2$ and the primes congruent to one modulo four up to $T$. By the prime number theorem in arithmetic progressions \cite{davenport}, their number is $r=(1+o(1))T/(2\log T)$. The field generated by all $k$ radicals has degree at most $L=2^r$. For any nonzero integer vector $\mathbf m$ with $\norm{\mathbf m}_\infty\le M$, put $\beta=\sum_{d\le T}m_d\sqrt d$. Subtracting the nearest integer gives a nonzero algebraic integer, all of whose conjugates have magnitude at most $3kM\sqrt T$. Its norm therefore implies
+\[
+ \dist(\beta,\Z)\ge (3kM\sqrt T)^{1-L}.
+\]
+
+Add independent circular noise to each phase $\{h\sqrt d\}$, with density given by the Fej\'er kernel
+\[
+ K_M(z)=\frac1M\left|\sum_{j=0}^{M-1}\exp(2\pi i jz)\right|^2.
+\]
+Its integral is one, its Fourier support satisfies $|j|<M$, and its mass at distance greater than $\eta$ from zero is $O(1/(M\eta))$ by the geometric series formula. The smoothed empirical density differs uniformly from one by at most
+\[
+ \mathcal E=\frac{(2M)^k}{H}(3kM\sqrt T)^{L-1}.
+\]
+Each nonzero mode contributes at most $1/(H\dist(\beta,\Z))$ by geometric summation, uniformly in $b$.
+
+We spell out why smoothing also works at the atom. For the joint distribution the truncated event is an intersection of at most $2k$ coordinate inequalities. For the range it is the intersection of
+\[
+ r_i z_i+r_j(1-z_j)\le s\qquad (i,j\in\cS,\ i,j\le T).
+\]
+The comparisons with $i=j$ are constant and can be settled before adding noise. Every other comparison can change under coordinate perturbations of size at most $\eta$ only within a set of volume $O(\eta)$, including wraparound. For the linear comparison, condition on the coordinate with smaller coefficient. The remaining interval of uncertainty has length at most $4\eta$. The same argument applies to each omitted-tail test.
+
+Measure these neighborhoods at the smoothed point. Their union has probability $O(k^2\eta+\mathcal E)$. The probability that any noise exceeds $\eta$ in circular distance is $O(k/(M\eta))$. Comparing the unsmoothed and smoothed events and then comparing the latter to uniform measure bounds the total error, including truncation for both laws, by
+\[
+ O\left(P(T)+\mathcal E+k^2\eta+\frac{k}{M\eta}\right).
+\]
+Take $\eta=e^{-T}$, $M=\lceil e^{3T}\rceil$ and
+\[
+ T=a\log\log H\,\log\log\log H,\qquad
+ \frac{2c\zeta(2)}{\mathcal K}<a<\frac2{\log2}.
+\]
+Then $L=(\log H)^{a(\log2)/2+o(1)}$ and $k\le T$, so $\mathcal E\le H^{-1/2}$ for large $H$. Equation \eqref{range:landau} gives the claimed rate.
+\end{proof}
+
+\section{How closely can a width approach the upper endpoint?}
+The absolute error in Theorem~\ref{range:rate} is too large for the rarest upper-tail events. Near $A+B$, only the phases for $2$ and $5$ matter, allowing a relative estimate.
+
+\begin{theorem}\label{range:shrink}
+Fix $0<\varepsilon<1/2$. Uniformly in $b\ge0$ and $H^{-1/2+\varepsilon}\le\delta\le B-C$,
+\begin{equation}\label{range:rel}
+ \#\{b<h\le b+H:R_h>A+B-\delta\}
+   =(1+o(1))\frac{H\delta^2}{AB}.
+\end{equation}
+In particular,
+\begin{equation}\label{range:record}
+ A+B-\max_{1\le h\le H} R_h=H^{-1/2+o(1)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $\alpha=(\sqrt2,\sqrt5)$ and $(x,y)=(\{h\sqrt2\},\{h\sqrt5\})$. For $\delta\le B-C$, any sum exceeding $A+B-\delta$ needs indices $2$ and $5$. Conversely any such partial sum suffices. Thus the target is the union of the disjoint triangles
+\begin{equation}\label{range:tri}
+A(1-x)+By<\delta\qquad\text{or}\qquad Ax+B(1-y)<\delta .
+\end{equation}
+The area of each is $\delta^2/(2AB)$. This also gives a geometric proof of \eqref{range:top}.
+
+We use two consequences of Schmidt's subspace theorem \cite{schmidt}. For every $\tau>0$,
+\begin{align}
+ \dist(\mathbf m\cdot\alpha,\Z)&\gg_\tau \norm{\mathbf m}_\infty^{-2-\tau}
+      &&(0\ne\mathbf m\in\Z^2),\label{range:dual}\\
+ \max_{j=1,2}\dist(h\alpha_j,\Z)&\gg_\tau h^{-1/2-\tau}
+      &&(h\in\N,\ h\ge1).\label{range:sim}
+\end{align}
+For clarity, the theorem places integer solutions with product of absolute values of independent algebraic linear forms smaller than a negative power of the height in finitely many proper rational subspaces. Here height is the maximum absolute coordinate and there are as many forms as variables.
+
+For \eqref{range:dual}, use $L(z)=z_0+z_1\sqrt2+z_2\sqrt5$ with $z_0$ chosen by nearest-integer rounding. In dimension three, or on any nonzero rational subspace of dimension $l$, the restriction of $L$ is nonzero by rational independence. Complete it with $l-1$ coordinate forms to a basis on the subspace. In a fixed lattice basis the heights are comparable, so $|L(z)|<\norm{z}_\infty^{-2-\tau}$ makes the product smaller than height to the power $-\tau/2$ for large height. Repeating on each exceptional subspace down to dimension one leaves only finitely many violations. Adjusting constants gives \eqref{range:dual}. For \eqref{range:sim} use the three forms $h,h\sqrt2-p,h\sqrt5-q$. Infinitely many violations with nearest integers $p,q$ would yield a rational linear relation on $(1,\sqrt2,\sqrt5)$ after division by $h$ on a common exceptional subspace.
+
+Let $f$ be a smooth compactly supported function on $\R^2$. Periodize $f(z/\delta)$ on the unit torus to obtain $f_\delta$. Its Fourier coefficients are $\delta^2\widehat f(\delta\mathbf m)$ with exponential convention $\exp(-2\pi i \xi\cdot z)$. By \eqref{range:dual} the phases $\mathbf m\cdot\alpha$ modulo one for $\norm{\mathbf m}_\infty\le M$ are separated by $\gg_\tau M^{-2-\tau}$, including the origin. Ordering by distance on each side of zero and summing a harmonic series gives
+\[
+ \sum_{0<\norm{\mathbf m}_\infty\le M}
+ \frac1{\dist(\mathbf m\cdot\alpha,\Z)}
+ \ll_\tau M^{2+\tau}\log(2M).
+\]
+For $0<\tau<1$, geometric summation and the bound $|\widehat f(\xi)|\ll_f(1+\norm{\xi}_\infty)^{-5}$ now yield
+\begin{align*}
+ \left|\frac1H\sum_{b<h\le b+H} f_\delta(h\alpha)-\delta^2\int_{\R^2}f\right|
+ &\ll_{f,\tau}\frac{\delta^2}{H}\sum_{M=1,2,4,\ldots}
+  \frac{M^{2+\tau}\log(2M)}{(1+\delta M)^5}\\
+ &\ll_{f,\tau}\frac{\delta^{-\tau}\log(2/\delta)}{H}.
+\end{align*}
+Choose $\tau=\varepsilon$. The error is $o(\delta^2)$ uniformly throughout the claimed range. Each target triangle is the periodization of a fixed triangle at the origin scaled by $\delta$, up to edges on the coordinate axes, which the sequence never meets. Approximate the fixed indicators from above and below by smooth compactly supported functions with arbitrarily small integral difference. Scaling and periodizing the inequalities proves \eqref{range:rel}.
+
+Taking $b=0$ and $\delta=H^{-1/2+\varepsilon}$ gives the upper bound for the gap in \eqref{range:record}. Conversely \eqref{range:tri} implies that both distances in \eqref{range:sim} are at most $\delta/B$. Thus the gap is $\gg_\tau H^{-1/2-\tau}$ for each $\tau>0$. Together these give the stated exponent.
+\end{proof}
+
+
+\section{Both side lengths varying}\label{range:both}
+We now allow all aspect ratios. In this section only, divide the actual range by the sum of the two side lengths. Write
+\[
+ S(n,h)=\frac{M(n,h)-m(n,h)}{n+h},\qquad
+ t=\frac hn,\qquad x_d(j)=\{j\sqrt d\}.
+\]
+For a vector $z=(z_d)_{d\in\cS}$ in the unit cube put
+\[
+ \Phi(z)=\sup_{d\in\cS} r_d z_d+\sup_{d\in\cS} r_d(1-z_d).
+\]
+The uniform estimate in \cite[Theorem~1]{uniform} gives, for every $\xi>0$,
+\begin{equation}\label{range:uniform}
+ S(n,h)=P(n,h)+O_\xi(n^{-1+\xi}),\qquad
+ P(n,h)=\Phi\left(\frac{x(h)+t x(n)}{1+t}\right).
+\end{equation}
+Indeed, that result adds the two opposite-edge contributions for each direction before optimizing. The reduction to $\cS$ applies to both terms at once by $\{mu\}\le m\{u\}$, also with $-u$ in place of $u$. In particular $P(n,n)=R_n$.
+
+\subsection{A cubic upper tail}
+\begin{theorem}\label{range:mixed}
+Choose a pair uniformly from $1\le h\le n\le H$. Let $U=(U_d)$ and $V=(V_d)$ be independent vectors of independent uniform variables on $[0,1]$, and let $T$ be uniform on $[0,1]$ and independent of both. Then $S(n,h)$ converges in distribution to $S_*=\Phi((U+TV)/(1+T))$. For $0<\delta\le B-C$, putting $f(x)=x\log x$, we have
+\begin{align}
+ \Prob(S_*>A+B-\delta)
+ &=\frac{\delta^3}{3A^2B^2}
+ \left[\frac{8\delta}3+f(A+B-\delta)-f(A-\delta)\right.\nonumber\\
+ &\hspace{39mm}\left.{}-f(B-\delta)-f(\delta)\right].
+ \label{range:cubic}
+\end{align}
+Thus the upper tail is asymptotic to a positive constant times $\delta^3$ as $\delta\downarrow0$.
+\end{theorem}
+\begin{proof}
+For any finite set of indices the vectors $x(h)$ and $x(n)$ are asymptotically independent uniform phases, jointly with a uniform point $(h/H,n/H)$ in the triangle $0<h/H\le n/H\le1$. To see this, first take any fixed axis-parallel box strictly inside the triangle. Its index set is a product of intervals, to which the equidistribution in Section~2 applies separately. Approximating the triangle by such boxes gives the claim. The ratio of the two coordinates of the limiting point is uniform on $[0,1]$. Truncation at $d\le L$ costs at most $2/\sqrt L$, and the error in \eqref{range:uniform} tends to zero in probability.
+
+As in \eqref{range:tri}, only $2$ and $5$ can produce the target sum. Let $W_1,W_2$ be independent copies of $A U_2+B U_5$, independent of $T$. The two orders of $2,5$ are disjoint and equally likely. Their combined probability is
+\[
+ 2\Prob\big(W_1+TW_2<(1+T)\delta\big)
+ =\frac1{AB}\Mean\int_0^1\pplus{\delta+t(\delta-W_2)}^2\,dt .
+\]
+Here $2\delta\le2(B-C)<B$, so the relevant distribution function of $W_1$ is $s^2/(2AB)$ for $0\le s\le2\delta$. At $W_2=w$ the integral equals
+\[
+ \begin{cases}
+ \delta^2+\delta(\delta-w)+(\delta-w)^2/3,&0\le w\le2\delta,\\
+ \delta^3/(3(w-\delta)),&w>2\delta .
+ \end{cases}
+\]
+Integrate this against the density $\min(w,B,A+B-w)/(AB)$ on $[0,A+B]$. The first interval contributes $14\delta^4/(9A^2B^2)$ including the exterior factor. On the remaining intervals split at $B,A$ and integrate the linear numerators divided by $w-\delta$, obtaining \eqref{range:cubic}.
+\end{proof}
+
+\clearpage
+\subsection{A change of exponent for finite rectangles}
+The limiting tail treats $\delta$ as fixed while $H$ grows. If the tolerance decreases with $H$, the cubic order persists only down to a particular scale.
+
+\begin{theorem}\label{range:transition}
+Let $\mathcal Q_H$ denote the integer pairs $H/2<n\le H$, $1\le h\le n$. Then
+\[
+ A+B-\max_{(n,h)\in\mathcal Q_H} S(n,h)=H^{-1/2+o(1)}.
+\]
+For every fixed $0<\theta<1/2$, the number of pairs in $\mathcal Q_H$ satisfying $S(n,h)>A+B-H^{-\theta}$ is
+\begin{equation}\label{range:change}
+ \begin{cases}
+ H^{2-3\theta+o(1)},&0<\theta\le1/3,\\
+ H^{3-6\theta+o(1)},&1/3<\theta<1/2.
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Convexity gives $P(n,h)\le(R_h+tR_n)/(1+t)$. By \eqref{range:record}, no pair can approach $A+B$ more closely than $H^{-1/2-o(1)}$ in this model. Squares $n=h$ in the upper half of the interval come within $H^{-1/2+o(1)}$ by \eqref{range:rel}. The uniform error in \eqref{range:uniform} with $\xi=1/4$ is negligible at this scale.
+
+Put $\delta=H^{-\theta}$. It suffices to give an upper count for $P(n,h)>A+B-2\delta$ and a lower count for $P(n,h)>A+B-\delta/2$. Write
+\[
+ d_j=A(1-x_2(j))+B x_5(j),\qquad
+ d'_j=A x_2(j)+B(1-x_5(j)).
+\]
+For $0<q\le B-C$, the condition $P(n,h)>A+B-q$ is equivalent to
+\[
+d_h+t d_n<(1+t)q\quad\text{or}\quad d'_h+t d'_n<(1+t)q.
+\]
+Each single triangle has half the main term of \eqref{range:rel} by its proof.
+
+For the upper bound consider the unprimed order and group widths by $L\le h<2L$ with $L$ a power of two. Necessarily $d_h<4\delta$ and $d_n<4\delta H/L$. The first condition and \eqref{range:sim} require $L\ge H^{2\theta-o(1)}$. Among $j\le2L$ the points $j\alpha$ modulo one are separated in the maximum norm by $L^{-1/2-o(1)}$ by the same inequality on differences. Packing in a square of side $O(q)$ thus gives
+\[
+ \#\{1\le j\le2L:d_j<q\}\le H^{o(1)}(1+Lq^2)\qquad(L\le H,\ q>0).
+\]
+Apply this twice and use the trivial bound $H$ on the number of lengths. Since $L\delta^2\ge H^{-o(1)}$ and $H\delta^2\to\infty$, the number of pairs in the block is at most
+\[
+ H^{o(1)}L\delta^2\,H\min\big(1,(\delta H/L)^2\big)
+ =H^{1+o(1)}\delta^2\min\big(L,(\delta H)^2/L\big).
+\]
+The minimum is at most $\delta H$, and also at most $(\delta H)^2 H^{-2\theta+o(1)}$. The same calculation holds for the primed order. Summing over $O(\log H)$ blocks yields both upper bounds in \eqref{range:change}.
+
+For $0<\theta<1/3$, take $h\le\delta H/32$ with $d_h<\delta/8$. The single-triangle estimate yields $\gg H\delta^3$ such widths, since $\delta$ exceeds $(\delta H)^{-1/2}$ by a positive power of $H$. Every $H/2<n\le H$ works because $d_n\le A+B$ and $t\le\delta/16$.
+
+For $1/3\le\theta<1/2$ choose any $0<\eta<1-2\theta$ and put $L=H^{2\theta+\eta}$. The same estimate supplies at least one $h\le L$ with $d_h<\delta/8$. Keep this width and choose $H/2<n\le H$ with
+\[
+ d_n<\frac{\delta H}{16L}=\frac1{16}H^{1-3\theta-\eta}.
+\]
+This threshold is at most $1/16<B-C$ and exceeds $H^{-1/2}$ by a positive power. It gives $\gg H^{3-6\theta-2\eta}$ choices, all with $t d_n<\delta/8$. Letting $\eta$ decrease to zero proves the matching lower bound.
+\end{proof}
+
+\clearpage
+\section{Certified values and a width sample}\label{range:numerics}
+\small Table~\ref{range:table} compares the limit with $(\gamma_-(h),\gamma_+(h))$ over the first million widths. The two empirical counts are $209\,222$ and $31\,639$.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Limiting and empirical statistics of the two gains and their sum.}
+\label{range:table}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Statistic & Limit & $1\le h\le10^6$\\
+\midrule
+$\Mean X$ & $0.4133807011$ & $0.4133823644$\\
+$\Mean Y$ & $0.4133807011$ & $0.4133810661$\\
+$\Mean R$ & $0.8267614021$ & $0.8267634305$\\
+$\sqrt{\operatorname{Var}(R)}$ & $0.1071522140$ & $0.1071549047$\\
+$\operatorname{Cov}(X,Y)$ & $-0.0158408998$ & $-0.0158401352$\\
+$\operatorname{Corr}(X,Y)$ & $-0.7339969076$ & $-0.7339776777$\\
+$\Prob(R=A)$ & $0.2091048136$ & $0.2092220000$\\
+$\Prob(R>A+B-0.1)$ & $0.0316227766$ & $0.0316390000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Between breakpoints, if $k$ factors are active with index product $P_k$, then $1-\tail(t)=\sqrt{P_k}\,t^k$. Stop at $t=1/\sqrt T$ with $T=1200$, where $k=202$ excluding the diagonal. On the remaining interval the same monomial bounds $1-\tail(t)$ from above. Hence the error incurred by replacing that product by zero in $I_j$ is bounded by
+\[
+ \frac{1}{k+j+1}\sqrt{\frac{2P_k}{T^{k+j+1}}}<10^{-48}
+ \qquad (j=0,1,2).
+\]
+Integrating \eqref{range:J} gives $J_0=(u^3+v^3)/(3ABC)-v^4/(6ABCD)$ and $J_2=(u^5+v^5)/(30ABC)-v^6/(90ABCD)$. The program uses rational intervals and encloses square roots with mesh $10^{-65}$.
+
+For each sample width we compute $\lfloor h\sqrt d\rfloor$ exactly and bound $r_d$ within $10^{-40}$. We stop when both gains provably exceed the next reciprocal square root. Integer comparisons certify both events, testing for the atom by checking whether the diagonal wins twice. Run \texttt{python3 range-law.py} to reproduce the enclosures in \texttt{range-law.csv} that certify the displayed rounding.
+
+\section*{Contributions and review status}
+Zhiwen Yang initiated the project and requested its public release. OpenAI language models identified the questions, developed and checked the arguments, drafted the manuscripts, and wrote and ran the accompanying programs. This preprint has not undergone independent peer review. The literature search was limited, and no claim of priority is made.
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{directions} Z. Yang. How often is a direction optimal for lattice points in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/directions.pdf}.
+\bibitem{uniform} Z. Yang. Uniform lattice point extrema for rectangles and an exact rule for large squares. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/uniform.pdf}.
+\bibitem{moree} P. Moree. Counting numbers in multiplicative sets: Landau versus Ramanujan. 2011, Section~1. \url{https://arxiv.org/abs/1110.0708}.
+\bibitem{davenport} H. Davenport. \emph{Multiplicative Number Theory}. 2nd ed., revised by H. L. Montgomery. Springer, New York, 1980. \url{https://doi.org/10.1007/978-1-4757-5927-3}.
+\bibitem{schmidt} W. M. Schmidt. Norm form equations. \emph{Ann. of Math.} (2) \textbf{96} (1972), 526--551. \url{https://doi.org/10.2307/1970824}.
+\end{thebibliography}
+\end{document}

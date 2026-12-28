@@ -1,0 +1,681 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=26mm,bottom=27mm,left=26.5mm,right=26.5mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small One-point corrections and width five}
+\fancyhead[R]{\small Zhiwen Yang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={A one-point correction for lattice counts in long rectangles and exact extrema at width five},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers},pdfkeywords={lattice points, rotating rectangles, Pell equations, extremal geometry}}
+\title{\bfseries\LARGE A one-point correction for lattice counts in long rectangles and exact extrema at width five}
+\author{Zhiwen Yang}
+\date{\small Preprint, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a positive integer width. The rational directions that optimize the leading term give counts obtained from periodic column patterns. We prove that, for integer lengths $n\ge 2^{22}(h+1)^{11}$ at width $h$, the unrestricted extremum differs from the best such count by at most one lattice point. A strict test involving two end columns decides whether the difference occurs, including when several directions tie. It gives a finite classification of the eventual exceptional Pell orbits. At width five we determine both extrema for every integer length. Slope one always attains the maximum, and slope one third attains the minimum except at length seven.
+\par\medskip\noindent\textbf{Keywords. }lattice points, rotating rectangles, Pell equations, extremal geometry
+\par\noindent\textbf{MSC 2020. }11H06, 11P21, 11D09, 52C05
+\end{abstract}
+\section{A one-point bound and a finite test}
+The maximum may improve after an almost imperceptible rotation. A $12\times4$ rectangle holds at most $51$ lattice points with its long side along the diagonal, but a slope of $33/35$ permits $52$ \cite{extrema}. The question is whether several such gains can accumulate at a fixed width. We answer it for both extrema by exploiting the interlacing of lattice sites in the two extreme columns. We then use the test to identify the candidate formulas at width five and prove them at every length by separate estimates and finite checks.
+
+Let $h$ and $n$ be positive integers with $n\ge h$. We count the points of $\mathbb Z^2$ in the interior of a freely placed $n\times h$ rectangle and require a lattice-free boundary, as in \cite{oeis}. Fix $\sigma=1$ for maximization or $\sigma=-1$ for minimization. Write $\operatorname{opt}$ for the corresponding extremum and $[x]_\sigma$ for the ceiling or floor, respectively. The unrestricted extremum is denoted by $E(n)$.
+
+By symmetry we consider primitive vectors $v=(a,b)$ with $a\ge b\ge0$. For each such vector put
+\[
+ d=a^2+b^2,\qquad R=\sqrt d,\qquad q=[hR]_\sigma,
+ \qquad k=[nR]_\sigma .
+\]
+Let $\rho=\operatorname{opt}_v q/R$ and let $\mathcal F$ consist of the vectors attaining $\rho$. The diagonal improves on the area coefficient $h$ by more than $1/(4h+2)$ in either problem, by factoring $|m^2-2h^2|\ge1$ for the adjacent integer $m$. Each direction improves by less than $1/R$. Thus $\mathcal F$ is finite, can be found by testing $R<4h+2$, and contains only irrational $R$. From now on the local notation refers to $v\in\mathcal F$. Define
+\begin{equation}\label{corr:slack}
+ J=q-\sigma,\qquad F=\sigma(hR-J)\in(0,1),\qquad
+ c=\sigma(k^2-dn^2)>0 .
+\end{equation}
+Thus $F$ is the fractional part of $hR$ for a maximum, and its complement for a minimum.
+
+In the scaled coordinates $X=ax+by$, $Y=ay-bx$ an integer column $j$ has row numbers congruent to
+\[
+ \alpha_j\equiv -ba^{-1}j\pmod d,\qquad 0\le\alpha_j<d .
+\]
+Indeed $a$ is invertible modulo $d$ by primitivity. Restrict to the rows $0,\ldots,q-1$ and put
+\[
+ \begin{gathered}
+ P_j=\{y\in\mathbb Z:0\le y<q,\ y\equiv\alpha_j\pmod d\},\qquad
+ A_j=|P_j|,\\
+ W_j=\sum_{r=0}^{k-1}A_{j+r},\qquad
+ B_v=\operatorname{opt}_{j\bmod d}W_j .
+ \end{gathered}
+\]
+At the exact direction $v$, translation can choose $q$ consecutive rows and $k$ consecutive columns. Inclusion shows these sizes are optimal. A lattice translation normalizes the first selected row to zero. Hence $B_v$ is the exact optimum at $v$. The best such count is $B(n)=\operatorname{opt}_{v\in\mathcal F} B_v$.
+
+For each direction compute
+\begin{equation}\label{corr:delta}
+ \Delta_v=\max\bigl(\{0\}\cup
+ \{|\alpha_j-\alpha_{j+k}|: W_j=W_{j+1}=B_v,\ A_j=A_{j+k}>0\}\bigr).
+\end{equation}
+The difference is ordinary absolute distance between the chosen residues, without wrapping around the circle. All indices can be read modulo $d$. In particular, empty columns are allowed but cannot supply the two ends in \eqref{corr:delta}.
+
+\begin{theorem}\label{corr:main}
+For each fixed $h$ and either extremum, for all sufficiently large $n$,
+\begin{equation}\label{corr:rule}
+ E(n)=\operatorname{opt}_{v\in\mathcal F}\bigl(B_v+\sigma I_v\bigr),
+ \qquad
+ I_v=\mathbf 1\{c<2F\Delta_v+\sigma F^2\}.
+\end{equation}
+In particular $E(n)-B(n)\in\{0,\sigma\}$. A correction occurs precisely when at least one direction attaining $B(n)$ passes the strict test. The bound $n\ge 2^{22}(h+1)^{11}$ suffices, by Corollary~\ref{corr:poly}.
+\end{theorem}
+
+Each period of $d$ columns contains $q$ points. One therefore needs only $k\bmod d$ for the window comparisons, with the full periods added back for $B_v$. No assumption of a unique direction or of $q\ge d$ enters the formula.
+
+\section{Proof of the correction formula}
+\subsection{Localization and the allowable tilt}
+We use the fixed-width localization lemma of \cite{diagonal}. We recall the precise facts needed here and prove an effective version in Appendix~\ref{corr:effective}. For large $n$ every optimal placement has a reference direction $v\in\mathcal F$ with signed angular offset of tangent $t=O_h(1/n)$. Write
+\[
+ U=X+tY,\qquad V=Y-tX,\qquad S=nR\sqrt{1+t^2}.
+\]
+The longitudinal interval in $U$ has length $S$ and the transverse interval in $V$ has length $hR\sqrt{1+t^2}$. On a central $X$-interval of length $nR-O_h(1)$ the vertical sections meet a fixed block of $q$ integer rows. Normalize this block to $0,\ldots,q-1$. For a maximum all points belong to those rows. For a minimum each of these rows contributes every site satisfying the longitudinal constraint. These last two facts follow from the positive margin respectively against outside rows or around inside rows, since the extended long sides move by only $O_h(1/n)$ over the remaining bounded ends.
+
+On the central interval the lower ordinate $z$ is affine with slope $t$. With $H=hR\sqrt{1+t^2}$ and $f'=H-\lfloor H\rfloor$, keeping those same rows requires $z$ to stay in an interval of length $f'$ for a maximum or $1-f'$ for a minimum. Since $H=hR+O_h(n^{-2})$, this gives
+\begin{equation}\label{corr:tilt}
+ u=k|t|\le F+O_h(1/n).
+\end{equation}
+For a maximum we have $S<k$ eventually, since $S^2=(k^2-c)(1+t^2)$, $c\ge1$ and $F<1$. For a minimum $S>k$.
+
+\subsection{The two end columns}
+Consider an optimum improving on $B_v$. In the maximum problem the union of the longitudinal intervals in $X$ on the $q$ rows has span at most $S+(q-1)|t|<k+1$. An improvement requires a span of at least $k$ between the first and last occupied integer columns. Write these as $j,j+k$. A shorter span would fit in one $k$-column window.
+
+For a minimum the intersection of those intervals has length $S-(q-1)|t|>k-1$. If it contained $k$ integer columns it would already supply at least $B_v$ points. Hence it contains precisely $k-1$ integer columns, say $j+1,\ldots,j+k-1$. Use the same notation for the interior columns in the maximum problem and put $T=\sum_{i=1}^{k-1}A_{j+i}$.
+
+Mark the points of the two end columns within the chosen rows that are included for a maximum, or excluded for a minimum. Write $m$ for their total number, $A=A_j$, $D=A_{j+k}$. Then
+\[
+ \begin{array}{ll}
+  T+m\ge E(n)>B_v\ge T+\max(A,D) & (\sigma=1),\\
+  T+A+D-m\le E(n)<B_v\le T+\min(A,D) & (\sigma=-1).
+ \end{array}
+\]
+Consequently $m>\max(A,D)$ and both columns have marks. Any marked pair of ordinates $y$ on the left and $z$ on the right satisfies
+\begin{equation}\label{corr:ends}
+ k+t(z-y)<S\quad(\sigma=1),\qquad
+ k+t(z-y)>S\quad(\sigma=-1).
+\end{equation}
+For a minimum, the omitted sites must lie beyond opposite longitudinal ends because the interior columns belong to every row interval. Equality is precluded by the boundary condition and the transverse margin. As $S<k$ or $S>k$ respectively, all marked ordinates of one column lie strictly below all marked ordinates of the other, in an order determined by the sign of $t$.
+
+\begin{lemma}\label{corr:interlacing}
+Take two sets $P_j,P_{j+k}$ as above. If both have marked elements, all marks of one set are strictly below those of the other, and $m>\max(A,D)$, then $A=D>0$, $m=A+1$, and the gap between the nearest marks from the two sets is $|\alpha_j-\alpha_{j+k}|>0$.
+\end{lemma}
+\begin{proof}
+Let $r,s$ be the initial ordinates of the sets supplying the lower and upper marks, respectively. If the upper set has $N$ elements and the two mark counts are $i,l$, the gap is at most
+\[
+   s+(N-l)d-r-(i-1)d=s-r+(N+1-m)d.
+\]
+Since $m\ge N+1$ and $|s-r|<d$, positivity forces $s>r$ and $m=N+1$. The set starting at the smaller residue $r$ contains at least $N$ points, and must contain fewer than $m$, hence exactly $N$. Skipping any of the first $i$ lower or last $l$ upper elements would decrease the gap by at least $d$. The stated gap follows.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.54cm,y=.62cm,font=\small]
+\draw[->,black!70] (-.5,-.85)--(17,-.85) node[right]{$Y$};
+\foreach \i in {0,...,16} \draw[black!30] (\i,-.98)--(\i,-.74);
+\draw[black!18] (0,0)--(16,0) (0,1.5)--(16,1.5);
+\foreach \i in {1,6,11}{\draw[inkblue,line width=1pt,fill=white] (\i,0) circle (3pt);}
+\foreach \i in {4,9,14}{\draw[copper,line width=1pt,fill=white] (\i,1.5) circle (3pt);}
+\foreach \i in {1,6}{\fill[inkblue] (\i,0) circle (3pt);}
+\foreach \i in {9,14}{\fill[copper] (\i,1.5) circle (3pt);}
+\foreach \i in {1,4,6,9,11,14}{\node[below] at (\i,-1){$\i$};}
+\draw[densely dashed] (6,0)--(6,.9) (9,1.5)--(9,.59);
+\draw[<->] (6,.75)--(9,.75) node[pos=.5,fill=white,inner sep=2pt]{$g$};
+\node[left] at (-.35,0){$P_j$};
+\node[left] at (-.35,1.5){$P_{j+k}$};
+\end{tikzpicture}
+\caption{Two columns with $d=5$ and $q=15$. Filled dots are marks. Each column has three sites, yet four can be marked with disjoint ordinate ranges. The nearest marks have gap $g=9-6=3$.}
+\end{figure}
+
+
+
+The two windows now have the same count $T+A$. The preceding inequalities and integrality force $W_j=W_{j+1}=B_v$ and $E(n)=B_v+\sigma$. Write $g=|\alpha_j-\alpha_{j+k}|$. Applying \eqref{corr:ends} to the nearest marked pair gives
+\[
+ \sigma\bigl(S-(k-\sigma |t|g)\bigr)>0 .
+\]
+Squaring, with both lengths positive, yields
+\begin{equation}\label{corr:squared}
+ c(1+t^2)< 2ug+\sigma u^2-\sigma g^2t^2.
+\end{equation}
+For $g\ge1$ the function $2ug+\sigma u^2$ is increasing on $[0,1]$. By \eqref{corr:tilt}, necessarily $c\le 2Fg+\sigma F^2+O_h(1/n)$. Here $g$ takes finitely many values and $c$ is integral. For large $n$ we can drop the error in this weak inequality.
+
+The right hand side without error equals
+\[
+ \sigma\bigl((hR-J+g)^2-g^2\bigr).
+\]
+It can be integral only when $g=J$. In the minimum problem $g\le q-1<J$. For a maximum, equality would give $k^2+g^2=d(n^2+h^2)$. The two included marks would be separated by the full diagonal of the rectangle, impossible for interior points. Thus the strict test in \eqref{corr:rule} is necessary.
+
+\subsection{Realizing a strict correction}
+Fix a passing direction and a maximizing index in \eqref{corr:delta}. Put $g=\Delta_v$, which is positive since $c\ge1$ and $F<1$. Choose a constant $0<u<F$ with $c<2ug+\sigma u^2$. For fixed $h$ there are finitely many passing triples $(v,c,g)$, so the choice can be made separately for each. Take
+\[
+ t=\sigma\,\operatorname{sgn}(\alpha_j-\alpha_{j+k})\,u/k .
+\]
+Mark every site of the left end and one site of the right end. Choose the lowest right site when $\alpha_j>\alpha_{j+k}$, and the highest right site otherwise. The two sets of marks are strictly separated in ordinate, with nearest gap $g$.
+
+For a maximum the longitudinal span of these marks is $k-|t|g$. For a minimum the gap between the last left mark and the first right mark in $U$ is $k+|t|g$. The strict choice of $u$ ensures \eqref{corr:squared} for large $n$. Thus a longitudinal interval of length $S$ can contain all marks for a maximum, or fit strictly between them for a minimum. Center it midway between the two defining longitudinal values. Since $c$ is bounded and $t=O_h(1/k)$, we have $S=k+O_h(1/k)$ and the two endpoints are $j+O_h(1/k)$ and $j+k+O_h(1/k)$. As $(q-1)|t|=o(1)$, the interior columns are captured in the maximum problem, and no columns beyond the two ends enter the minimum problem.
+
+Finally, if $U_0$ is this center, take the transverse center $V_0$ so that $(V_0+tU_0)/(1+t^2)=(q-1)/2$. At fixed $U$ the allowed interval of ordinates has length $hR/\sqrt{1+t^2}$ and its center moves a total distance $|t|S/(1+t^2)=u+o(1)$. The strict inequalities
+\[
+ hR-u>q-1,\qquad hR+u<q+1
+\]
+hold by $u<F$ in either problem. Hence exactly the prescribed rows occur throughout. A sufficiently small generic translation preserves all required strict inequalities and avoids boundary sites. The resulting count is at least $B_v+1$ or at most $B_v-1$, as required. Combining the constructions with the bound for an arbitrary global optimum proves Theorem~\ref{corr:main}.
+
+\section{An effective description of the exceptional tails}
+The qualitative Pell-orbit description in \cite{diagonal} can be made explicit at the level of eventual membership. Enumerate $\mathcal F$ by $i$ and write
+\[
+ L=\operatorname{lcm}_i q_i,\qquad e_i=L/q_i,\qquad
+ \lambda=L/\rho=e_iR_i,\qquad A=\lambda^2,\qquad
+ M=\operatorname{lcm}_i(e_i d_i).
+\]
+Here $A$ is a nonsquare integer. An improvement at $i$ forces $K=e_i k_i$ to satisfy
+\begin{equation}\label{corr:pell}
+ K^2-An^2=C,\qquad 0<\sigma C<2A,
+\end{equation}
+because $\Delta_i\le d_i-1$ and $F_i<1$. Fix $C$ and $K\bmod M$. Since $n\lambda=K+O_h(1/K)$ with the sign of $n\lambda-K$ opposite to that of $C$, all large positive solutions have $k_i=[K/e_i]_\sigma$. If $e_i$ does not divide $K$, then $|k_i^2-d_i n^2|$ grows without bound and that direction fails the test. Otherwise $c_i=|C|/e_i^2$. The residue of $k_i$ modulo $d_i$ is fixed, so $\Delta_i$ is fixed. Moreover
+\[
+ B_{v_i}=\frac{q_i}{d_i}k_i+\text{constant}
+         =\frac{L}{A}K+\text{constant}.
+\]
+Both constants are obtained by counting one partial period of columns and using the known rounding of $K/e_i$. Thus one can decide, for each class, whether any maximizing or minimizing baseline direction passes the strict test.
+
+By the existence theorem for Pell equations \cite{pell}, choose a Pell unit $\eta>1$ of norm one in $\mathbb Z[\sqrt A]$, raised to a power so that its coefficients are $(1,0)$ modulo $M$. Such a power exists by finiteness of the unit group modulo $M$. Reduce $K+n\sqrt A$ by powers of $\eta$ to $[1,\eta)$. The conjugate has absolute value at most $|C|$, so the seeds can be enumerated by testing
+\[
+ |K|\le (\eta+|C|)/2,\qquad |n|\le (\eta+|C|)/(2\sqrt A)
+\]
+and the norm and interval conditions. Include signed seed coordinates. Each seed yields an eventually positive orbit and its residue class is preserved. Different accepted orbits have disjoint tails in $n$, since the integer $K$ within $O_h(1/n)$ of $n\lambda$ is eventually unique. For $N_0$ accepted seeds the count of exceptional lengths up to $T$ is therefore
+\[
+ \frac{N_0}{\log\eta}\log T+O_h(1).
+\]
+This procedure computes the eventual classes and the logarithmic coefficient. Appendix~\ref{corr:effective} gives a computable starting bound.
+
+\section{The direction of slope one half}
+For $v=(2,1)$ write $e=q\bmod5$, $s=k\bmod5$. At width one this direction does not optimize the leading coefficient. At widths $h\ge2$ the row count is at least four. The five initial ordinates are $0,2,4,1,3$. Subtract $\lfloor q/5\rfloor$ from every column count. The remaining word has a one precisely where the initial ordinate is below $e$. Compare the five cyclic sums of length $s$ in that word and use \eqref{corr:delta}. This gives Table~\ref{corr:five}. For $q=4$ a single empty column causes no change, since distinct columns modulo five cannot both be empty.
+\begin{table}[htbp]
+\centering\small
+\caption{Endpoint gaps $\Delta_v$ for $(2,1)$. The omitted column $s=0$ is zero.}\label{corr:five}
+\begin{tabular}{c@{\qquad}rrrr@{\qquad}rrrr}
+\toprule
+&\multicolumn{4}{c}{Maximum, $s$}&\multicolumn{4}{c}{Minimum, $s$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$e$&1&2&3&4&1&2&3&4\\\midrule
+0&3&4&4&3&3&4&4&3\\
+1&0&1&1&3&3&1&1&0\\
+2&0&1&0&2&2&0&1&0\\
+3&2&0&1&0&0&1&0&2\\
+4&3&1&1&0&0&1&1&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We have $c<9$ for a maximum and $c<7$ for a minimum. The congruences $\sigma c\equiv k^2\pmod5$ and $\sigma c\equiv k^2-n^2\pmod4$ exclude every possibility except $c=1,4$ when $s\ne0$. In particular the candidate $6$ fails modulo four. If $s=0$ the gap vanishes. The complete list of passing tests is
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Extremum &$k^2-5n^2$&$\Delta_v$&Required slack\\\midrule
+Maximum &$1$&3&$F>\sqrt{10}-3$\\
+Maximum &$1$&2&$F>\sqrt5-2$\\
+Maximum &$4$&4&$F>\sqrt{20}-4$\\
+Minimum &$-1$&4&$F>4-\sqrt{15}$\\
+Minimum &$-4$&3&$F>3-\sqrt5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Three examples}
+Denote the two extrema by $m(n,h)$ and $M(n,h)$. Put $k_+=\lceil n\sqrt5\rceil$, $k_-=\lfloor n\sqrt5\rfloor$ and $C_\pm=k_\pm^2-5n^2$. For all sufficiently large $n$ the rule gives
+\begin{align}
+ M(n,14)&=\left\lceil 32 k_+/5\right\rceil+
+       \mathbf 1\{C_+=1,\ k_+\equiv4\pmod5\},\label{corr:14}\\
+ m(n,27)&=12 k_- -\mathbf 1\{C_-=-1\},\label{corr:27}\\
+ M(n,485)&=217 k_++\mathbf 1\{C_+\in\{1,4\}\}.\label{corr:485}
+\end{align}
+Indeed, the gains in the main coefficient at $(2,1)$ exceed $1/\sqrt{11}$, $1/6$, $1/\sqrt{20}$, respectively. It suffices to compare the nonsquare primitive squared norms below $11,36,20$. The longest such list is $2,5,10,13,17,26,29,34$. Squaring the rounded coefficients gives a unique winner $d=5$ in each case, with $q=32,60,1085$. At $q=32$ the two extra sites per period occupy positions $0,3$ modulo five, so the largest extra count in $k$ columns is $\lceil 2k/5\rceil$. The other two row counts are divisible by five. Table~\ref{corr:five} and the slack tests now give \eqref{corr:14}--\eqref{corr:485}. In \eqref{corr:14}, powers of $9+4\sqrt5$ have first coordinate alternating between $4$ and $1$ modulo five. Only alternate positive Pell solutions contribute.
+
+These statements concern large lengths. For example at $h=2,n=3$ the direction $(2,1)$ has $q=5$, $k=7$, $c=4$ and $F=\sqrt{20}-4$, so the strict test fails. The diagonal nevertheless fits eight points, one more than the baseline \cite{extrema}. This illustrates the need for localization before applying the test.
+
+\subsection{Checking the endpoint calculation}
+The program \texttt{verify-correction.py} forms the two endpoint sets directly and tests all nonempty pairs of marked subsets. For each primitive direction in the first octant with $2\le d\le34$ (including $d=25$), it checks $1\le q\le3d$, $1\le k\le d$ and both signs. There are $23\,310$ window problems and $6\,709\,986$ subset pairs. The exhaustive search agrees with the formula for $\Delta_v$ throughout. This tests the combinatorial step, independently of the geometric estimates.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Four explicit placements. The counts in the last column are realized by the indicated tilts relative to $(2,1)$.}\label{tab:witness}
+\begin{tabular}{@{}rrcrrr@{}}
+\toprule
+$h$&$n$&$\sigma$&$t$&$B(n)$&Count\\
+\midrule
+14&1292&$+1$&$1/10700$&18490&18491\\
+27&305&$-1$&$1/2728$&8184&8183\\
+485&987&$+1$&$-12/55175$&478919&478920\\
+485&1292&$+1$&$-1/8667$&626913&626914\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:witness}, the centers are fixed by the construction in Section~2, with the starting column selected by the program. Row-by-row counts use strict integer inequalities after squaring. The constructions prove an improvement at each stated length. They do not establish that any one of those lengths lies beyond the sufficient threshold in Theorem~\ref{corr:main}.
+
+\section{An exact result at width five}\label{sec:five}
+\subsection{What the asymptotic rule predicts}
+The preceding rule gives a useful starting point for an all-length question. At width five the diagonal has upper gain $8/\sqrt2-5>1/\sqrt5$ and hence is the unique upper winner. Here $F=5\sqrt2-7<0.072$ and $\Delta_v\le1$, so no positive $c$ passes \eqref{corr:rule}. For the minimum, $(3,1)$ gives gain $5-15/\sqrt{10}>1/4$. A direct comparison at $d=2,5,10,13$ makes it the unique lower winner. Here $F=16-5\sqrt{10}<0.189$ and $\Delta_v\le9$, so a passing test requires $c<4$. Since $c=10n^2-k^2$, reduction modulo ten leaves only $c=1$ and $k\equiv3,7\pmod{10}$. The cyclic counts below give $\Delta_v=1$ for both residues. Then $2F\Delta_v-F^2<1$. Thus neither side receives a correction for sufficiently large $n$.
+
+We now make the conclusion exact at every integer length, including the single short exception. In the rest of this section $F$ denotes an integer-valued function, and the local notation for direction, angle and drift is reset.
+\subsection{Statement and the reference placements}
+
+Write $m(n,5)$ and $M(n,5)$ for the minimum and maximum numbers of
+integer lattice points in an open $n\times 5$ rectangle, over rotations
+and translations for which the boundary contains no lattice point.
+Define
+\[
+ K=\lfloor n\sqrt{10}\rfloor,\qquad r=\lceil n\sqrt2\rceil,\qquad
+ F(10j+i)=15j+f_i\quad(0\le i<10),
+\]
+where
+\[
+ (f_0,\ldots,f_9)=(0,1,2,4,5,6,8,10,11,13).
+\]
+\begin{theorem}
+For every integer $n\ge5$,
+\[
+ m(n,5)=F(K)-\mathbf{1}_{\{n=7\}},\qquad M(n,5)=4r.
+\]
+The long side of slope one attains the maximum. Slope $1/3$ attains
+the minimum except at $n=7$, where slope one attains it.
+\end{theorem}
+
+By symmetry assume the slope $s$ of the long side is in $[0,1]$.
+Small perturbations preserve an admissible count. Thus when proving
+bounds we can exclude all specified critical angles and incidences
+of lattice points with auxiliary cuts.
+
+At slope $1/3$, put $X=3x+y$ and $Y=3y-x$. Lengths scale by
+$\sqrt{10}$ and the lattice is $Y\equiv3X\pmod {10}$.
+A generic translation can select $15$ consecutive integer rows and
+$K$ consecutive integer columns. Any other generic translation has at
+least as many rows and columns. All $15$-row choices are equivalent
+under lattice translations. In rows $0,\ldots,14$ the multiplicities
+in columns $0,\ldots,9$ repeat as
+\[
+ 2,2,1,1,2,1,1,2,2,1.
+\]
+The smallest cyclic sum of $i$ entries is $f_i$, giving the exact
+minimum $F(K)$ at this slope. At slope one, $X=x+y$ and $Y=x-y$
+give $X\equiv Y\pmod2$. Eight rows in $r$ columns give $4r$ points.
+When $n=7$, seven rows in nine columns with opposite starting parities
+give $31$ points, one below $F(22)=32$.
+
+\subsection{Finite checks and removal of distant slopes}
+\begin{lemma}
+Both formulas hold for $5\le n\le28$. At $n=21$ the minimum over
+$s\notin[37/121,43/119]$ is $101$. At $n=10$ the maximum over
+$s<19/21$ is $56$.
+\end{lemma}
+
+\begin{proof}
+We use the finite sweep of \cite{extrema} with the parameters in
+\texttt{verify5.mjs}.
+For any fixed generic slope translate an extremizing rectangle
+along its long side to the first change of count. Such a change exists
+since every vertical section of the infinite strip has length at least
+five, so there are points arbitrarily far along it. A point must leave
+at the trailing short edge for a maximum and enter at the leading one
+for a minimum. For the latter apply central reflection. Translate that
+point to the origin. In orthonormal coordinates $(u,v)$ along and
+across the strip, sweep $-5<z<0$ and count other lattice points with
+\[
+ 0<u<n,\qquad z<v<z+5 .
+\]
+Take the least count unchanged and add one to the largest count.
+Generic arbitrarily small displacements realize the corresponding
+exclusion or inclusion of the origin.
+
+Sweep events are at $v$ and $v-5$. Any change in eligibility or in
+event order requires a pair in the same closed rectangle, hence a
+difference vector of norm at most $\sqrt{n^2+25}$. Rotating a vector
+by a right angle exchanges the projection tests. Accordingly cut the
+slope interval at all roots of
+\[
+ (x+ys)^2=j^2(1+s^2),\qquad
+ 0<x^2+y^2\le n^2+25,\quad (x,y)\in\mathbb Z^2,\quad j\in\{0,5,n\},
+\]
+and at the stated rational endpoints for restricted checks.
+Critical slopes themselves require no extra test by stability.
+The program identifies rational roots by reduction and irrational roots
+by primitive quadratic and sign. It increases an integer grid scale $S$
+until the integer parts of $S$ times consecutive distinct roots differ
+by at least two. At one interior sample $a/S$ per interval, projections
+multiplied by $\sqrt{S^2+a^2}$ are integers. Integer square roots give
+the strict bounds and the relative order of all events. The unrestricted
+runs use $7669$ open intervals. The two restricted runs use $408$ and
+$100$, respectively. The assertions and all $26$ output records are
+provided with the paper.
+
+As a cross-check, \texttt{crosscheck5.py} instead anchors the lower long
+edge at the origin and sweeps a window of length $n$ along that edge.
+It samples the half-angle parameter $a=\tan(\theta/2)$, for which
+the direction vector is $(1-a^2,2a)/(1+a^2)$. Projections are rational
+at rational samples, and critical parameters again solve polynomials
+of degree at most two. The two programs agree on the interval count and
+both extrema for every run.
+\end{proof}
+
+We now take $n\ge29$. At slopes outside $[37/121,43/119]$ cut off
+a length $21$ piece. Since $n-21\ge8$, the exceptional case cannot
+occur in the remainder. We have $\lceil21\sqrt{10}\rceil=67$ and
+$F(j+67)-F(j)\le101$ for every $j$, by the ten residues. Induction
+gives the asserted lower bound. At slopes below $19/21$, cut off a
+piece of length $10$ instead. Since $\lfloor10\sqrt2\rfloor=14$,
+the target upper bound increases by at least $56$. This gives the
+asserted upper bound by induction.
+
+\subsection{The minimum near slope one third}
+
+Return to $X=3x+y$, $Y=3y-x$. Define
+\[
+ t=\frac{3s-1}{3+s},\quad \tau=|t|\le\frac1{40},\quad
+ L=n\sqrt{10},\quad w=K\tau,\quad W=5\sqrt{10(1+\tau^2)}.
+\]
+In $U=X+tY$, $V=Y-tX$ the side lengths are $L\sqrt{1+\tau^2}$
+and $W$. Here $K\ge91$.
+
+\paragraph{Small drift.}
+Suppose $w\le0.77$. At fixed $U$ the admissible values of $Y$ are
+given by $V=(1+t^2)Y-tU$. Their intersection over the whole length has
+size
+\[
+ \frac{5\sqrt{10}-L\tau}{\sqrt{1+\tau^2}}>15
+\]
+because $L\tau\le0.795$. Normalize fifteen consecutive common rows
+to $0,\ldots,14$. In order of increasing $U$, the points in them
+are sorted first by $X$, then by $Y$ for $t\ge0$ or by $-Y$ for
+$t<0$, since $14\tau<1$. Ties at $t=0$ may be broken arbitrarily
+within a column. The $U$ sequence has $15$ entries per period of
+length $10$.
+
+For $i=K\bmod 10$, the advance in $X$ to the $F(K)$th successor
+is at most $K$. Among pairs with advance exactly $K$, the largest
+value of $\operatorname{sgn}(t)\,\Delta Y$, using positive sign at
+zero, is the corresponding $d_i$ in the table.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+ $i$&0&1&2&3&4&5&6&7&8&9\\
+\midrule
+ $f_i$&0&1&2&4&5&6&8&10&11&13\\
+ $d_i$ ($t\ge0$)&0&3&$-4$&$-1$&2&$-5$&$-2$&1&$-6$&$-3$\\
+ $d_i$ ($t<0$)&0&$-3$&$-6$&1&$-2$&$-5$&2&$-1$&$-4$&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+One obtains the table by listing the $15$ pairs with $0\le X<10$,
+$0\le Y<15$, $Y\equiv3X\pmod{10}$ in each order, extending by
+periodicity, and comparing each with the pair $f_i$ steps later.
+When $d_i>0$, reduction modulo ten gives $10n^2-K^2\ge d_i^2$.
+Hence $K+d_i\tau\le L\sqrt{1+\tau^2}$ by Cauchy's inequality.
+If the $X$ advance is smaller than $K$, the $U$ advance is at most
+$K-1+14\tau<K$. Thus the $F(K)$th successor of the last point before
+the left endpoint is inside the longitudinal interval. This proves the
+bound.
+
+\paragraph{Large drift.}
+Assume $w>0.77$. Reflect $Y$ if needed to make $t=\tau$. The congruence
+is now $Y\equiv\pm3X\pmod{10}$, which preserves the minimum cyclic sums.
+The common $X$ projection of the two long sides contains at least $m$
+consecutive full integer columns, where
+\[
+ m=\left\lfloor\frac{L-5\sqrt{10}\,\tau}{\sqrt{1+\tau^2}}\right\rfloor,
+ \qquad d=K-m<1+15.812\tau+\tfrac12w\tau .
+\]
+The inequality uses $1-(1+\tau^2)^{-1/2}\le\tau^2/2$.
+Form $J=\lfloor m/10\rfloor$ consecutive ten-column blocks, followed
+by a possible partial block. If the first column in a block has
+section $(z,z+W)$ all its columns share $(z+9\tau,z+W)$, of length
+greater than $15$. Fifteen consecutive rows give at least $15$ points
+in each whole block and at least $f_{m\bmod 10}$ in the partial one.
+This accounts for $F(m)$ points.
+
+A whole block gives an additional point when
+\[
+   j+16-W<z<j+1-9\tau\qquad(j\in\mathbb Z),
+\]
+since sixteen consecutive integer rows are then shared.
+These intervals have length greater than $0.586$, with gaps shorter
+than $0.189+9\tau$. The $J$ starting values form a progression of
+step $10\tau$. If $w\le5$, then $d\le1$, so two successful starts
+suffice. With at most one success, consecutive unsuccessful starts are
+at most $20\tau\le0.5$ apart and hence all lie in one gap. Their span
+is at least
+\[
+ 10\tau(J-2)\ge w-30\tau>0.189+9\tau ,
+\]
+where the last inequality uses $w>0.77$ and $K\ge91$.
+This is impossible.
+
+If $w>5$, the total span $T=10\tau(J-1)$ satisfies
+\[
+ T\ge\tau(m-19)>0.999w-0.511.
+\]
+It contains at least $T-2$ whole periods of length one, chosen from
+one left endpoint of a successful interval to the next. Each supplies
+at least two successful starts since $10\tau\le0.25$.
+The bonus exceeds $F(K)-F(m)$, because
+\[
+ F(K)-F(m)\le2d<2.791+0.025w<2(T-2).
+\]
+This completes the lower bound.
+
+\subsection{The maximum near the diagonal}
+
+Use $X=x+y$, $Y=x-y$, $t=(1-s)/(1+s)\le1/20$. In $X+tY,Y-tX$
+the side lengths are $n\sqrt{2(1+t^2)}$ and
+$W=5\sqrt{2(1+t^2)}<7.081$. Each column contains at most four points.
+The squared distance of two lattice points in original coordinates is
+an integer below $n^2+25$. Thus the column span is at most $r$ since
+$2n^2+48<(r+1)^2$.
+
+Suppose the count exceeds $4r$. After translation the extreme columns
+are $0,r$ and the total deficit from four points in every column is at
+most three. Each full column consists of four consecutive
+parity-compatible rows. In either parity class successive full columns
+are separated by at most eight, so their centers differ by less than
+$W-6+8t<2$. Since these centers have the same parity they coincide.
+Two adjacent full columns exist, and their centers have opposite parity
+and differ by less than $W-6+t<2$, hence by one. Among both the first
+eight and the last eight columns there are full columns of both
+parities. Taking the higher center early and the lower one late gives
+\[
+ 7+(r-14)t<W.
+\]
+As $r\ge25$ this implies $rt<0.185$.
+Consequently $n\sqrt{2(1+t^2)}<r$, and all endpoint differences
+$q=Y_r-Y_0$ are negative. The end columns contain at least five
+points together, so the range of $q$ is at least six. Since
+$rt-q<W<7.081$, the largest $q$ must be $-1$. This pair satisfies
+$r-t<n\sqrt{2(1+t^2)}$, whence
+\[
+ 1\le r^2-2n^2<2rt+(rt)^2<1.
+\]
+The contradiction proves the upper bound and finishes the theorem.
+
+\appendix
+\section{Computable starting lengths}\label{corr:effective}
+We give explicit sufficient tests for two thresholds. The first proves localization and the second makes the strict correction test valid. The bounds are conservative. All constants in this section are local to it.
+
+\subsection{A finite choice of reference directions}
+Put $\gamma=\sigma(\rho-h)>0$ and choose an integer $Q>4/\gamma$. Let $\mathcal V$ consist of all primitive $(a,b)$ with $0\le b\le a\le Q$. This list contains $\mathcal F$ because every winner has $R<1/\gamma$. For any angle $\theta\in[0,\pi/4]$, applying the pigeonhole principle to the fractional parts of $j\tan\theta$, $0\le j\le Q$, gives $1\le a\le Q$ and $0\le b\le a$ with $|a\tan\theta-b|\le1/Q$. Reducing the pair to lowest terms can only decrease the error. For the resulting $v\in\mathcal V$, set $\delta=\theta-\arctan(b/a)$ and $t=\tan\delta$. Then
+\[
+ R|\sin\delta|=|a\sin\theta-b\cos\theta|\le 1/Q.
+\]
+We now take $\theta$ from an optimal rectangle. Averaging a translation along any winning rational direction with $q$ rows fixed gives mean count $qn/R=\rho n$, since each row has spacing $d$ in $X$. The forbidden translations form a null set when the long sides avoid integer rows. Hence $\sigma(E(n)-hn)\ge\gamma n$.
+
+Define
+\[
+ C_0=2hQ+4h^2+2h+1,\qquad T_0=2/\gamma,\qquad
+ D_0=T_0^2/2+hT_0,\qquad B_0=T_0+C_0+(h+1)D_0 .
+\]
+Let $I$ be the overlap of the long-side projections on $X$, of length $nR\cos\delta-hR|\sin\delta|$. The vertical sections on $I$ are $(z,z+H)$ with $z$ affine of slope $t$, $H=hR/\cos\delta$. Denote their integer count by $g(X)$. Counting by horizontal rows, then discarding the ends, gives
+\begin{equation}\label{corr:integral}
+ \left|E(n)-\frac1d\int_I g(X)\,dX\right|
+ \le nR|\sin\delta|+C_0-h^2 .
+\end{equation}
+Indeed the row-count error is at most one for each of at most $nR|\sin\delta|+hR+1$ rows. Outside $I$ the total projection length is $2hR|\sin\delta|$, with at most $\sqrt2hR+1$ rows per section. Dividing the resulting end integral by $d$ costs at most $3h^2+2h$, and $R\le\sqrt2 Q$.
+
+For $t\ne0$, $g$ has mean $H$ on each period of length $1/|t|$. The incomplete period has integral discrepancy at most $1/|t|$, and $H|I|/d=hn-h^2|t|$. Thus
+\[
+ \gamma n\le n/Q+C_0+1/(d|t|).
+\]
+As soon as $n>4C_0/\gamma$, we obtain $|t|\le T_0/(dn)$, also true at $t=0$. In particular
+\begin{equation}\label{corr:rough}
+ nR|\sin\delta|\le T_0,\qquad
+ H-hR\le hT_0^2/(2n^2),\qquad
+ nR-|I|\le D_0/n .
+\end{equation}
+The last inequality follows from $1-\cos\delta\le t^2/2$ and $|\sin\delta|\le |t|$.
+
+\subsection{The localization threshold}
+For $v\in\mathcal V$ let $\mu_v$ be the distance of $hR$ from the nearest integer, replaced by one when that distance vanishes. Impose
+\begin{equation}\label{corr:net}
+ \begin{gathered}
+ n>\max\{h,\sqrt2 Q,4C_0/\gamma\},\qquad
+ hT_0^2/n^2<\mu_v\quad(v\in\mathcal V),\\
+ n\,\sigma(\rho-q/R)>B_0\quad(v\in\mathcal V\setminus\mathcal F).
+ \end{gathered}
+\end{equation}
+For nonintegral $hR$ the two possible values of $g$ are the adjacent integers to $hR$. Consequently $\sigma(g-q)\le0$. Equations~\eqref{corr:integral} and \eqref{corr:rough} give $\sigma(E(n)-nq/R)\le B_0$, using $q/d\le h+1$.
+
+For integral $hR$ and $t\ne0$, $0<H-hR<1$ and $g-hR$ is nonnegative with integral $(H-hR)/|t|$ over a period. The incomplete-period discrepancy from its mean is at most this quantity. After division by $d$ the error is at most $hR|t|/(2d)\le hT_0/2$, by $\sqrt{1+t^2}-1\le t^2/2$. If $t=0$, the long sides cannot lie on integer rows since $nR>d$, so $g=hR$. We again have $\sigma(E(n)-nq/R)\le B_0$. The comparison with $\rho n$ in \eqref{corr:net} now forces the chosen $v$ to belong to $\mathcal F$.
+
+For such a winner, the constant sign of $g-q$ and $\sigma(E(n)-\rho n)\ge0$ yield
+\[
+ \frac1d\int_I|g(X)-q|\,dX\le B_0 .
+\]
+For each $v\in\mathcal F$ put $D_v=dB_0+D_0$ and impose the additional bounds
+\begin{equation}\label{corr:core}
+ nR>D_v+1,\qquad
+ \frac{T_0}{dn}\left(D_v+T_0^2/2+2hR\right)<\frac{\mu_v}{2}.
+\end{equation}
+To see their effect, write $f'=H-\lfloor H\rfloor$. The intervals of $z$ on which $g=q$ are $(j-f',j)$ for a maximum or $[j,j+1-f']$ for a minimum, with $j\in\mathbb Z$. Their gaps have length at least $\mu_v/2$. Crossing a complete gap would require more than $dB_0$ units in $X$, contrary to the integral bound. Hence a single block of rows occurs throughout an interval of length at least $nR-D_v$.
+
+On this interval the outside rows for a maximum have margin at least $1-f'$, and the selected rows for a minimum have margin at least $f'$. Both bounds exceed or equal $\mu_v/2$. The full $X$ projection extends beyond the central interval by at most $D_v+2hR$ in total. For a selected row the longitudinal interval contains the central interval and has length $S\le nR+T_0^2/2$, so its extension is at most $D_v+T_0^2/2$. By \eqref{corr:core} the extra drift of the extended long sides is smaller than the relevant margin in either case. This proves all localization facts used above. Take $N_{\rm loc}$ to be any integer meeting \eqref{corr:net} and \eqref{corr:core} for the indicated finite lists.
+
+\subsection{The threshold for the strict test}
+For $n\ge N_{\rm loc}$ the central interval gives the explicit bound
+\[
+ k|t|\le U_v(n):=\frac{nR+1}{nR-D_v}
+                 \left(F+\frac{hT_0^2}{2n^2}\right).
+\]
+Require $U_v(n)<1$ and $(q-1)T_0/(dn)<1$ for every winner. For every integer $1\le g\le\min(q-1,d-1)$ put $r_g=2Fg+\sigma F^2$. Require also
+\begin{equation}\label{corr:uppertest}
+ 2gU_v(n)+\sigma U_v(n)^2+g^2\left(\frac{T_0}{dn}\right)^2
+       <\lfloor r_g\rfloor+1.
+\end{equation}
+The left side decreases to $r_g$. By \eqref{corr:squared} this forces $c\le\lfloor r_g\rfloor$. The diagonal-distance argument excludes equality when $r_g$ is integral.
+
+For sufficiency, for each such $g$ and each integer $1\le c<r_g$ choose a rational $u$ with $0<u<F$ and $c<2ug+\sigma u^2$. Set $P=nR-1$ and impose
+\begin{equation}\label{corr:lowertest}
+ \begin{gathered}
+ \frac{u(q-1)}P<1,\qquad
+ \frac{(c+g^2)u^2}{P^2}<2ug+\sigma u^2-c,\\
+ \frac{u}{P}+\frac{hR u^2}{2P^2}<
+       \min\{hR-u-q+1,\ q+1-hR-u\}.
+ \end{gathered}
+\end{equation}
+Here $k\ge P$. For $|t|=u/k$ the first condition keeps distinct columns in order, and the second implies \eqref{corr:squared}. For the third, the center of the allowed ordinate interval moves a total distance at most $u+u/P$, and its length differs from $hR$ by at most $hR u^2/(2P^2)$. Thus the construction works throughout this range.
+
+Choose $N_{\rm test}\ge N_{\rm loc}$ satisfying all these finite tests. Every larger integer works as well. This is a terminating procedure. One may double $n$ until the bounds hold and test strict inequalities by rational enclosures of the square roots. Exact ties in comparing $q/R$ are settled by squaring. For the floor in \eqref{corr:uppertest}, $r_g$ is integral precisely when $g=J$, which is checked first. For every other comparison involving algebraic constants, equality can alternatively be decided by exact real algebraic arithmetic. To use rational enclosures alone for strict bounds on $n$, simply increase $n$ as well as the precision when an interval comparison is undecided. The limiting inequalities have positive slack.
+
+For the Pell classes one may in addition require $n>4\lambda$, with $\lambda$ as in the orbit construction. Indeed $|C|<2\lambda^2$ implies $|K-n\lambda|<2\lambda/n<1/2$. Whenever $e_i$ does not divide $K$, this gives $|k_i-nR_i|>1/(2e_i)$, hence $|k_i^2-d_i n^2|>nR_i/(2e_i)>2d_i$. Thus the same finite recipe supplies a starting bound for the orbit decision. At shorter lengths the exact finite enumeration of \cite{extrema} is available in principle.
+
+
+\subsection{A uniform polynomial bound}
+\begin{corollary}\label{corr:poly}
+For every positive integer $h$, both formulas in Theorem~\ref{corr:main} are valid throughout the range
+\begin{equation}\label{corr:polyn}
+ n\ge 2^{22}(h+1)^{11}.
+\end{equation}
+This sufficient bound is not intended as an estimate of the first valid length.
+\end{corollary}
+\begin{proof}
+Set $z=h+1\ge2$ and $Q=16z$. The diagonal comparison gives $\gamma>1/(4z)$. We have
+\[
+ T_0<8z,\quad D_0<40z^2,\quad C_0<40z^2,\quad B_0<64z^3 .
+\]
+On $\mathcal V$, $d\le512z^2$ and $R<23z$. On $\mathcal F$, $d<16z^2$ and $D_v<1100z^5$. Factoring $h^2d-k^2$ for the nearest integer $k$ to $hR$ gives $\mu_v\ge1/(2hR+1)>1/(48z^2)$, with the convention for integral $hR$. For a nonwinner $v$ compare with any winner $w$. The squared ratios differ by at least $1/(d_v d_w)$, where $d_v,d_w$ denote their respective squared norms. Their sum before squaring is at most $2z$. Hence
+\[
+ \sigma(\rho-q/R)\ge\frac{1}{2z d_v d_w}\ge\frac{1}{16384z^5}.
+\]
+These bounds imply \eqref{corr:net} and \eqref{corr:core} under \eqref{corr:polyn}. In particular the drift in the second inequality of \eqref{corr:core} is less than $8z(1100z^5+40z^2)/n<1/(96z^2)$.
+
+For a winner, $q\le5z^2$ and $nR-D_v>n/2$, whence
+\[
+ U_v(n)-F\le \frac{2(D_v+1)}n+\frac{128z^3}{n^2}
+ <\frac{2300z^5}{n}.
+\]
+This is below $1-F$ by the bound for $\mu_v$, and $(q-1)T_0/(dn)<1$. For $g\ne J$ the only irrational term in $r_g$ is $\sigma\,2h(g-J)R$, of magnitude less than $40z^4$. Its square is integral, so $\dist(r_g,\mathbb Z)>1/(81z^4)$. For $g=J$, $r_g$ is integral. In both cases the excess of the left side of \eqref{corr:uppertest} over $r_g$ is at most
+\[
+ 2(g+1)\frac{2300z^5}{n}+\frac{1600z^6}{n^2}
+ <\frac{25000z^7}{n}<\frac{1}{81z^4}.
+\]
+Thus \eqref{corr:uppertest} holds even when the threshold is extremely close to an integer.
+
+Finally put $\varepsilon=1/(2048z^6)$ and choose a rational $u$ strictly between $F-\varepsilon$ and $F-\varepsilon/2$. This interval is positive. If $1\le c<r_g$, then $r_g-c>1/(81z^4)$. Replacing $F$ by $u$ costs at most $2(g+1)\varepsilon<1/(162z^4)$. For $P=nR-1>n/2$ the three left sides of \eqref{corr:lowertest} are bounded respectively by
+\[
+ \frac{10z^2}{n}<1,\quad
+ \frac{100z^4}{n^2}<\frac1{162z^4},\quad
+ \frac3n<\frac{\varepsilon}{2}.
+\]
+Here $c+g^2<(g+1)^2$, and the last right side of \eqref{corr:lowertest} is $F-u>\varepsilon/2$. All the sufficient tests hold.
+\end{proof}
+
+\section*{Contributions and review status}
+Zhiwen Yang initiated the project and requested its public release. OpenAI language models identified the questions, developed and checked the arguments, drafted the manuscripts, and wrote and ran the accompanying programs. This preprint has not undergone independent peer review. The literature search was limited, and no claim of priority is made.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{extrema} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.pdf}.
+\bibitem{diagonal} Z. Yang. When does the diagonal miss both lattice point extrema in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/diagonal.pdf}.
+\bibitem{pell} E. J. Barbeau. \emph{Pell's Equation}. Problem Books in Mathematics. Springer, New York, 2003. \url{https://doi.org/10.1007/b97610}.
+\end{thebibliography}
+\end{document}

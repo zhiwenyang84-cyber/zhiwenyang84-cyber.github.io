@@ -1,0 +1,493 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{example}{例}
+\newtheorem{remark}{注}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 矩形整点计数极差的分布}
+\fancyhead[R]{\small 杨质文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={矩形整点计数极差的分布与上尾计数指数的转变},pdfauthor={杨质文},pdfsubject={Geometry of numbers},pdfkeywords={整点，偏差，均匀分布，收缩目标}}
+\title{\bfseries\LARGE 矩形整点计数极差的分布与上尾计数指数的转变}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 28 日}
+\begin{document}
+\maketitle
+\vspace{-0.95em}
+\begin{abstract}
+在单位方格上平移和旋转边界不经过整点的矩形，考察内部整点数的极差。对整数宽度变化的长矩形，极差除以长度后的极限分布有质量为 $0.20910\ldots$ 的原子，上尾为二次式。让两条整数边长自由变化，改以边长之和归一化后，极限分布的上尾为三次渐近阶。对长边在 $H/2$ 与 $H$ 之间的有限矩形，本文求出归一化极差距极限上端点不足 $H^{-\theta}$ 的边长对个数的增长指数，并证明该指数的表达式在 $\theta=1/3$ 处发生转变。
+\par\medskip\noindent\textbf{关键词\quad }整点，偏差，均匀分布，收缩目标
+\par\noindent\textbf{MSC 2020. }11H06, 11K06, 11J68, 52C05
+\end{abstract}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Mean}{\mathbb E}
+\newcommand{\gain}{\gamma}
+\newcommand{\pplus}[1]{(#1)_+}
+\newcommand{\tail}{\Psi}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\section{两侧的面积偏差}
+在平面上放置边长为整数 $n\ge h\ge1$ 的开矩形，要求边界不经过 $\Z^2$ 中的点。按照文献 \cite{oeis} 的约定，在一切平移与旋转中，记内部整点数的最小值与最大值分别为 $m(n,h)$ 与 $M(n,h)$。令
+\[
+ D_-(n,h)=\frac{nh-m(n,h)}{n},\qquad
+ D_+(n,h)=\frac{M(n,h)-nh}{n}.
+\]
+两者之和即为整点数极差除以长度。长矩形的典型偏差对 $(D_-,D_+)$ 有何特征？特别是两个偏差同时较大的情形有多常见？
+
+对每个宽度置 $\gamma_\pm(h)=\lim_{n\to\infty}D_\pm(n,h)$，并记 $R_h=\gamma_-(h)+\gamma_+(h)$。极限的存在性将在下文证明。文献 \cite{directions} 研究了哪些方向可以达到极值。本文研究偏差的大小，并允许统计宽度的区间随样本量移动。令
+\begin{gather*}
+\cS=\{d>1:d\text{ 无平方因子，且为两个整数的平方和}\},\qquad r_d=d^{-1/2},\\
+ A=r_2,\quad B=r_5,\quad C=r_{10},\quad D=r_{13}.
+\end{gather*}
+以 $\cS$ 为指标集，取相互独立且在 $[0,1]$ 上均匀分布的随机变量 $U_d$。定义
+\begin{equation}\label{range:model}
+ X=\max_{d\in\cS} r_d U_d,\qquad Y=\max_{d\in\cS} r_d(1-U_d),\qquad R=X+Y.
+\end{equation}
+
+\begin{theorem}\label{range:joint}
+从任意连续 $H$ 个正整数中等概率选取 $h$。当 $H\to\infty$ 时，$(\gamma_-(h),\gamma_+(h))$ 依分布收敛于 $(X,Y)$。若 $n=n(h)$ 满足 $n(h)/h\to\infty$，则 $(D_-(n,h),D_+(n,h))$ 也有相同的弱极限。对 $x,y>0$，极限分布函数为
+\begin{equation}\label{range:cdf}
+ \Prob(X\le x,Y\le y)
+ =\prod_{d\in\cS}\frac{\pplus{\min(x,r_d)-\max(0,r_d-y)}}{r_d},
+\end{equation}
+其中 $s_+=\max(s,0)$。当 $0<x,y<A$ 时，该式严格小于 $\Prob(X\le x)\Prob(Y\le y)$。极差系数满足 $A\le R\le A+B$，唯一的原子位于 $A$，质量为 $0.2091048136\ldots$，且
+\begin{equation}\label{range:top}
+ \Prob(R>A+B-\delta)=\frac{\delta^2}{AB}\qquad(0\le\delta\le B-C).
+\end{equation}
+\end{theorem}
+
+对每个有限矩形，归一化极差为有理数，不可能等于 $A$。该原子刻画了弱极限中 $A$ 附近的集中现象。对 $R_h$ 本身，它恰为等式成立的宽度密度。下文给出在该跳跃点仍有效的误差界，并统计极差系数接近另一端点的宽度。第~\ref{range:both} 节讨论两条边长均可变化的有限矩形，以 $n+h$ 归一化来计入两对对边的贡献。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=7cm,y=5.35cm]
+\def\aa{0.707107}\def\bb{0.447214}
+\fill[inkblue!12] (0,\aa)--(\bb,\aa)--(\bb,\bb)--(\aa,\bb)--(\aa,0)--cycle;
+\draw[inkblue] (0,\aa)--(\bb,\aa)--(\bb,\bb)--(\aa,\bb)--(\aa,0);
+\fill[inkblue!77] (\bb,\aa)--({\bb-.1},\aa)--(\bb,{\aa-.1})--cycle;
+\fill[inkblue!77] (\aa,\bb)--({\aa-.1},\bb)--(\aa,{\bb-.1})--cycle;
+\draw[thick,copper] (0,\aa)--(\aa,0) node[midway,below left]{$x+y=A$};
+\draw[->] (0,0)--(.81,0) node[right]{$x$};
+\draw[->] (0,0)--(0,.83) node[above]{$y$};
+\foreach \t/\a in {\bb/B,\aa/A}{
+\draw (\t,0)--++(0,-.015) node[below]{$\a$};
+\draw (0,\t)--++(-.012,0) node[left]{$\a$};
+}
+\end{scope}
+\begin{scope}[shift={(7.15,0)},x=10.9cm,y=3.78cm]
+\draw[->] (-.042,0)--(.525,0) node[right]{$e$};
+\draw[->] (0,0)--(0,1.18) node[above]{$\Prob(R\le A+e)$};
+\draw[black!30,densely dashed] (0,1)--(.447214,1)--(.447214,0);
+\foreach \t/\a in {.2091048/0.209,1/1}{
+\draw (0,\t)--++(-.008,0) node[left]{$\a$};
+}
+\foreach \t/\a in {0/0,.2/0.2,.447214/B}{
+\draw (\t,0)--++(0,-.022) node[below]{$\a$};
+}
+\draw[inkblue,very thick] plot coordinates {(0.000000,0.209105) (0.004472,0.221485) (0.008944,0.233939) (0.013416,0.246453) (0.017889,0.259013) (0.022361,0.271610) (0.026833,0.284238) (0.031305,0.296892) (0.035777,0.309562) (0.040249,0.322243) (0.044721,0.334928) (0.049193,0.347608) (0.053666,0.360277) (0.058138,0.372930) (0.062610,0.385579) (0.067082,0.398228) (0.071554,0.410877) (0.076026,0.423527) (0.080498,0.436176) (0.084971,0.448825) (0.089443,0.461474) (0.093915,0.474123) (0.098387,0.486771) (0.102859,0.499418) (0.107331,0.512063) (0.111803,0.524704) (0.116276,0.537337) (0.120748,0.549960) (0.125220,0.562566) (0.129692,0.575149) (0.134164,0.587701) (0.138636,0.600216) (0.143108,0.612683) (0.147580,0.625091) (0.152053,0.637424) (0.156525,0.649662) (0.160997,0.661787) (0.165469,0.673783) (0.169941,0.685637) (0.174413,0.697335) (0.178885,0.708874) (0.183358,0.720233) (0.187830,0.731393) (0.192302,0.742360) (0.196774,0.753120) (0.201246,0.763683) (0.205718,0.774052) (0.210190,0.784214) (0.214663,0.794155) (0.219135,0.803860) (0.223607,0.813316) (0.228079,0.822505) (0.232551,0.831412) (0.237023,0.840020) (0.241495,0.848311) (0.245967,0.856292) (0.250440,0.864010) (0.254912,0.871456) (0.259384,0.878622) (0.263856,0.885496) (0.268328,0.892068) (0.272800,0.898329) (0.277272,0.904269) (0.281745,0.909930) (0.286217,0.915366) (0.290689,0.920573) (0.295161,0.925547) (0.299633,0.930285) (0.304105,0.934784) (0.308577,0.939039) (0.313050,0.943047) (0.317522,0.946810) (0.321994,0.950415) (0.326466,0.953894) (0.330938,0.957246) (0.335410,0.960472) (0.339882,0.963571) (0.344354,0.966543) (0.348827,0.969389) (0.353299,0.972109) (0.357771,0.974702) (0.362243,0.977168) (0.366715,0.979508) (0.371187,0.981722) (0.375659,0.983809) (0.380132,0.985770) (0.384604,0.987604) (0.389076,0.989312) (0.393548,0.990893) (0.398020,0.992347) (0.402492,0.993675) (0.406964,0.994877) (0.411437,0.995952) (0.415909,0.996901) (0.420381,0.997723) (0.424853,0.998419) (0.429325,0.998988) (0.433797,0.999431) (0.438269,0.999747) (0.442741,0.999937) (0.447214,1.000000)} -- (.502,1);
+\draw[copper,very thick] (0,0)--(0,.2091048);
+\fill[copper] (0,.2091048) circle (1.8pt);
+\draw[copper,fill=white] (0,0) circle (1.6pt);
+\end{scope}
+\end{tikzpicture}
+\caption{联合分布的支撑与极差系数的分布函数。斜线段上的质量构成极差系数的原子。两个深色三角形对应式 \eqref{range:top} 中 $\delta=0.1$ 的情形。曲线由式 \eqref{range:tail} 计算。}
+\end{figure}
+
+\section{几何估计与极限变量}
+\subsection{细长矩形的一致估计}
+用 $\{t\}$ 表示小数部分。这里给出一个足以推出弱收敛的简短估计。对全部长宽比成立的更强估计见文献 \cite{uniform}。
+
+\begin{lemma}\label{range:geo}
+令 $G_\pm(h)=\max_{d\in\cS} r_d\{\mp h\sqrt d\}$。当 $n\ge4h$ 时，
+\[
+ 0\le D_\pm(n,h)-G_\pm(h)\le 8\sqrt{h/n}.
+\]
+特别地，$G_\pm(h)=\gamma_\pm(h)$。
+\end{lemma}
+\begin{proof}
+对本原方向 $(a,b)$，取坐标 $s=ax+by$、$w=ay-bx$，置 $d=a^2+b^2$、$L=\sqrt d$。每个整数行 $w$ 上，格点的 $s$ 坐标构成模 $d$ 的一个剩余类。取该方向时，横向平移可选出 $\lfloor hL\rfloor$ 或 $\lceil hL\rceil$ 个连续整数行。对纵向平移取平均，每行有 $n/L$ 个点。每个 $d\in\cS$ 都有本原表示，故得到下界。对角方向的两个偏差均为正，且 $r_d\to0$，故最大值存在。若其他本原方向的平方范数为 $d=m^2d_0$，其中 $d_0>1$ 无平方因子，则两平方和定理给出 $d_0\in\cS$。由 $\{mt\}\le m\{t\}$ 可知两侧偏差均不超过 $d_0$ 的对应值。完全平方数给出的偏差为零。
+
+利用对称性设矩形方向角 $\theta\in[0,\pi/4]$，取 $Q=\lfloor\sqrt{n/h}\rfloor$。将抽屉原理用于 $0\le j\le Q$ 时 $j\tan\theta$ 的小数部分，得到 $0\le b\le a\le Q$ 的本原方向 $(a,b)$。记 $\delta=\theta-\arctan(b/a)$，则
+\[
+ L|\sin\delta|=|a\sin\theta-b\cos\theta|\le 1/Q,\qquad L\le\sqrt2\,Q.
+\]
+将两条长边投影到 $s$ 轴，记重合区间为 $I$。在该区间上，竖直截面为 $(z,z+W)$，其中 $z=z_0+ts$、$t=\tan\delta$、$W=hL/\cos\delta$。记 $g$ 为该截面内的整数个数，$N$ 为矩形中的实际整点数，则
+\begin{equation}\label{range:rows}
+ \left|N-nh-\frac1d\int_I(g-W)\,ds\right|
+ \le nL|\sin\delta|+hL+1+\frac{2h|\sin\delta|}{L}
+ \le 5\sqrt{nh}.
+\end{equation}
+事实上，将每个水平行的点数换成行长除以 $d$，每行误差至多为一。行长之和等于各竖直截面整数个数的积分。在两端总长为 $2hL|\sin\delta|$ 的投影区间内，整数个数与截面长度之差的绝对值至多为一。在整个投影上，截面长度的积分为 $dnh$。
+
+若 $d|t|\ge1/\sqrt{nh}$，则被积函数 $g-W$ 的周期为 $1/|t|$，均值为零，绝对值至多为一。除以 $d$ 后，不完整周期的贡献至多为 $\sqrt{nh}$。否则
+\[
+ 0\le W-hL\le hLt^2/2<1/(2L^3n)<1/(2hL+1).
+\]
+若 $hL$ 不是整数，将平方差分解可知末项不超过 $hL$ 到最近整数的距离。因此 $g$ 几乎处处只取 $hL$ 两侧的相邻整数。由 $|I|\le nL$，式 \eqref{range:rows} 中积分项在相应符号下均不超过 $nG_\pm(h)+1$，其中一单位余量足以覆盖 $hL$ 换成 $W$ 的误差。
+
+若 $hL$ 为整数且 $t\ne0$，则非负函数 $g-hL$ 在一个周期上的积分为 $(W-hL)/|t|$。因此 $g-W$ 在不完整周期上积分再除以 $d$，所得结果的绝对值至多为 $(W-hL)/(d|t|)\le1$。若 $t=0$，由 $n>L$ 知长边不可能落在整数行上。各情形结合式 \eqref{range:rows} 即得所述估计。
+\end{proof}
+
+\subsection{独立性与对角约束}
+对不同的 $d\in\cS$，各 $\sqrt d$ 与 $1$ 在 $\mathbb Q$ 上线性无关。事实上，任一有限列表所涉及的素数由唯一分解性给出独立的平方类。在相应的多重二次扩张中，各素数平方根可以独立变号，无平方因子的单项式对应不同的特征标。分别对这些特征标取加权平均即可分离出各系数。
+
+因此，任一有限维向量 $(\{h\sqrt d\})_d$ 在 $h$ 遍历连续 $H$ 个整数时，在相应环面上均匀分布，收敛对区间起点一致。实际上，对每个固定的非常数傅里叶项，等比数列求和给出 $O(1/H)$ 的均值。略去 $d>T$ 后，两侧最大值的变化都不超过 $T^{-1/2}$。由一致逼近得到式 \eqref{range:model} 的弱极限。由于有界宽度所占比例趋于零，引理~\ref{range:geo} 将此结论推广到实际计数。
+
+式 \eqref{range:cdf} 中的事件将 $r_dU_d$ 限制在 $[0,r_d]\cap[r_d-y,x]$。独立性给出乘积公式。当 $x,y>0$ 时，仅有有限个因子不为一。每个因子均不超过两边缘因子 $\min(1,x/r_d)$ 与 $\min(1,y/r_d)$ 的乘积。当 $0<x,y<A$ 时，$d=2$ 的不等式严格成立。
+
+单看对角方向即得 $X+Y\ge A$。若两个最大值对应同一指标，则必为 $2$，且 $R=A$。若指标不同，则 $R\le A+B$。由连续性和 $r_d$ 的衰减，两边的获胜指标几乎必然各自唯一。固定一对不同指标，将联合分布限制在该对指标获胜的事件上，所得测度受这两个坐标原有的联合分布控制，故绝对连续。因此奇异质量只在 $x+y=A$ 上。绝对连续部分的支撑为区域 $0<x,y<A$、$x+y>A$、$\min(x,y)<B$ 的闭包。例如当 $y<B$ 时，可取 $r_2U_2$ 接近 $x$、$B(1-U_5)$ 接近 $y$。对其余各坐标，均可在某个区间内严格满足约束，且只有有限个坐标需要限制。$x<B$ 的情形由对称性得到。
+
+\section{极差系数的精确分布}
+去掉对角方向后，令
+\[
+ U=\max_{d\ge5}r_d U_d,\qquad V=\max_{d\ge5}r_d(1-U_d),\qquad
+ \tail(t)=\Prob(U>t)=1-\prod_{d\ge5}\min(1,t/r_d)
+ \quad(t\ge0),
+\]
+其中指标均限制在 $\cS$ 内。置 $u=B+C-A$、$v=B+D-A$，二者均为正。定义
+\begin{equation}\label{range:J}
+ J(e)=\frac{\pplus{u-e}^2+\pplus{v-e}^2}{BC}
+       -\frac{2\pplus{v-e}^3}{3BCD}\qquad(e\ge0).
+\end{equation}
+
+\begin{theorem}\label{range:sum}
+当 $0\le e\le B$ 时，
+\begin{equation}\label{range:tail}
+ \Prob(R>A+e)
+ =\frac{1}{A}\left(2\int_e^B\tail(t)\,dt+eJ(e)-\int_e^B J(t)\,dt\right).
+\end{equation}
+特别地，令 $I_j=A^{-1}\int_0^B t^j\tail(t)\,dt$、$J_j=A^{-1}\int_0^B t^jJ(t)\,dt$，则 $\Prob(R=A)=1-2I_0+J_0$，且对整数 $j\ge1$，
+\begin{equation}\label{range:moments}
+ \Mean[(R-A)^j]=2I_j+(j-1)J_j,\qquad
+ \Mean X^j=\Mean Y^j=\frac{A^j}{j+1}+jI_j.
+\end{equation}
+\end{theorem}
+\begin{proof}
+先证 $J(e)=\Prob(U+V>A+e)$。由于 $2C<A$ 且 $B<A$，这一事件要求恰有一侧由 $5$ 获胜。令 $W=\max_{d\ge10} r_d(1-U_d)$。由对称性与独立性，
+\[
+ \Prob(U+V>A+e)=2\Prob(BU_5+W>A+e)
+ =\frac2B\Mean\pplus{W-(A-B+e)} .
+\]
+事实上，$BU_5+W>A+e$ 强制 $BU_5>A-C>C$ 且 $W>B(1-U_5)$。在 $A-B>r_{17}$ 以上，只有 $10$ 与 $13$ 会影响 $W$，该范围内其尾概率为
+\[
+ \Prob(W>t)=\pplus{1-t/C}+(t/C)\pplus{1-t/D}.
+\]
+若 $A-B+e<C$，则从 $A-B+e$ 积分至 $C$，否则取零。代回即得式 \eqref{range:J}。
+
+现给定 $U,V$，记 $Z=AU_2$，它在 $[0,A]$ 上均匀分布且与二者独立。由
+\[
+ R=\max(A,U+V,A+U-Z,Z+V),
+\]
+条件概率 $\Prob(R\le A+e\mid U,V)$ 为
+\[
+ \mathbf1_{\{U+V\le A+e\}}
+ \left(1-\frac{\pplus{U-e}+\pplus{V-e}}A\right).
+\]
+这是因为 $Z$ 必须位于 $\pplus{U-e}$ 与 $A-\pplus{V-e}$ 之间，且当 $U+V\le A+e$ 时左端点不大于右端点。不计示性函数时，括号的期望为 $1-(2/A)\int_e^B\tail(t)\,dt$。在要扣除的事件上，$U$ 与 $V$ 均大于 $e$，故括号内为 $(2e-(U+V-A))/A$，在该事件上的期望贡献为
+\[
+ \frac1A\left(eJ(e)-\int_e^B J(t)\,dt\right).
+\]
+扣除该项即得式 \eqref{range:tail}。当 $C\le e\le B$ 时，$J(e)=0$ 且 $\tail(e)=1-e/B$，从而得到式 \eqref{range:top}。将尾概率乘以 $je^{j-1}$ 再积分得到极差系数的矩。对 $0<t<A$，有 $\Prob(X\le t)=(t/A)(1-\tail(t))$，故得边缘矩公式。
+\end{proof}
+
+涉及 $J$ 的修正项在一阶矩中恰好抵消，但会影响方差。具体而言，
+\begin{align*}
+ \operatorname{Var}(R)&=2I_2+J_2-4I_1^2,\\
+ \operatorname{Cov}(X,Y)&=-A^2/12+AI_1-I_2-I_1^2+J_2/2.
+\end{align*}
+第~\ref{range:numerics} 节将计算这些量。
+
+\section{宽度区间上的一致收敛速度}
+用 $\Prob_{b,H}$ 表示 $b<h\le b+H$ 上的均匀概率，其中 $b\ge0$ 为整数。记 $\mathcal K$ 为朗道--拉马努金常数，$\zeta$ 为黎曼泽塔函数。下文均取自然对数。
+
+\begin{theorem}\label{range:rate}
+对任意 $0<c<\mathcal K/(\zeta(2)\log 2)$，关于 $b$ 一致地有
+\begin{align*}
+ &\sup_{x,y}\left|\Prob_{b,H}(\gamma_-(h)\le x,\gamma_+(h)\le y)-\Prob(X\le x,Y\le y)\right|\\
+ &\quad+\sup_s\left|\Prob_{b,H}(R_h\le s)-\Prob(R\le s)\right|\\
+ &\hspace{30mm}\ll_c \exp\left(-c\log\log H\sqrt{\log\log\log H}\right).
+\end{align*}
+特别地，第二项的估计在 $s=A$ 处仍成立。
+\end{theorem}
+
+\begin{proof}
+截取 $d\le T$ 的部分，共保留 $k$ 个坐标，记
+\[
+ N(T)=\#\{d\in\cS:d\le T\}=k,\qquad
+ P(T)=\prod_{\substack{d\in\cS\\d\le T}}\sqrt{d/T}.
+\]
+在独立模型中，某一指定侧的截断最大值不超过 $1/\sqrt T$ 的概率为 $P(T)$。在两侧的上述事件之外，略去的坐标不会改变两个最大值。与文献 \cite{directions} 相同，由朗道定理 \cite{moree} 有
+\begin{equation}\label{range:landau}
+ N(T)\sim\frac{\mathcal K T}{\zeta(2)\sqrt{\log T}},\qquad
+ \log P(T)=-\frac12\int_1^T\frac{N(v)}v\,dv
+ \sim-\frac{\mathcal K T}{2\zeta(2)\sqrt{\log T}} .
+\end{equation}
+事实上，若 $B_0(x)$ 计数不超过 $x$ 且能表为两平方和的正整数，则 $B_0(x)\sim\mathcal Kx/\sqrt{\log x}$，且
+\[
+ 1+N(T)=\sum_{m\le\sqrt T}\mu(m)B_0(T/m^2)
+\]
+由剥离平方因子与莫比乌斯反演得到。$m>T^{1/4}$ 的项合计为 $O(T^{3/4})$。较小的 $m$ 对应的项除以 $T/\sqrt{\log T}$ 后被 $m^{-2}$ 的常数倍控制，故控制收敛给出第一式，积分给出第二式。
+
+傅里叶估计的关键参数是涉及的不同素数的个数。它们为 $2$ 以及不超过 $T$ 且模四余一的素数。由算术级数中的素数定理 \cite{davenport}，其个数为 $r=(1+o(1))T/(2\log T)$。由全部 $k$ 个根式生成的域的次数至多为 $L=2^r$。对任一非零整数向量 $\mathbf m$，设 $\norm{\mathbf m}_\infty\le M$，置 $\beta=\sum_{d\le T}m_d\sqrt d$。减去最近整数后所得非零代数整数的所有共轭的绝对值均不超过 $3kM\sqrt T$。由其范数得
+\[
+ \dist(\beta,\Z)\ge (3kM\sqrt T)^{1-L}.
+\]
+
+对每个相位 $\{h\sqrt d\}$ 独立加入圆周噪声，其密度取为费耶尔核
+\[
+ K_M(z)=\frac1M\left|\sum_{j=0}^{M-1}\exp(2\pi i jz)\right|^2.
+\]
+该核的积分为一，傅里叶支撑满足 $|j|<M$，由等比数列公式知距零超过 $\eta$ 的质量为 $O(1/(M\eta))$。平滑后的经验密度与一的差在各点的绝对值均不超过
+\[
+ \mathcal E=\frac{(2M)^k}{H}(3kM\sqrt T)^{L-1}.
+\]
+这是因为等比数列求和给出每个非零傅里叶项的贡献至多为 $1/(H\dist(\beta,\Z))$，与 $b$ 无关。
+
+下面说明平滑为何在原子处仍然有效。对于联合分布，截断事件是至多 $2k$ 个坐标不等式的交集。对于极差系数，截断事件为下列各不等式同时成立的集合，
+\[
+ r_i z_i+r_j(1-z_j)\le s\qquad (i,j\in\cS,\ i,j\le T).
+\]
+$i=j$ 时不等式为常量，可在加入噪声前判定。对于其余每个比较，各坐标受到至多 $\eta$ 的扰动时，只有体积为 $O(\eta)$ 的集合上结果才可能改变，其中包括环面坐标越过零点的情形。对线性比较，固定系数较小的坐标后，另一坐标的不确定区间长度至多为 $4\eta$。截断尾部的两个判据也满足同样估计。
+
+在平滑后的点上考察这些邻域，其并集概率为 $O(k^2\eta+\mathcal E)$。任一噪声圆周距离超过 $\eta$ 的概率至多为 $O(k/(M\eta))$。先比较平滑前后的事件，再将后者与均匀测度比较。加上两种分布的截断误差，总误差为
+\[
+ O\left(P(T)+\mathcal E+k^2\eta+\frac{k}{M\eta}\right).
+\]
+取 $\eta=e^{-T}$、$M=\lceil e^{3T}\rceil$，并令
+\[
+ T=a\log\log H\,\log\log\log H,\qquad
+ \frac{2c\zeta(2)}{\mathcal K}<a<\frac2{\log2}.
+\]
+此时 $L=(\log H)^{a(\log2)/2+o(1)}$ 且 $k\le T$，故 $H$ 充分大时 $\mathcal E\le H^{-1/2}$。由式 \eqref{range:landau} 即得结论。
+\end{proof}
+
+\section{极差系数能多接近上端点？}
+定理~\ref{range:rate} 给出的绝对误差不足以处理极小的上尾概率。在 $A+B$ 附近，只有 $2$ 与 $5$ 的相位起作用，因而可以得到相对误差估计。
+
+\begin{theorem}\label{range:shrink}
+固定 $0<\varepsilon<1/2$。对 $b\ge0$ 与 $H^{-1/2+\varepsilon}\le\delta\le B-C$ 一致地有
+\begin{equation}\label{range:rel}
+ \#\{b<h\le b+H:R_h>A+B-\delta\}
+   =(1+o(1))\frac{H\delta^2}{AB}.
+\end{equation}
+特别地，
+\begin{equation}\label{range:record}
+ A+B-\max_{1\le h\le H} R_h=H^{-1/2+o(1)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+置 $\alpha=(\sqrt2,\sqrt5)$、$(x,y)=(\{h\sqrt2\},\{h\sqrt5\})$。当 $\delta\le B-C$ 时，超过 $A+B-\delta$ 的和必取自指标 $2$ 与 $5$。反之，只要这两个指标给出的和越过门槛即可。目标区域为两个不相交的三角形，即
+\begin{equation}\label{range:tri}
+A(1-x)+By<\delta\qquad\text{或}\qquad Ax+B(1-y)<\delta .
+\end{equation}
+每个三角形的面积为 $\delta^2/(2AB)$。这也给出了式 \eqref{range:top} 的几何证明。
+
+下面使用施密特子空间定理 \cite{schmidt} 的两个推论。对每个 $\tau>0$，
+\begin{align}
+ \dist(\mathbf m\cdot\alpha,\Z)&\gg_\tau \norm{\mathbf m}_\infty^{-2-\tau}
+      &&(0\ne\mathbf m\in\Z^2),\label{range:dual}\\
+ \max_{j=1,2}\dist(h\alpha_j,\Z)&\gg_\tau h^{-1/2-\tau}
+      &&(h\in\N,\ h\ge1).\label{range:sim}
+\end{align}
+为明确起见，所用定理断言，对与变量个数相同的线性无关的代数系数线性型，若各型绝对值的乘积小于高度的某个固定负次幂，则相应整数解落在有限个真有理子空间内。这里高度取坐标绝对值的最大值。
+
+对式 \eqref{range:dual}，取 $L(z)=z_0+z_1\sqrt2+z_2\sqrt5$，其中 $z_0$ 按最近整数选取。在全空间或任一维数为 $l>0$ 的有理子空间上，由有理线性无关性知 $L$ 的限制非零。补入 $l-1$ 个坐标型，使其在子空间上构成一组基。固定格基后高度相差有界倍数，故当高度充分大时，$|L(z)|<\norm{z}_\infty^{-2-\tau}$ 使各型绝对值的乘积小于高度的 $-\tau/2$ 次幂。在各例外子空间上递归直至一维，只剩有限个例外。调整常数即得式 \eqref{range:dual}。对式 \eqref{range:sim}，取三个型 $h,h\sqrt2-p,h\sqrt5-q$。若取最近整数 $p,q$ 时存在无穷多个例外，则可选出同一例外子空间内的无穷多组，除以 $h$ 并取极限将得到 $(1,\sqrt2,\sqrt5)$ 的有理线性关系。
+
+取 $\R^2$ 上的光滑紧支撑函数 $f$，将 $f(z/\delta)$ 在单位环面上周期化为 $f_\delta$。采用指数 $\exp(-2\pi i \xi\cdot z)$ 的傅里叶变换约定，其傅里叶系数为 $\delta^2\widehat f(\delta\mathbf m)$。由式 \eqref{range:dual}，当 $\norm{\mathbf m}_\infty\le M$ 时，模一相位 $\mathbf m\cdot\alpha$ 连同原点在内的间距均为 $\gg_\tau M^{-2-\tau}$。在零点两侧依距离排序并对调和级数求和，得到
+\[
+ \sum_{0<\norm{\mathbf m}_\infty\le M}
+ \frac1{\dist(\mathbf m\cdot\alpha,\Z)}
+ \ll_\tau M^{2+\tau}\log(2M).
+\]
+对 $0<\tau<1$，由等比数列求和及估计 $|\widehat f(\xi)|\ll_f(1+\norm{\xi}_\infty)^{-5}$ 得
+\begin{align*}
+ \left|\frac1H\sum_{b<h\le b+H} f_\delta(h\alpha)-\delta^2\int_{\R^2}f\right|
+ &\ll_{f,\tau}\frac{\delta^2}{H}\sum_{M=1,2,4,\ldots}
+  \frac{M^{2+\tau}\log(2M)}{(1+\delta M)^5}\\
+ &\ll_{f,\tau}\frac{\delta^{-\tau}\log(2/\delta)}{H}.
+\end{align*}
+取 $\tau=\varepsilon$，则在所述范围内误差一致为 $o(\delta^2)$。每个目标三角形均可由原点处的固定三角形按 $\delta$ 缩放后周期化得到，坐标轴上的边界不影响计数，因为该序列永不落在坐标轴上。用积分差任意小的光滑紧支撑函数从上下逼近固定的示性函数，缩放并周期化这些不等式即得式 \eqref{range:rel}。
+
+取 $b=0$、$\delta=H^{-1/2+\varepsilon}$，得到式 \eqref{range:record} 中差值的上界。反之，式 \eqref{range:tri} 蕴含式 \eqref{range:sim} 中的两项距离均不超过 $\delta/B$，故对每个 $\tau>0$，差值为 $\gg_\tau H^{-1/2-\tau}$。两者合并即得所述指数。
+\end{proof}
+
+
+\section{两条边长同时变化}\label{range:both}
+现在允许任意长宽比。仅在本节内，将实际极差除以两条边长之和。记
+\[
+ S(n,h)=\frac{M(n,h)-m(n,h)}{n+h},\qquad
+ t=\frac hn,\qquad x_d(j)=\{j\sqrt d\}.
+\]
+对单位立方体中的向量 $z=(z_d)_{d\in\cS}$，置
+\[
+ \Phi(z)=\sup_{d\in\cS} r_d z_d+\sup_{d\in\cS} r_d(1-z_d).
+\]
+由文献 \cite[定理~1]{uniform} 的一致估计，对任意 $\xi>0$ 有
+\begin{equation}\label{range:uniform}
+ S(n,h)=P(n,h)+O_\xi(n^{-1+\xi}),\qquad
+ P(n,h)=\Phi\left(\frac{x(h)+t x(n)}{1+t}\right).
+\end{equation}
+该结果对每个方向先将两对对边的贡献相加再优化。利用 $\{mu\}\le m\{u\}$ 及将 $u$ 换成 $-u$ 后的同一不等式，可将两项同时约化到 $\cS$。特别地，$P(n,n)=R_n$。
+
+\subsection{三次上尾}
+\begin{theorem}\label{range:mixed}
+从 $1\le h\le n\le H$ 中等概率选取整数对。取相互独立的随机向量 $U=(U_d)$、$V=(V_d)$，各向量的分量独立且在 $[0,1]$ 上均匀分布。另取独立于两者且在 $[0,1]$ 上均匀分布的 $T$。则 $S(n,h)$ 依分布收敛于 $S_*=\Phi((U+TV)/(1+T))$。当 $0<\delta\le B-C$ 时，置 $f(x)=x\log x$，有
+\begin{align}
+ \Prob(S_*>A+B-\delta)
+ &=\frac{\delta^3}{3A^2B^2}
+ \left[\frac{8\delta}3+f(A+B-\delta)-f(A-\delta)\right.\nonumber\\
+ &\hspace{39mm}\left.{}-f(B-\delta)-f(\delta)\right].
+ \label{range:cubic}
+\end{align}
+因此当 $\delta\downarrow0$ 时，上尾概率渐近于正常数乘以 $\delta^3$。
+\end{theorem}
+\begin{proof}
+对任意有限指标集，$x(h)$ 与 $x(n)$ 渐近为相互独立的均匀相位，并与三角形 $0<h/H\le n/H\le1$ 中的均匀点 $(h/H,n/H)$ 渐近独立。事实上，在三角形内任取一个固定的轴平行小矩形，对应的指标集为两个整数区间的直积，可分别使用第 2 节的均匀分布结论。以这些小矩形逼近三角形即可。极限均匀点的两坐标之比在 $[0,1]$ 上均匀分布。截取 $d\le L$ 的误差至多为 $2/\sqrt L$，而式 \eqref{range:uniform} 的误差依概率趋于零。
+
+与式 \eqref{range:tri} 相同，只有 $2$ 与 $5$ 能产生目标值。取独立于 $T$ 的 $W_1,W_2$，使其为 $A U_2+B U_5$ 的两个独立副本。指标 $2,5$ 的两种次序互斥且等可能，合计概率为
+\[
+ 2\Prob\big(W_1+TW_2<(1+T)\delta\big)
+ =\frac1{AB}\Mean\int_0^1\pplus{\delta+t(\delta-W_2)}^2\,dt .
+\]
+这里 $2\delta\le2(B-C)<B$，故 $W_1$ 的分布函数在所需的 $0\le s\le2\delta$ 上等于 $s^2/(2AB)$。取 $W_2=w$ 时，积分等于
+\[
+ \begin{cases}
+ \delta^2+\delta(\delta-w)+(\delta-w)^2/3,&0\le w\le2\delta,\\
+ \delta^3/(3(w-\delta)),&w>2\delta .
+ \end{cases}
+\]
+在 $[0,A+B]$ 上对密度 $\min(w,B,A+B-w)/(AB)$ 积分。计入外面的系数后，首段贡献为 $14\delta^4/(9A^2B^2)$。将其余区间在 $B,A$ 处分段，对一次式除以 $w-\delta$ 求积分，得到式 \eqref{range:cubic}。
+\end{proof}
+
+\subsection{有限矩形的计数指数转变}
+上述极限在 $H$ 增长时先固定 $\delta$。若容差随 $H$ 减小，三次上尾所给出的计数指数只在一定尺度内有效。
+
+\begin{theorem}\label{range:transition}
+记 $\mathcal Q_H$ 为满足 $H/2<n\le H$、$1\le h\le n$ 的整数对集合。则
+\[
+ A+B-\max_{(n,h)\in\mathcal Q_H} S(n,h)=H^{-1/2+o(1)}.
+\]
+对每个固定的 $0<\theta<1/2$，$\mathcal Q_H$ 中满足 $S(n,h)>A+B-H^{-\theta}$ 的整数对个数为
+\begin{equation}\label{range:change}
+ \begin{cases}
+ H^{2-3\theta+o(1)},&0<\theta\le1/3,\\
+ H^{3-6\theta+o(1)},&1/3<\theta<1/2.
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+由凸性得 $P(n,h)\le(R_h+tR_n)/(1+t)$。由式 \eqref{range:record}，在此模型中任何整数对与 $A+B$ 的差均不小于 $H^{-1/2-o(1)}$。由式 \eqref{range:rel}，上半区间中的正方形 $n=h$ 可使该差达到 $H^{-1/2+o(1)}$。在该尺度上，取 $\xi=1/4$ 时式 \eqref{range:uniform} 的一致误差可忽略。
+
+置 $\delta=H^{-\theta}$。只需对 $P(n,h)>A+B-2\delta$ 的情形给出计数上界，并对 $P(n,h)>A+B-\delta/2$ 的情形给出下界。记
+\[
+ d_j=A(1-x_2(j))+B x_5(j),\qquad
+ d'_j=A x_2(j)+B(1-x_5(j)).
+\]
+对 $0<q\le B-C$，条件 $P(n,h)>A+B-q$ 等价于
+\[
+d_h+t d_n<(1+t)q\quad\text{或}\quad d'_h+t d'_n<(1+t)q.
+\]
+由式 \eqref{range:rel} 的证明，单个三角形的计数主项均为该式右边主项的一半。
+
+对于上界，先考虑不带撇号的次序，按 $L\le h<2L$ 分组，其中 $L$ 为二的幂。必有 $d_h<4\delta$ 且 $d_n<4\delta H/L$。由第一项与式 \eqref{range:sim}，必须有 $L\ge H^{2\theta-o(1)}$。对指标之差使用同一估计，知 $j\le2L$ 时各点 $j\alpha$ 模一后按最大范数的间距至少为 $L^{-1/2-o(1)}$。在边长为 $O(q)$ 的正方形中计数得到
+\[
+ \#\{1\le j\le2L:d_j<q\}\le H^{o(1)}(1+Lq^2)\qquad(L\le H,\ q>0).
+\]
+两次使用该式，并结合长度个数不超过 $H$。由于 $L\delta^2\ge H^{-o(1)}$ 且 $H\delta^2\to\infty$，每组中整数对的个数至多为
+\[
+ H^{o(1)}L\delta^2\,H\min\big(1,(\delta H/L)^2\big)
+ =H^{1+o(1)}\delta^2\min\big(L,(\delta H)^2/L\big).
+\]
+上式的最小值项至多为 $\delta H$，也至多为 $(\delta H)^2 H^{-2\theta+o(1)}$。带撇号的次序同理。对 $O(\log H)$ 组求和得到式 \eqref{range:change} 中的两个上界。
+
+当 $0<\theta<1/3$ 时，取 $h\le\delta H/32$ 且 $d_h<\delta/8$。由于 $\delta$ 比 $(\delta H)^{-1/2}$ 大一个 $H$ 的正幂因子，单个三角形的计数估计给出 $\gg H\delta^3$ 个这样的宽度。由 $d_n\le A+B$ 且 $t\le\delta/16$，每个 $H/2<n\le H$ 均符合要求。
+
+当 $1/3\le\theta<1/2$ 时，任选 $0<\eta<1-2\theta$，置 $L=H^{2\theta+\eta}$。由同一估计，可取至少一个 $h\le L$ 满足 $d_h<\delta/8$。固定该宽度，取 $H/2<n\le H$ 且
+\[
+ d_n<\frac{\delta H}{16L}=\frac1{16}H^{1-3\theta-\eta}.
+\]
+此门槛至多为 $1/16<B-C$，且比 $H^{-1/2}$ 大一个正幂因子。由此得到 $\gg H^{3-6\theta-2\eta}$ 个长度，均满足 $t d_n<\delta/8$。令 $\eta$ 趋于零，即得匹配的下界。
+\end{proof}
+
+\clearpage
+\section{严格数值界与宽度样本}\label{range:numerics}
+表~\ref{range:table} 将极限与前一百万个宽度的结果比较。样本列针对各宽度 $h$ 先取长度极限后得到的 $(\gamma_-(h),\gamma_+(h))$。相关系数采用总体方差计算。最后两行的计数分别为 $209\,222$ 与 $31\,639$。
+
+\begin{table}[!ht]
+\centering\small
+\caption{两个偏差及其和的极限与样本统计量。}
+\label{range:table}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+统计量 & 极限 & $1\le h\le10^6$\\
+\midrule
+$\Mean X$ & $0.4133807011$ & $0.4133823644$\\
+$\Mean Y$ & $0.4133807011$ & $0.4133810661$\\
+$\Mean R$ & $0.8267614021$ & $0.8267634305$\\
+$\sqrt{\operatorname{Var}(R)}$ & $0.1071522140$ & $0.1071549047$\\
+$\operatorname{Cov}(X,Y)$ & $-0.0158408998$ & $-0.0158401352$\\
+$\operatorname{Corr}(X,Y)$ & $-0.7339969076$ & $-0.7339776777$\\
+$\Prob(R=A)$ & $0.2091048136$ & $0.2092220000$\\
+$\Prob(R>A+B-0.1)$ & $0.0316227766$ & $0.0316390000$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+极限列由程序 \texttt{range-law.py} 在相邻断点间对 $\tail$ 中的乘积积分。若有 $k$ 个因子起作用，其指标之积为 $P_k$，则 $1-\tail(t)=\sqrt{P_k}\,t^k$。取 $T=1200$，计算止于 $t=1/\sqrt T$，此时除对角项外有 $k=202$ 项。在剩余区间内，同一单项式给出 $1-\tail(t)$ 的上界。因此在计算 $I_j$ 时将此乘积替换为零所产生的误差至多为
+\[
+ \frac{1}{k+j+1}\sqrt{\frac{2P_k}{T^{k+j+1}}}<10^{-48}
+ \qquad (j=0,1,2).
+\]
+对式 \eqref{range:J} 积分得 $J_0=(u^3+v^3)/(3ABC)-v^4/(6ABCD)$ 和 $J_2=(u^5+v^5)/(30ABC)-v^6/(90ABCD)$。极限计算中的平方根均用整数开方在步长为 $10^{-65}$ 的网格上包围，其余区间运算均使用有理端点。
+
+对每个样本宽度，精确求出 $\lfloor h\sqrt d\rfloor$，并将 $r_d$ 的误差控制在 $10^{-40}$ 之内。仅当两侧偏差都已被证明大于下一个平方根的倒数时才停止。对两类事件的计数，用整数运算验证相关不等式严格分离。原子对应的判据为对角方向在两侧均获胜。运行 \texttt{python3 range-law.py} 可得到 \texttt{range-law.csv} 中的区间。这些区间足以核定表中的舍入值，无需借助渐近误差估计。
+
+\section*{研究贡献与评议状态}
+杨质文发起研究并要求公开发布。选题、推导与复核、撰稿、编程和计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{directions} Z. Yang. How often is a direction optimal for lattice points in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/directions.pdf}.
+\bibitem{uniform} Z. Yang. Uniform lattice point extrema for rectangles and an exact rule for large squares. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/uniform.pdf}.
+\bibitem{moree} P. Moree. Counting numbers in multiplicative sets: Landau versus Ramanujan. 2011, Section~1. \url{https://arxiv.org/abs/1110.0708}.
+\bibitem{davenport} H. Davenport. \emph{Multiplicative Number Theory}. 2nd ed., revised by H. L. Montgomery. Springer, New York, 1980. \url{https://doi.org/10.1007/978-1-4757-5927-3}.
+\bibitem{schmidt} W. M. Schmidt. Norm form equations. \emph{Ann. of Math.} (2) \textbf{96} (1972), 526--551. \url{https://doi.org/10.2307/1970824}.
+\end{thebibliography}
+\end{document}

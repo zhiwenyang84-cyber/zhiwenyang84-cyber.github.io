@@ -1,0 +1,280 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Optimal directions in long rectangles}
+\fancyhead[R]{\small Zhiwen Yang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={How often is a direction optimal for lattice points in long rectangles?},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers},pdfkeywords={lattice points, optimal directions, natural density, equidistribution}}
+\title{\bfseries\LARGE How often is a direction optimal for lattice points in long rectangles?}
+\author{Zhiwen Yang}
+\date{\small Preprint, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed integer width, we study the directions that attain a global lattice point extremum for a positive density of integer lengths. For every primitive direction of nonsquare squared norm $D$ we obtain the exact natural density $p(D)$ of widths with this property. The same law governs minima and maxima. We also determine when several prescribed directions can be optimal at common lengths, classify pairs for opposite extrema, and estimate the decay of $p(D)$ using the Landau--Ramanujan theorem. A squarefree reduction distinguishes equality of leading terms from equality of exact counts.
+\par\medskip\noindent\textbf{Keywords. }lattice points, optimal directions, natural density, equidistribution
+\par\noindent\textbf{MSC 2020. }11H06, 11K06, 11N25, 52C05
+\end{abstract}
+\section{Two orders of counting}
+Fix a positive integer $h$. Among all translations and rotations of an open $n\times h$ rectangle, with $n\ge h$ integral and no point of $\Z^2$ on its boundary, consider the minimum or maximum number of interior lattice points. These are the placement rules in \cite{oeis}. A direction \emph{attains} the chosen extremum at $n$ if some translation with that long-side direction realizes the unrestricted optimum. Translations may differ between directions, lengths and extrema.
+
+We first let the length vary. Call a direction \emph{recurrent} at width $h$ if it attains the chosen extremum for a set of integer lengths of positive natural density. Then let the width vary and ask for the natural density of widths at which the direction is recurrent.
+
+Identify directions related by square-lattice symmetries. A rational direction has a unique primitive representative $(a,b)$ with $a\ge b\ge0$. Write $D=a^2+b^2$. When $D$ is not a square, write $D=m^2d$ with $d$ squarefree and call $d$ its squarefree part. Define
+\begin{align*}
+\cS&=\{d>1:\ d\text{ is squarefree and a sum of two squares}\},\\
+N(x)&=\#\{d\in\cS:d\le x\},\qquad H(x)=\prod_{\substack{d\in\cS\\d\le x}}\sqrt{d/x}.
+\end{align*}
+The first elements are $2,5,10,13,17,26,29$. The empty product is one. For $D\ge2$ put
+\begin{equation}\label{eq:p}
+p(D)=\frac12\int_D^\infty H(x)\,\frac{dx}{x}.
+\end{equation}
+
+\begin{theorem}\label{th:main}
+Fix either extremum and a nonempty finite collection of directions. The density of integer widths for which all of them attain that extremum on a common positive-density set of lengths is zero unless they are rational, their squared norms are nonsquares, and those norms have the same squarefree part. If the conditions hold, the density is $p(D_*)>0$, where $D_*$ is the largest of the squared norms. Otherwise no width has the stated property.
+\end{theorem}
+
+For instance, for the maximum at $h=381$, the directions $(1,1)$ and $(7,1)$ are both recurrent, yet the fractions of lengths on which they attain it are $43/50$ and $1/5$ respectively. Their overlap has density $3/50$.
+
+In particular the two marginal laws coincide. The diagonal recurs for either chosen extremum at about $60.42\%$ of widths. For every positive integer $k$ there is a positive density of widths admitting at least $k$ distinct recurrent directions at once. Indeed the norms $2\cdot 5^{2j}$ for $0\le j<k$ all have primitive representations. One can take real and imaginary parts of $(1+i)(2+i)^{2j}$, since the conjugate prime $2-i$ does not divide this product and the factor $1+i$ occurs only once.
+
+Earlier calculations \cite{extrema,diagonal} treat short lists of widths and the failure of the diagonal. Theorem~\ref{th:main} treats every fixed direction. Its proof must distinguish two kinds of ties. Distinct primitive vectors can represent the same norm, and different norms can have the same leading point count per unit length. Neither tie alone tells us which direction attains the exact optimum at a given length.
+
+\section{From strip counts to exact extrema}
+\subsection{A geometric reduction}
+Write a minus sign for the minimum and a plus sign for the maximum. In a primitive direction use coordinates
+\[
+ X=ax+by,\quad Y=ay-bx,\quad R=\sqrt D.
+\]
+Each integer row occurs. For $b>0$, the lattice condition is $Y\equiv ab^{-1}X\pmod D$. In particular every $D$ consecutive columns contain one site per row. Let $q_-(D)=\lfloor hR\rfloor$, $q_+(D)=\lceil hR\rceil$, and put
+\begin{equation}\label{eq:g}
+g_D^-=h-q_-(D)/R,\qquad g_D^+=q_+(D)/R-h .
+\end{equation}
+At this exact direction one can translate to select $q_\pm(D)$ consecutive rows and $K_\pm(D)$ consecutive columns, with $K_\pm$ given by the same rounding applied to $nR$. Taking a generic placement entails no loss because an admissible count is locally constant. The two rounded choices are best by inclusion and every starting position of the two blocks can be realized. A lattice translation puts the first row at zero. Testing the $D$ starting residues of the column block gives the exact fixed-direction extremum. It is $nq_\pm(D)/R+O_D(q_\pm(D))$.
+
+Call the maximizers of the chosen gain in \eqref{eq:g} the leading directions. This set $\mathcal L$ is finite and nonempty. The gain is positive on the diagonal and less than $1/R$ everywhere. In particular a square $D$ cannot occur in $\mathcal L$.
+
+\begin{lemma}\label{lem:sparse}
+For fixed $h$, the unrestricted optimum agrees with the best count in $\mathcal L$ except at $O_h(\log X)$ lengths up to $X$. A fixed direction outside $\mathcal L$, rational or irrational, attains the unrestricted optimum only finitely often.
+\end{lemma}
+\begin{proof}
+We give the short deduction from the localization lemma in \cite[Section 2]{diagonal}. That lemma applies to the same open rectangles with lattice-free boundary. It says that every optimizing angle is $O_h(1/n)$ from a member of $\mathcal L$. In its scaled coordinates, a maximum can use only a block of $q_+(D)$ consecutive rows. For a minimum, $q_-(D)$ consecutive rows are present all the way between the short sides. The angular assertion alone proves the last claim.
+
+For angular error $\delta$, the full projection on $X$ and the common projection of the long sides have lengths $nR\cos\delta\pm hR|\sin\delta|=nR+O_h(1/n)$. If $\dist(nR,\Z)>C_h/n$ for a sufficiently large constant, the outer projection uses at most $\lceil nR\rceil$ columns and the inner projection contains at least $\lfloor nR\rfloor$. The row statements then bound the optimum by an exact-direction block in the appropriate sense.
+
+For $B\le n<2B$, distinct fractional parts of $nR$ have circular distance at least $1/(2BR+1)$. Indeed $|j^2D-k^2|\ge1$ for $1\le j<B$ and the nearest integer $k$ to $jR$. Thus only $O_h(1)$ terms per dyadic interval can fail the distance test. Sum over intervals and the finite set $\mathcal L$.
+\end{proof}
+
+\subsection{Ties and a common period}
+For $d\in\cS$ put $r_d=d^{-1/2}$ and $X_d=\fr{h\sqrt d}/\sqrt d$, where braces denote fractional part. The two gains at $d$ are $X_d$ and $r_d-X_d$. Every $d\in\cS$ has a primitive representation, and the squarefree part of each primitive nonsquare $D$ belongs to $\cS$ by the two-square theorem. For $D=m^2d$ one has
+\begin{equation}\label{eq:tie}
+g_D^\pm\le g_d^\pm,\qquad
+g_D^\pm=g_d^\pm\quad\Longleftrightarrow\quad g_d^\pm<1/(m\sqrt d).
+\end{equation}
+For the minimum this is just the inequality $\fr{mu}\le m\fr u$ at $u=h\sqrt d$. For the maximum use $-u$. Gains of the same sign at distinct $d$ cannot tie, since equality would give a rational ratio of the two square roots. Thus there is exactly one winning squarefree part, denoted by $W_\pm(h)$.
+
+\begin{proposition}\label{prop:period}
+Every leading direction is recurrent. For a fixed sign the entire leading set attains the extremum simultaneously on a set of lengths of positive rational density. The length density for any prescribed pattern of attainment within this set exists and is rational.
+\end{proposition}
+\begin{proof}
+Write $d=W_\pm(h)$, index the leading directions by $i$, and set $D_i=m_i^2d$. Their row counts are $m_i q$ with $q=q_\pm(d)$. Let $L$ be the least common multiple of the $m_i d$, $M=\max_i m_i$ and $z=n\sqrt d\bmod L$ in $[0,L)$. Increasing $n\sqrt d$ by $L$ in the counting rule adds $m_iL$ columns, an integral number of periods for direction $i$. All the counts increase by the same integer $qL/d$. Their ordering depends only on $z$ and changes only at the rational breakpoints $j/m_i$.
+
+For the minimum take $0<z<1/M$, and for the maximum take $L-1/M<z<L$. In either case all column counts are whole periods and all directions tie. Equidistribution of $z$ gives a common proportion at least $1/(LM)$, and the finite partition gives rational proportions for all patterns. Lemma~\ref{lem:sparse} removes only a zero-density set.
+\end{proof}
+
+\section{The law over widths}
+\subsection{A finite-dimensional limit with a uniform tail}
+For any finite set of distinct $d\in\cS$, the numbers $1,\sqrt d$ are linearly independent over $\mathbb Q$. To see this, adjoin the square roots of all the primes involved. The prime square classes are independent by unique factorization, so the multiquadratic extension has independent sign changes on the prime roots. The squarefree monomials have distinct characters under these changes. Averaging a linear relation against each character isolates its coefficient.
+
+Weyl's criterion \cite{weyl} now gives independent uniforms $X_d\in[0,r_d]$ in the limiting distribution over widths. For one sign the gains have the same law, since all variables can be reflected at once. For two signs one must retain the dependence $g_d^-+g_d^+=r_d$.
+
+Fix a sign. For $T\ge2$, all omitted gains with $d>T$ are smaller than $1/\sqrt T$. The event that every retained gain is at most $1/\sqrt T$ has limiting probability $H(T)$ by finite-dimensional equidistribution. As $T$ grows, $H(T)\le \sqrt{2/T}\to0$. Consequently truncating the competition at $T$ changes the upper or lower density of any winner event by at most $H(T)$, or $2H(T)$ for two signs. This step justifies limiting comparisons even though the set of rivals is infinite.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemma~\ref{lem:sparse} and \eqref{eq:tie} prove necessity. Suppose all prescribed directions have common squarefree part $d$. By Proposition~\ref{prop:period} and \eqref{eq:tie}, the required event is that $d$ wins and its gain $t$ is less than $1/\sqrt{D_*}$. For fixed $t>0$ only finitely many competitors can exceed $t$. Integrating the independent uniform laws gives
+\begin{align*}
+ \int_0^{1/\sqrt{D_*}}\sqrt d\!
+ \prod_{\substack{e\in\cS\\e\ne d}}\min(1,t\sqrt e)\,dt
+ &=\int_0^{1/\sqrt{D_*}}\! H(t^{-2})\,\frac{dt}{t}
+ =p(D_*).
+\end{align*}
+In the first equality we restored the missing factor $t\sqrt d$. The integral is positive since the integrand is positive away from zero. This completes the proof.
+\end{proof}
+
+\subsection{Which directions can occur together?}
+\begin{theorem}\label{th:joint}
+Prescribe one rational direction for the minimum and one for the maximum, with nonsquare squared norms $D,E$. There is a positive density of widths on which the two directions attain their respective extrema at the same positive-density set of lengths precisely in the following cases.
+\begin{enumerate}
+\item One norm squared is $2$, and the other is arbitrary under the stated hypotheses.
+\item The unordered pair is $\{5,10\}$ or $\{5,13\}$.
+\end{enumerate}
+In all other cases there is no such width.
+\end{theorem}
+\begin{proof}
+Put $A=1/\sqrt2$ and let $d,e$ be the two squarefree parts. The sum of the two winning gains is at least $A$, by comparison with the diagonal. For $d=e$ their sum is $r_d$, so $d=e=2$. If neither norm squared is $2$, both gains are less than or equal to $1/\sqrt5$ and at least one squared norm must be $5$ since $2/\sqrt{10}<A$. The other must be less than $17$ because $1/\sqrt5+1/\sqrt{17}<A$. Of $5,10,13$ the value $5$ is excluded by the common-part condition just proved.
+
+For $d\ne e$, the exact joint width density is the integral
+\begin{equation}\label{eq:joint}
+ \sqrt{de}\int_{\mathcal R}
+ \prod_{j\in\cS\setminus\{d,e\}}
+ \frac{\min(r_j,x)-\max(0,r_j-y)}{r_j}\,dx\,dy ,
+\end{equation}
+where $\mathcal R$ is given by $0<x<1/\sqrt D$, $0<y<1/\sqrt E$ and $x+y>A$. Indeed, condition on $X_d=x$ and $r_e-X_e=y$. Each other $X_j$ must lie in the intersection of $[0,r_j]$ and $[r_j-y,x]$. The two selected indices satisfy the opposite comparisons automatically. At an interior point every factor is positive, and all but finitely many are one. In the listed cases with different parts, $\mathcal R$ has nonempty interior.
+
+For $d=e=2$, substitute $y=A-x$ and integrate the same product, omitting $2$, with measure $dx/A$ on $0<x<1/\sqrt D$, $0<A-x<1/\sqrt E$. The interval is nonempty whenever one of $D,E$ equals $2$. This proves positivity at the level of leading directions.
+
+Finally, at a fixed such width with $d\ne e$ the two phases of Proposition~\ref{prop:period} are jointly equidistributed, since $1,\sqrt d,\sqrt e$ are rationally independent. The two favorable intervals therefore occur together with positive density. If $d=e=2$, one of the complementary gains is at least $A/2$. By \eqref{eq:tie} that side has only the diagonal in its leading set. For this side every length works except a zero-density set. For the other side apply Proposition~\ref{prop:period}. This proves the claim for exact extrema.
+\end{proof}
+
+\section{Tails, multiplicities and numerical bounds}
+\subsection{An exact tail formula}
+For either sign the density of $W_\pm(h)>T$ is
+\begin{equation}\label{eq:tail}
+ H(T)-N(T)p(T).
+\end{equation}
+Indeed a winner beyond $T$ forces every gain below $1/\sqrt T$, an event of density $H(T)$. From this event subtract the disjoint events in which a given $d\le T$ wins below that threshold. Each has density $p(T)$ by the same integral as in Theorem~\ref{th:main}. In particular $\sum_{d\in\cS}p(d)=1$.
+
+Between consecutive breakpoints, if $N(x)=k>0$ for $a\le x<b$, direct integration gives
+\begin{equation}\label{eq:sum}
+ p(a)-p(b)=\frac{H(a)-H(b)}k,\qquad 0<p(T)\le\frac{H(T)}{N(T)}\quad(T\ge2).
+\end{equation}
+The inequality follows from \eqref{eq:tail}. Thus a rigorous enclosure for any $p(D)$ needs only finitely many square roots and rational operations.
+
+\subsection{Decay for large squared norms}
+\begin{theorem}\label{th:asym}
+Let $\mathcal K$ be the Landau--Ramanujan constant. As $D\to\infty$,
+\[
+ p(D)\sim\frac{H(D)}{N(D)},\qquad
+ \log p(D)\sim-\frac{\mathcal K}{2\zeta(2)}\frac{D}{\sqrt{\log D}}.
+\]
+\end{theorem}
+\begin{proof}
+Let $B(x)$ count the positive integers up to $x$ that are sums of two squares. Removing the square part and applying M\"obius inversion gives
+\[
+ B(x)=\sum_{m\le\sqrt x}\bigl(1+N(x/m^2)\bigr),\qquad
+ 1+N(x)=\sum_{m\le\sqrt x}\mu(m)B(x/m^2).
+\]
+By Landau's theorem \cite{moree}, $B(x)\sim\mathcal K x/\sqrt{\log x}$. For $m>x^{1/4}$ the trivial bound gives a total $O(x^{3/4})$. For smaller $m$, after division by $x/\sqrt{\log x}$ each term is bounded by a constant times $m^{-2}$. Dominated convergence yields $N(x)\sim \mathcal K x/(\zeta(2)\sqrt{\log x})$. Taking logarithms of the product gives
+\[
+ \log H(D)=-\frac12\int_1^D N(u)\frac{du}{u}
+ \sim -\frac{\mathcal K D}{2\zeta(2)\sqrt{\log D}} .
+\]
+In \eqref{eq:p} put $x=D\exp(2s/N(D))$. Then
+\[
+ \frac{N(D)p(D)}{H(D)}
+ =\int_0^\infty\exp\left(-\int_0^s
+ \frac{N(D\exp(2v/N(D)))}{N(D)}\,dv\right)ds.
+\]
+The ratio in the inner integral tends uniformly to one on bounded intervals by the asymptotic for $N$ and monotonicity. It is at least one, so the outer integrand is dominated by $e^{-s}$. The limit is one, giving both assertions.
+\end{proof}
+
+\subsection{Two kinds of multiplicity}
+Let $\nu(d)$ count the primitive representations $a^2+b^2=d$ with $a\ge b\ge0$. At a fixed sign the densities of widths with at least two recurrent squared norms, and with at least two recurrent directions, respectively, are
+\begin{equation}\label{eq:ties}
+ \sum_{d\in\cS}p(25d),\qquad
+ \sum_{\substack{d\in\cS\\\nu(d)>1}}p(d)+
+ \sum_{\substack{d\in\cS\\\nu(d)=1}}p(25d).
+\end{equation}
+Indeed a primitive norm squared cannot be divisible by four or by a prime congruent to three modulo four. Thus a multiplier $m>1$ must be at least five. Conversely $25d$ has a primitive representation for every $d\in\cS$. In the Gaussian integers, represent $d$ by choosing one prime above each split prime and one factor $1+i$ if $d$ is even. Multiply by $(2+i)^2$, choosing the same prime over five if five already divides $d$. No rational prime divides the result. Equation \eqref{eq:tie} now shows that a second recurrent norm exists precisely when $25d$ recurs for the winning $d$. If $\nu(d)>1$, the directions of norm squared $d$ already suffice. These alternatives for distinct winning $d$ are disjoint. Formula \eqref{eq:tail} controls passage to their countable union.
+
+\section{Numerical checks and examples}
+\subsection{The first million widths}
+Table~\ref{tab:densities} separates limiting densities from finite counts. The program \texttt{spectrum.py} compares rounded coefficients by squaring integers. For each width it stops only when a verified gain exceeds every remaining reciprocal square root. It checks possible square factors separately. Thus each column counts widths, and counts in different rows may overlap.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected squared norms. The last two columns count widths $h\le10^6$ at which a direction of that norm is recurrent.}\label{tab:densities}
+\begin{tabular}{@{}rcrrr@{}}
+\toprule
+$D$ & Representative & $p(D)$ & Minimum & Maximum\\
+\midrule
+ 2 &(1,1)&0.6042458484&604310&604290\\
+ 5 &(2,1)&0.2367013805&236685&236625\\
+10 &(3,1)&0.0785874974& 78527& 78566\\
+13 &(3,2)&0.0442936519& 44283& 44282\\
+17 &(4,1)&0.0221469845& 22081& 22139\\
+26 &(5,1)&0.0058207410&  5865&  5810\\
+50 &(7,1)&0.0002527305&   238&   257\\
+65 &(8,1)&0.0000436310&    40&    48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the theoretical column, use $T=1200$, where $N(T)=203$. At each integer breakpoint the program bounds $H(x)$ between consecutive multiples of $10^{-65}$ by an integer square root, then sums \eqref{eq:sum} using rational arithmetic. The remaining $p(T)$ is below $2.80\cdot10^{-50}$. For \eqref{eq:ties} the program \texttt{ties.py} bounds the terms with $d>T$ by $H(T)$ in total and each unevaluated term with $d\le T<25d$ by $p(T)$. The resulting densities, rounded to twelve decimal places, are $0.000252785250$ and $0.000300897308$. These computations certify the displayed rounding. The finite width counts are separate checks of the arithmetic criteria.
+
+\subsection{A tie at width 381}
+The leading directions for the maximum at width $381$ are exactly $(1,1)$ and $(7,1)$. Their row counts are $539$ and $2695$. Their common gain exceeds $1/10$, so the finite comparison needs only $D<100$. Put $z=n\sqrt2\bmod 10$ and $j=\lfloor5z\rfloor$. For a direction with $q=AD+r$ rows, the maximum in $K$ columns is
+\[
+ AK+\max_{0\le s<D}\sum_{X=s}^{s+K-1}
+ \mathbf 1\{(ab^{-1}X\bmod D)<r\}.
+\]
+Compare these values with reduced column counts $\lfloor j/5\rfloor+1$ and $j+1$. The omitted whole periods contribute equally. The second direction is strictly better for $j=9,14,19,24,29,34,39$ and ties for $j=4,44,49$. At $j=19$ it wins by two points, $1080$ to $1078$. This compares two fixed directions. The sparse error in Lemma~\ref{lem:sparse} concerns the best of all those directions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.24cm,y=1cm,font=\small]
+\foreach \i in {0,...,49}{\fill[inkblue] ({\i/5},0) rectangle ++(.2,.46);}
+\foreach \i in {4,44,49}{\fill[black!20] ({\i/5},0) rectangle ++(.2,.46);}
+\foreach \i in {9,14,19,24,29,34,39}{\fill[copper] ({\i/5},0) rectangle ++(.2,.46);}
+\foreach \i in {1,...,49}{\draw[white,line width=.48pt] ({\i/5},0)--++(0,.46);}
+\foreach \i in {0,...,10}{\draw (\i,0)--++(0,-.07) node[below]{\i};}
+\foreach \i in {4,44,49}{\node[font=\scriptsize] at ({(\i+.5)/5},.23){$=$};}
+\foreach \i in {9,14,19,24,29,34,39}{\node[white,font=\scriptsize] at ({(\i+.5)/5},.23){$+$};}
+\node[anchor=west] at (10.16,.23){$z$};
+\end{tikzpicture}
+\caption{Comparison over one period at $h=381$. A plus marks a win for $(7,1)$, an equals sign a tie, and an unmarked cell a win for $(1,1)$. Each cell has length $1/5$.}
+\end{figure}
+
+The program \texttt{phases.py} also treats the two representations $(8,1)$ and $(7,4)$ of $65$. At width $6842$ for the minimum, out of $65$ equal cells the first direction alone wins $13$, both tie on $34$, and the second alone wins $18$. At width $7887$ for the maximum the corresponding counts are $49,16,0$. In the latter example the second direction is recurrent despite never strictly beating the first. The calculation is exact for the fixed directions and gives limiting proportions for unrestricted extrema. It does not locate the last exceptional length for any particular width.
+
+\section*{Contributions and review status}
+Zhiwen Yang initiated the project and requested its public release. OpenAI language models identified the questions, developed and checked the arguments, drafted the manuscripts, and wrote and ran the accompanying programs. This preprint has not undergone independent peer review. The literature search was limited, and no claim of priority is made.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{extrema} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.pdf}.
+\bibitem{diagonal} Z. Yang. When does the diagonal miss both lattice point extrema in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/diagonal.pdf}.
+\bibitem{weyl} H. Weyl. \"Uber die Gleichverteilung von Zahlen mod. Eins. \emph{Math. Ann.} \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}.
+\bibitem{moree} P. Moree. Counting numbers in multiplicative sets: Landau versus Ramanujan. 2011, Section~1. \url{https://arxiv.org/abs/1110.0708}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,208 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice for references.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,needspace}
+\usepackage[a4paper,top=26mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,caption,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\tablename}{Table}
+\renewcommand{\proofname}{Proof}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small The diagonal in long rectangles}\fancyhead[R]{\small Zhiwen Yang}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={When does the diagonal miss both lattice point extrema in long rectangles?},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers}}
+\title{\bfseries\LARGE When does the diagonal miss both lattice point extrema in long rectangles?}
+\author{Zhiwen Yang}
+\date{\small Preprint, 27 December 2026}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+Fix a positive integer width and let the integer length grow. We ask when no translate at slope one attains either the least or the greatest lattice point count over all placements with lattice-free boundary. Up to finitely many lengths, the failure set is either all lengths, the denominators of the positive solutions of $m^{2}-2n^{2}=1$, or the empty set. We give an exact test using four squared norms and compute the natural densities of the three classes of widths. The proof separates localization of optimal directions from a parity effect at the ends of the rectangle.
+\par\medskip\noindent\textbf{Keywords. }geometry of numbers, lattice points, Pell equations, uniform distribution
+\par\noindent\textbf{MSC 2020. }11H06, 11J71, 11K06, 52C05
+\end{abstract}
+
+\section{The diagonal as a candidate direction}
+
+For integers $n\ge h\ge 1$ consider open $n\times h$ rectangles whose boundary avoids $\mathbb{Z} ^{2}$. For each of the two extrema we allow arbitrary translation and rotation, as in \cite{r1,r2}. A direction attains an extremum if some translation in that direction attains it. Different translations may be used for the two extrema. Write $T_{h}$ for the set of lengths at which the long side of slope one attains neither extremum.
+
+At width four the diagonal can miss the maximum at infinitely many lengths, yet it always attains the minimum \cite{r3}. To distinguish this behavior from failure at both ends of the range, put
+\begin{equation}
+  P=\{n\in \mathbb{Z}  : n\ge 1, \sqrt{2n^{2}+1}\in \mathbb{Z} \}.
+\end{equation}
+
+The first elements of $P$ are $2,12,70,408$. For $j\in \{2,5,10,13\}$ set $r_{j}=1/\sqrt{j}$ and $X_{j}=\{h\sqrt{j}\}/\sqrt{j}$, where braces in the numerator denote fractional part. Let $x=X_{2}$, $A=r_{2}$, $B=r_{5}$, $C=r_{10}$ and $D=r_{13}$. Say that the diagonal wins below if $X_{2}$ is largest, and wins above if $A-X_{2}$ is largest among $r_{j}-X_{j}$. These comparisons are strict.
+\begin{theorem}
+Up to a finite symmetric difference, $T_{h}$ is the set of all positive integers if the diagonal loses both comparisons. It is $P$ if the diagonal wins only above, $x>1-A$, and $\lceil h\sqrt{2}\rceil$ is even. In every other case $T_{h}$ is finite.
+\end{theorem}
+
+\Needspace{12\baselineskip}
+The first width in the first case is 322. The first in the second case is 59. These are width statements and do not give an effective threshold in the length. For the densities put
+\begin{equation}
+  L=A-B,\qquad a=1-A,\qquad u=C-L,\qquad v=D-L.
+\end{equation}
+\begin{theorem}
+In the order of Theorem 1 the three classes of positive integer widths have natural densities $p,q,1-p-q$, where
+\end{theorem}
+\begin{equation}
+  p=(u^{3}+v^{3})/(3ABC)-v^{4}/(6ABCD),
+\end{equation}
+\begin{equation}
+  q=(B-a)^{2}/(4AB)+L(C-a)^{2}/(4ABC)-p/4.
+\end{equation}
+
+Numerically these are about $0.06131$, $1.90277$ and $98.03591$ percent. Our argument uses the fixed-width method of \cite{r4}. We give the localization argument in full because the distinction between a fixed direction and a nearby direction is essential here.
+
+\section{Localization at fixed width}
+
+\subsection{Rational directions and the main term}
+
+Work in the first octant by symmetry. Treat either the minimum or maximum throughout this section. For a primitive vector $(b,c)$, $b\ge c\ge 0$, write $d=b^{2}+c^{2}$, $R=\sqrt{d}$ and define scaled coordinates
+\begin{equation}
+  X=bx+cy,\qquad Y=by-cx.
+\end{equation}
+
+Each integer row occurs, and its columns form one residue class modulo $d$. Write $l=\lfloor hR\rfloor$ for a minimum and $l=\lceil hR\rceil$ for a maximum. At this exact direction one can select $l$ consecutive rows. One may shift the first row to zero by a lattice translation. Trying the $d$ possible starting residues of $\lfloor nR\rfloor$ or $\lceil nR\rceil$ consecutive columns gives the optimum for all large $n$, namely $nl/R+O_{h}(1)$ for each fixed candidate. If $hR$ is integral, a long side on an integer row is inadmissible for large $n$.
+
+Let $\rho$ be the best value of $l/R$ and $F$ the set of directions attaining it. Its gain over the area coefficient $h$ in the chosen sense is positive. In fact the diagonal gains more than $1/(4h+2)$ in either sense, by factoring $|k^{2}-2h^{2}|\ge 1$ with $k$ either adjacent integer to $h\sqrt{2}$. Every rational gain is less than $1/R$. Thus $F$ is nonempty and finite, its $R$ are irrational, and $R<4h+2$ there. Write $B_{h}(n)$ for the optimum restricted to $F$ and $E_{h}(n)$ for the unrestricted optimum.
+\begin{lemma}
+For fixed $h$, $E_{h}(n)=\rho n+O_{h}(1)$. Every optimal direction is within $O_{h}(1/n)$ of some direction in $F$. In the associated scaled coordinates a central interval of columns of length $nR-O_{h}(1)$ meets the same $l$ integer rows throughout. For a maximum no other rows can contribute. For a minimum the selected rows contribute their full open longitudinal intervals.
+\end{lemma}
+
+\subsection{Proof by slicing}
+\begin{proof}
+Take a convergent sequence of optimal angles with lengths tending to infinity. Fix any rational reference angle $\alpha$ as above. For signed offset $\delta$ let $t=\tan  \delta$. The projections of the long sides onto the $X$ axis overlap in an interval $I$ of length $nR \cos  \delta -hR|\sin  \delta |$. On it the vertical section is $(z,z+H)$ with $z=z_{0}+tX$ and $H=hR/\cos  \delta$. Let $g(X)$ count its integers. The two end pieces have bounded size. Counting points on each horizontal row with an error at most one gives
+\begin{equation}
+  |E_{h}(n)-(1/d)\int _{I} g(X) dX|\le nR|\sin  \delta |+O_{h,R}(1).
+\end{equation}
+
+Indeed, at most $nR|\sin  \delta |+O_{h,R}(1)$ rows occur. For $t\ne 0$ the function $g$ has period $1/|t|$, mean $H$ and integral error at most $1/|t|$ on the last incomplete period. Also $H|I|/d=hn+O_{h}(1)$. For a limiting angle $\theta$ of irrational slope, the upper limit of $|E_{h}(n)/n-h|$ is thus at most $|b \sin  \theta -c \cos  \theta |$. Continued fraction convergents make this arbitrarily small, contradicting the diagonal gain.
+
+Now take the rational limiting angle as reference. The same contradiction arises on any subsequence with $n|t|$ tending to infinity. Hence $t=O(1/n)$. If $hR$ is integral, the incomplete period error is at most $(H-hR)/|t|=O(|t|)$, by integrating the excess above the integer baseline over one period. At $t=0$ admissibility gives that baseline directly. This would again give density $h$.
+
+Otherwise $g$ eventually takes only the two integers adjacent to $hR$. Comparison with $B_{h}(n)=\rho n+O_{h}(1)$ forces the reference direction into $F$, gives the claimed estimate for $E_{h}(n)$, and by the constant sign of $g-l$ gives
+\begin{equation}
+  \int _{I} |g(X)-l| dX=O_{h}(1).
+\end{equation}
+
+Put $f'=\{H\}$. For a maximum the good intervals for $z$ are $(j-f',j)$ and the rows are $j,\ldots ,j+l-1$. For a minimum they are $[j,j+1-f']$ and the rows are $j+1,\ldots ,j+l$. Both the good intervals and the gaps have lengths bounded below. Crossing an entire gap would cost a length proportional to $n$ in the last integral. Thus after dropping bounded end intervals one fixed row set works throughout.
+
+In the maximum case the outside rows are at distance at least $1-f'$ from the open section. In the minimum case the selected rows have inside margin at least $f'$. Over the bounded ends the extended long sides drift only $O_{h}(1/n)$. This preserves the indicated exclusions or inclusions all the way to the short sides. The bounds are uniform by compactness, since any violating sequence has a convergent subsequence as above.
+\end{proof}
+
+\section{The arithmetic of the diagonal}
+
+\subsection{Why four comparisons suffice}
+
+At nonsquare squared norm $j$ the gains are $X_{j}$ and $r_{j}-X_{j}$. Squares give zero. The first nonsquares represented by primitive vectors are $2,5,10,13,17$. Among the first four there are no ties, since the ratios of the square roots are irrational and the rounded integers are positive.
+
+If $x\le L$, then $A-x\ge B$ and the diagonal is the unique upper winner over all rational directions. Here $x<a$. If $x\ge B$, it is the unique lower winner. In the remaining interval $L<x<B$ both diagonal gains exceed $L>1/\sqrt{17}$. Here the comparisons of Section 1 determine both winners in the localization lemma. A loss in either comparison precludes that diagonal extremum for all large $n$, by a linear gap.
+
+\subsection{The minimum is stable}
+
+Suppose the diagonal uniquely wins below. Put $Q=\lfloor h\sqrt{2}\rfloor$, $k=\lfloor n\sqrt{2}\rfloor$. In scaled coordinates $X=x_{1}+x_{2}$, $Y=x_{2}-x_{1}$ the lattice condition is $X\equiv Y$ modulo two. At the exact diagonal the minimum is $\lfloor Qk/2\rfloor$, by taking consecutive rows and columns. In a nearby minimizing rectangle the lemma supplies $Q$ consecutive rows on each of which the interval of admissible columns has length $S=n\sqrt{2}\sqrt{1+t^{2}}$ and is shifted by $-tY$. We may perturb the placement slightly to avoid endpoint equalities.
+
+Two adjacent rows have opposite parity and a common interval of length at least $k$, because $k^{2}+1\le 2n^{2}$ gives $k+|t|\le S$ by Cauchy's inequality. They contribute at least $k$ points. An unpaired row contributes at least $\lfloor k/2\rfloor$, proving stability.
+
+\subsection{The maximum and the Pell condition}
+
+Suppose the diagonal uniquely wins above. Put $Q=\lceil h\sqrt{2}\rceil$, $m=\lceil n\sqrt{2}\rceil$, $f=\{h\sqrt{2}\}$, $\tau =m|t|$ and $\Delta =m^{2}-2n^{2}$. The exact diagonal gives $\lceil Qm/2\rceil$. Throughout the central interval of length $m-O_{h}(1)$ the lower endpoint $z$ stays in one good interval of length $f+O_{h}(1/n^{2})$. Hence
+\begin{equation}
+  \tau \le f+O_{h}(1/n),\qquad S^{2}=(m^{2}-\Delta )(1+t^{2})<m^{2}.
+\end{equation}
+
+The strict inequality holds eventually since $\Delta \ge 1$ and $f<1$. Count using the entire longitudinal interval in each of the $Q$ possible rows, even if clipped. If $m$ is even, each row gives at most $m/2$. For odd $m$ the union covers at most $m+1$ integer columns since $S+(Q-1)|t|<m+1$. Up to $m$ columns give at most the diagonal count by parity.
+
+If there are $m+1$ columns, the extreme columns are $m$ apart. Before imposing parity the rows eligible for them are disjoint consecutive segments of lengths $i,j$ because the interval endpoints vary monotonically and $S<m$. The two columns give at most $\lceil i/2\rceil +\lceil j/2\rceil$ points. For odd $Q$ this is at most $\lceil Q/2\rceil$ since $i+j\le Q$. The interior gives at most $Q(m-1)/2$. An improvement thus requires odd $m$ and even $Q$, and is at most one.
+
+Pair the rows consecutively. Some pair must give more than $m$ points, so $S+|t|>m$ by complementary parity. Squaring gives $\Delta <2\tau +\tau ^{2}$. But $\Delta$ is 1 or 7 modulo 8 for odd $m$, so eventually $\Delta =1$. Infinitely many improvements require $f\ge \sqrt{2}-1$. Equality implies $h=1$, where no improvement is possible \cite{r3}. Thus $x>a$ is necessary for infinitely many improvements.
+
+Conversely suppose $Q$ is even, $\Delta =1$ and $\sqrt{2}-1<c<f$. In rows $0,\ldots ,Q-1$ take all parity-matched points in columns $1,\ldots ,m-1$, the point $(0,0)$, and the points $(m,Y)$ with odd $Y$. There are $Qm/2+1$ points. In coordinates $U=X-cY/m$, $V=Y+cX/m$ their spans are $m-c/m$ and at most $Q-1+c$, respectively, for large $m$. The first fits since
+\begin{equation}
+  (m^{2}-1)(1+c^{2}/m^{2})-(m-c/m)^{2}=2c+c^{2}-1-2c^{2}/m^{2}>0.
+\end{equation}
+
+The second fits because $Q-1+c<h\sqrt{2}$. Strict slack permits a lattice-free boundary. This proves Theorem 1, including the outer ranges $x\le L$ and $x\ge B$ where one stable extremum suffices.
+
+\section{Natural densities of the three classes}
+
+\subsection{Simultaneous loss of both comparisons}
+
+The numbers $1,\sqrt{2},\sqrt{5},\sqrt{10},\sqrt{13}$ are linearly independent over the rationals, by the independent sign changes of $\sqrt{2},\sqrt{5},\sqrt{13}$ in their compositum. By Weyl's theorem \cite{r5} the four $X_{j}$ have the limiting law of independent uniforms on $[0,r_{j}]$. Using the fractional part of $h\sqrt{2}/2$ in place of that of $h\sqrt{2}$ also tracks the parity of $\lceil h\sqrt{2}\rceil$. In the limit the parity is fair and independent of the four variables. All comparison boundaries have measure zero.
+
+In a double loss the two winning gains sum to more than $A$. They cannot come from one index because its gains sum to at most $B$. They cannot both avoid index 5 since $2C<A$. Thus the ordered pair of lower and upper winners is $(5,10)$, $(5,13)$ or a reversal. For $(5,10)$ let $w=X_{5}$, $y=C-X_{10}$. We need $w+y>A$, hence $w>A-C>C$ and $y>L$. Then $B-w<y$. The allowed fraction for $x$ is $(w+y-A)/A$, and that for $X_{13}$ is $\min (1,y/D)$. Integrating $w$ from $A-y$ to $B$ gives
+\begin{equation}
+  p_{5,10}=(1/(2ABC))\int _{L}^{C} (y-L)^{2} \min (1,y/D) dy.
+\end{equation}
+
+Splitting at $D$ gives $p_{5,10}=u^{3}/(6ABC)-v^{4}/(24ABCD)$. For $(5,13)$ the remaining fraction is $y/C$ throughout $L<y<D$, giving $p_{5,13}=v^{3}/(6ABC)-v^{4}/(24ABCD)$. The simultaneous reflection $X_{j}\mapsto r_{j}-X_{j}$ preserves volume and reverses both winners. Doubling the sum gives $p$.
+
+\subsection{The Pell class}
+
+First impose $x>a$ and ignore parity. The event $X_{5}>x>a$ has probability $(B-a)^{2}/(2AB)$. We must subtract double losses here. These are exactly the double losses won below by index 5. Indeed in this event $A-x>B-X_{5}$, so any upper defeat comes from 10 or 13. Conversely if 5 wins below in a double loss then $x>A-C>a$. Their mass is $p/2$.
+
+If $X_{5}\le x$, only 10 can defeat the diagonal below, since $D<a$. This requires $a<x<C$ and $X_{10}>x$. Then $A-x>C$, so winning above requires only $x-L<X_{5}\le x$, an interval of length $L$. Integrating yields $L(C-a)^{2}/(2ABC)$. Adding the two contributions and dividing by two for even parity proves Theorem 2.
+
+\section{Fixed-width exceptions in other directions}
+
+For completeness we record the more general consequence of localization underlying \cite{r4}. Return to the notation of Section 2, treating either extremum. Let $N_{h}$ be the set of lengths for which $E_{h}(n)\ne B_{h}(n)$.
+\begin{theorem}
+Apart from finitely many terms, $N_{h}$ is a finite disjoint union of tails of sequences of second coordinates of positive solutions $k^{2}-An^{2}=c$ generated by a common Pell unit $\eta >1$. Here $A$ is a nonsquare integer local to this section, and $c$ ranges over finitely many nonzero integers. For $J$ tails the count up to $T$ is $J \log  T/\log  \eta +O_{h}(1)$.
+\end{theorem}
+\begin{proof}
+For direction $i\in F$ use $R_{i},d_{i},l_{i}$ as above. Its central overlap and its full projection on $X$ both have length $nR_{i}+O_{h}(1/n)$. Unless $nR_{i}$ is within $O_{h}(1/n)$ of an integer, the overlap contains at least $\lfloor nR_{i}\rfloor$ integer columns and the full projection at most $\lceil nR_{i}\rceil$. By the row inclusions of the lemma the exact direction then does at least as well as the tilted rectangle. Thus an exception requires such proximity for some $i$.
+
+Let $L$ be the least common multiple of the $l_{i}$, $e_{i}=L/l_{i}$, $\lambda =L/\rho =e_{i} R_{i}$ and $A=\lambda ^{2}$. Then $A$ is an integer but not a square. A necessary condition is $|k-n\lambda |=O_{h}(1/n)$ for an integer $k$, so $k^{2}-An^{2}=c$ is bounded and nonzero. Fix $c$ and the residue of $k$ modulo the least common multiple $M$ of the $e_{i} d_{i}$. Then $K_{i}=\lfloor k/e_{i}\rfloor$ is affine in $k$ with fixed residue modulo $d_{i}$. The sign of $c$ also fixes the rounding of $nR_{i}$ relative to $K_{i}$.
+
+Normalize the starting corner by a lattice translation into $[0,d_{i})^{2}$. For a fixed large integer $C_{0}$ depending only on $h$, every such optimum lies in the box $[-C_{0},K_{i}+C_{0}]\times [-C_{0},C_{0}]$ and has the same $l_{i}$ consecutive rows on the closed core $C_{0}\le X\le K_{i}-C_{0}$. This follows from the lemma and $t=O_{h}(1/n)$. The core count is $(L/A)k$ plus a constant for each row choice, since $l_{i}/(e_{i} d_{i})=L/A$. The two remaining ends have finitely many lattice sites when the right end is indexed relative to $K_{i}$.
+
+For each choice of rows and included end points the feasibility test is semialgebraic. Quantify the corner and the unit direction, constrain all four corners to the box, and require each end site strictly inside or strictly outside as assigned. For each integer row in the box impose the corresponding strict membership or exclusion for every real $X$ in the core. Substitute the affine expressions for $K_{i}$ and the positive root $k$ of the norm equation before elimination. No congruence is imposed over the reals. By real quantifier elimination \cite{r6} the resulting subset of the real $n$ axis is eventually constant in membership. Restricting back to the prescribed integers, both extrema $E_{h}$ and $B_{h}$ are therefore $(L/A)k$ plus fixed constants, so exception status stabilizes.
+
+Choose a positive power $\eta$ of a norm-one Pell unit with coefficients congruent to $(1,0)$ modulo $M$. Such a power exists by finiteness of the group of units modulo $M$. Multiplying $k+n\sqrt{A}$ by powers of $\eta$ preserves the norm and residues. Reduction to $[1,\eta )$ leaves finitely many seeds since the conjugate is bounded there as well. The large positive terms in each orbit grow geometrically. The integer $k$ near $n\lambda$ is unique for large $n$, so distinct tails do not overlap. This gives the count asserted.
+\end{proof}
+
+\section{A finite check of the width classes}
+
+The program \texttt{classes.mjs} compares the rounded quantities by squaring integers. The two tests against index $j$ reduce to comparing $2\lfloor h\sqrt{j}\rfloor ^{2}$ with $j\lfloor h\sqrt{2}\rfloor ^{2}$ and the analogous ceilings. The strict threshold $x>a$ becomes $2(h-1)^{2}>(\lfloor h\sqrt{2}\rfloor -1)^{2}$. This verifies the class counts and first examples, independently of the volume calculations. It does not test stabilization in length.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Width classes in five initial ranges}
+\begin{tabular}{@{}cccc@{}}\toprule
+Widths up to & Cofinite & Pell & Finite \\ \midrule
+100 & 0 & 3 & 97 \\
+1000 & 1 & 20 & 979 \\
+10000 & 8 & 190 & 9802 \\
+100000 & 64 & 1898 & 98038 \\
+1000000 & 622 & 19014 & 980364 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+For example, at $h=59$ the lower comparison is won by 5 and the upper by 2. At $h=322$ the lower winner is 13 and the upper winner is 5. Run \texttt{node classes.mjs} to reproduce \texttt{frequencies.csv}.
+
+\section*{Contributions and review status}
+
+Zhiwen Yang initiated the project and requested public release. An OpenAI language model selected the problems, developed the arguments, wrote the text and programs, and ran the reported computations. This preprint has not undergone independent peer review. The literature search was limited and no priority claim is made.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{r1} H. Pfoertner. OEIS A354702. Minimum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354702}
+\bibitem{r2} H. Pfoertner. OEIS A354704. Maximum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354704}
+\bibitem{r3} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Companion preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.html}
+\bibitem{r4} Z. Yang. Lattice points in thin rectangles and exceptional lengths from Pell's equation. Online research note, v1.1, 2026. \url{https://lattice-rectangle-note.xavier-yang.chatgpt.site/}
+\bibitem{r5} H. Weyl. Über die Gleichverteilung von Zahlen mod. Eins. Mathematische Annalen 77 (1916), 313–352. \url{https://doi.org/10.1007/BF01475864}
+\bibitem{r6} S. Basu, R. Pollack and M.-F. Roy. Algorithms in Real Algebraic Geometry. 2nd ed., Springer, 2006. \url{https://doi.org/10.1007/3-540-33099-2}
+\end{thebibliography}
+\end{document}

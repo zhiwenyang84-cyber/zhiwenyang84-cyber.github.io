@@ -1,0 +1,354 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{example}{例}
+\newtheorem{remark}{注}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 大正方形中的整点极值}
+\fancyhead[R]{\small 杨质文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={矩形整点极值的一致估计与大正方形的精确计数},pdfauthor={杨质文},pdfsubject={Geometry of numbers},pdfkeywords={数的几何，整点偏差，正方形，丢番图逼近}}
+\title{\bfseries\LARGE 矩形整点极值的一致估计与大正方形的精确计数}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 28 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+在单位方格上任意平移、旋转整数边长的矩形，要求边界避开所有整点。本文将两对垂直边的取整误差相加，给出两个整点极值的一致估计，误差小于长边的任意固定正次幂的量级。对一切充分大的正方形，只需考察长度按次多项式增长的本原向量，便能得到精确极值。文中给出逐例可检验的充分条件，并估计一般矩形的例外数。若两边不超过 $N$ 且长宽比不超过五十，将向量长度限制在长边的平方根以内，则对任一极值，无法求得精确值的边长对数均为 $N$ 的量级。最后给出 OEIS A354707 中亏量的最终小数部分判据。
+\par\medskip\noindent\textbf{关键词\quad }数的几何，整点偏差，正方形，丢番图逼近
+\par\noindent\textbf{MSC 2020. }11H06, 11P21, 11J13, 52C05
+\end{abstract}
+\newcommand{\gain}{B}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\di}{\operatorname{dist}}
+\section{两对边的贡献}
+一个边长为一百万的正方形能容纳多少个整点？最多为 $1\,000\,000\,618\,898$ 个，最少为 $999\,999\,125\,697$ 个。求最大值时可取对角方向，求最小值时可取斜率 $1/2$。本文给出这两个数的有限验证方法，并证明对一切充分大的整数边长正方形均可作类似计算。
+
+固定整数 $1\le h\le n$，在平面上平移、旋转 $n\times h$ 开矩形，要求边界避开 $\Z^2$，与数表 \cite{oeis,squares} 的约定一致。用 $E_\sigma(n,h)$ 表示内部整点数的极值，$\sigma=+1$ 表示求最大值，$\sigma=-1$ 表示求最小值。相应地，$[z]_\sigma$ 表示向上或向下取整。利用对称性，用满足 $a\ge b\ge0$ 的本原向量 $(a,b)$ 表示有理斜率方向。置
+\begin{align}
+ D&=a^2+b^2,\quad R=\sqrt D,\quad \alpha_w(D)=\sigma([wR]_\sigma-wR),\nonumber\\
+ L_D&=\frac{n\alpha_h(D)+h\alpha_n(D)}R,\qquad
+ B=B_\sigma(n,h)=\frac1n\max_{(a,b)} L_D .\label{eq:score}
+\end{align}
+因 $L_D\le 2n/R$ 且对角方向给出正值，最大值存在。$R$ 为整数的方向贡献为零。定义 $E_\sigma$ 时，允许角度取任意实数。
+
+\begin{theorem}\label{th:main}
+对任意 $\varepsilon>0$ 及任一符号，在 $1\le h\le n$ 上一致地有
+\begin{equation}\label{eq:asym}
+ \sigma(E_\sigma(n,h)-nh)=nB+O_\varepsilon(n^\varepsilon).
+\end{equation}
+设 $0<\beta\le B$ 且 $n\beta^3\ge 2^{17}$。只要下列两个条件之一成立，在 $R\le4/\beta$ 的本原方向上分别优化平移，即能得到精确极值。
+\begin{enumerate}
+\item $h=n$.
+\item 对此范围内的每个非完全平方数 $D$ 以及 $w\in\{h,n\}$，均有
+\[
+ \alpha_w(D)>\frac{700}{n\beta^2}.
+\]
+\end{enumerate}
+对任意 $\varepsilon>0$，有 $B\gg_\varepsilon n^{-\varepsilon}$。特别地，对所有充分大的正方形，向量长度取到 $n^{o(1)}$ 即已足够。
+\end{theorem}
+
+记 $F_\sigma(N)$ 为满足 $1\le h\le n\le N$ 且在长度不超过 $\sqrt n$ 的本原方向上都不能达到精确极值的边长对数。再限于 $h\ge n/50$，记相应计数为 $F_\sigma^*(N)$。
+\begin{theorem}\label{th:exceptions}
+对两种极值，都有
+\[
+ F_\sigma(N)=N^{1+o(1)},\qquad F_\sigma^*(N)\asymp N .
+\]
+\end{theorem}
+
+多边形的整点偏差估计常固定斜率，考察各边的丢番图性质 \cite{skr}。对于给定多边形的平移优化问题也已有研究 \cite{eh}。在固定整数宽度的长矩形中，一对对边决定主项，微小转角偶尔能改善计数 \cite{one,four}。要处理正方形，需同时保留两对边。下文的证明不依赖固定宽度的结果，关键是估计一条边扫过足够长的距离以更换所占行时，计数至少损失多少。
+
+\section{带显式误差的边界求和}
+引入坐标
+\[
+ X=ax+by,\qquad Y=ay-bx .
+\]
+像格 $\Lambda$ 为格距 $R$、基本面积 $D$ 的旋转正方格。每个整数行的横坐标满足 $X\equiv rY\pmod D$。当 $D>1$ 时，$r=ba^{-1}\bmod D$ 为可逆剩余类，$D=1$ 时取 $r=0$。置 $\psi(x)=\fr{x}-1/2$。
+
+\begin{lemma}\label{lem:edge}
+设 $I=[u,u+V)$，$w(y)=w_0+ty$，$|t|\le1$。则
+\[
+ \left|\sum_{j\in I\cap\Z}\psi\left(\frac{w(j)-rj}D\right)
+ -\frac1D\int_I\psi(w(y))\,dy\right|\le 3V|t|+15R .
+\]
+\end{lemma}
+\begin{proof}
+由右连续性，可设 $w_0$ 处于一般位置。将 $I$ 的两个端点均向上取整，除以 $D$ 后积分的改变量至多为一。新区间长度 $V'\le V+1$。将其分为若干长为 $D$ 的整段和一个不足 $D$ 的尾段。每段将 $w$ 固定为左端点的值。
+
+在长为 $l\le D$ 的一段内，和式与积分的连续变化合计不超过 $|t|l^2/D$。$w$ 每越过一个整数，和式的跳跃误差至多为一，因为段内 $rj$ 模 $D$ 两两不同。积分误差至多为 $l/D$。越过的整数总数至多为 $|t|V'+1$，故固定参数总共引入至多 $3|t|V'+2$ 的误差。整段上的常值项由下式抵消：
+\[
+ \sum_{j=0}^{D-1}\psi((u-j)/D)=\psi(u).
+\]
+
+尾段的常值和式作为 $u$ 的函数，在模 $D$ 的一个周期上均值为零。一个周期内任意两个取值之差，除符号外，等于某个两边均不超过 $D$ 的轴平行半开矩形的格点偏差。线性变化给出面积除以 $D$，跳跃项给出点数。以各格点为中心的基本正方形在每个坐标上的半径至多为 $R$。将矩形的每条边向外或向内平移 $R$，得偏差上界 $(4RD+4R^2)/D\le8R$。尾段的常值积分项绝对值至多为 $1/2$。合并即得所述估计。
+\end{proof}
+
+\subsection{将对边配对}
+在放大坐标中置 $U=nR$、$V=hR$。由顶点 $(x_0,y_0)$ 出发的两条邻边为 $(Uc,Us)$ 与 $(-Vs,Vc)$，其中 $c=\cos\delta>0$、$s=\sin\delta$、$t=\tan\delta$ 且 $|t|\le1$。角 $\delta$ 为长边相对于所选本原方向的偏角。定义
+\begin{align*}
+ J_y&=\int_0^{Uc}\!\big[\psi(y_0+tx)-\psi(y_0+tx+V)\big]\,dx,\\
+ J_x&=\int_0^{Vc}\!\big[\psi(x_0-ty)-\psi(x_0-ty+U)\big]\,dy .
+\end{align*}
+\begin{lemma}\label{lem:pair}
+对含有 $P$ 个格点的一般位置合法摆法，有
+\[
+ \left|P-nh-(J_x+J_y)/D\right|\le 32R+10U|t|.
+\]
+\end{lemma}
+\begin{proof}
+在截线非空处，记水平截线的左右端点为 $\ell(y),r_1(y)$。在整数 $y$ 处，截线上的点数为
+\[
+ \frac{r_1(y)-\ell(y)}D+
+ \psi\left(\frac{\ell(y)-ry}D\right)-
+ \psi\left(\frac{r_1(y)-ry}D\right).
+\]
+改沿竖直截线积分，首项之和减去 $nh$，等于上下边界锯齿函数之差（下减上）对 $X$ 的积分除以 $D$。两条短边的贡献绝对值至多为 $V|s|/D$。两条长边各从自身起点参数化，所得积分为 $J_y/D$，其中被积式中的 $V$ 换成 $Vc$。
+
+在两个锯齿函数的行和中，长边的贡献绝对值至多为 $U|s|+1$。对两条短边分别沿 $Y$ 方向用引理~\ref{lem:edge}，得 $J_x/D$，其中被积式中的 $U$ 换成 $Uc$，误差至多为 $6V|t|+30R$。当 $t\ne0$ 时，平移锯齿函数的自变量 $z$ 个单位，换元后比较积分两端，改变量至多为 $|z/t|$。因 $1-c\le t^2$，将 $Uc,Vc$ 换回 $U,V$ 的总代价至多为 $(U+V)|t|/D$。当 $t=0$ 时无需更换。合并即证。
+\end{proof}
+
+除去零测集上的端点约定，每个被积函数都等于滑动区间内整数个数减去区间长度，关于起点在一个周期上的均值为零。因而
+\begin{equation}\label{eq:envelope}
+ \sigma(J_x+J_y)/D\le cL_D\le L_D,\qquad
+ |J_x|+|J_y|\le 2/|t|\quad (t\ne0).
+\end{equation}
+第二个估计由删去整周期得到。由于边界避开格点，计数局部不变，故始终可以将平移取为一般位置。
+
+\section{方向定位与精确计数}
+\subsection{有限方向检验}
+恰取方向 $(a,b)$ 时，通过平移可选取 $q=[hR]_\sigma$ 行、$k=[nR]_\sigma$ 列。由包含关系，这两种取整是最优的。相应大小的任意连续行段与列段均能同时选中。作格平移使首行为零。当 $D>1$ 时，令 $z_j=(-ba^{-1}j\bmod D)$ 取值于 $[0,D)$，当 $D=1$ 时令 $z_j=0$。该方向上的精确极值为
+\begin{equation}\label{eq:block}
+ C_\sigma(a,b)=\opt_{0\le i<D}
+ \sum_{j=i}^{i+k-1}\left\lfloor\frac{q+D-1-z_j}{D}\right\rfloor ,
+\end{equation}
+其中 $\opt$ 表示相应的极值运算。每个长为 $D$ 的整周期贡献 $q$ 个点。上式的和对 $i$ 取均值得 $qk/D$，故取式 \eqref{eq:score} 中达到最大值的方向，有
+\begin{equation}\label{eq:lower}
+ \sigma(E_\sigma-nh)\ge nB+\sigma\,\alpha_n(D)\alpha_h(D)/D\ge nB-1 .
+\end{equation}
+
+先假设 $nB^2\ge2^{16}$。把一个最优矩形的长边角度 $\theta$ 约化到 $[0,\pi/4]$。置 $Q=\lceil\sqrt n\rceil$。将 $\tan\theta$ 的第零至第 $Q$ 个倍数的小数部分按抽屉原理分组，得 $1\le a\le Q$、$0\le b\le a$，满足 $|a\tan\theta-b|\le1/Q$。可再约去公因子。相应角差满足
+\[
+ R\le\sqrt2 Q\le3\sqrt n,\qquad
+ |\sin\delta|\le1/(QR),\qquad |t|\le2/(QR).
+\]
+引理~\ref{lem:pair} 的误差至多为 $116\sqrt n$。因 $nB\ge256\sqrt n$，由式 \eqref{eq:lower} 得两个积分之和乘以 $\sigma/D$ 后至少为 $nB/2$。利用式 \eqref{eq:envelope} 中的两个界，得到
+\begin{equation}\label{eq:local}
+ L_D\ge nB/2,\qquad R\le4/B,\qquad |t|\le4/(nDB).
+\end{equation}
+特别地，$D$ 不是完全平方数。再将这些估计代入引理~\ref{lem:pair}，误差减至 $168/B$。故
+\begin{equation}\label{eq:refined}
+ -1\le\sigma(E_\sigma-nh)-nB\le168/B,\qquad
+ 0\le cL_D-\sigma(J_x+J_y)/D\le170/B ,
+\end{equation}
+其中用到了 $B\le2$。第二个界控制了两个理想滑动区间造成的总损失。
+
+\subsection{换行的代价}
+设 $t\ne0$。任选一对边，置 $W=wR$ 为放大后的边间距，$A$ 为沿另一边时起始坐标的漂移量绝对值。对于积分 $J_y$，取 $W=V$、$A=U|s|$。对于 $J_x$，对应值为 $U,V|s|$。起始坐标两端的较小值记作 $p$。相应的被积函数等于区间 $(z,z+W)$ 内的整数个数减去 $W$，其中 $z$ 走遍 $[p,p+A]$，积分测度为 $dz/|t|$。置 $m=[W]_\sigma$、$\Delta=W(1-c)$。
+
+求最大值时，实际格点的坐标都在 $(p,p+A+Wc)$ 内。若该区间含 $m+1$ 个整数 $j,\ldots,j+m$，则 $[p,p+A]$ 包含 $(j,j+m-W)$。在后一个区间上，滑动窗口比 $m$ 少一个点，故积分损失至少为 $\alpha_w(D)/|t|$。
+
+求最小值时取内部区间 $(p+A,p+Wc)$。两个内部区间的直积包含于矩形。事实上，沿一边取定位置后，另一边在相应坐标轴上的投影长度为 $Wc$，所有这些投影的交集即为上述内部区间。在四条边所给的线性不等式中分别代入最不利的端点，亦可直接验证包含关系。当 $s>0$ 且所取顶点在原点时，由 $0<X<Uc-Vs$、$Us<Y<Vc$ 可得 $0<cX+sY<U$、$0<-sX+cY<V$。当 $s<0$ 时作反射即可。若某个内部区间内的整数不足 $m$ 个，取 $j=\lfloor p+A\rfloor$，则 $j+m\ge p+Wc$，故 $p\le j-\alpha_w(D)+\Delta$。当 $z\in(j-\alpha_w(D),j)$ 时，理想窗口包含 $j,\ldots,j+m$，故积分超额至少为 $(\alpha_w(D)-\Delta)_+/|t|$，其中 $x_+=\max(x,0)$。
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.95cm,font=\small]
+\draw[copper,densely dashed,thick] (-.6,0) rectangle (5,4);
+\fill[inkblue!10] (0,1) rectangle (4.4,3);
+\draw[inkblue,thick] (0,1) rectangle (4.4,3);
+\draw[black,very thick] (0,0)--(5,1)--(4.4,4)--(-.6,3)--cycle;
+\foreach \x/\y in {0/0,5/1,4.4/4,-.6/3}{\fill (\x,\y) circle (1.55pt);}
+\draw[gray,dotted] (0,0)--(0,1)--(5,1) (4.4,4)--(4.4,3)--(-.6,3);
+\node[below] at (0,0) {$0$};
+\node[below] at (4.4,0) {$Uc-Vs$};
+\node[left] at (-.6,1) {$Us$};
+\node[left] at (-.6,3) {$Vc$};
+\node[inkblue] at (2.2,2) {$\mathcal I$};
+\node[copper] at (.18,3.59) {$\mathcal O$};
+\begin{scope}[shift={(7,0)}]
+\fill[copper!14] (1.7,.4) rectangle (3.35,3.7);
+\draw[->] (0,.4)--(5.15,.4) node[right] {$z$};
+\draw[->] (0,.4)--(0,3.75);
+\draw[inkblue,very thick] (0,3.1)--(1.7,3.1) (1.7,1.45)--(3.35,1.45) (3.35,3.1)--(5,3.1);
+\draw[copper,dashed] (1.7,.4)--(1.7,3.1)--(3.35,3.1)--(3.35,.4);
+\node[left] at (0,3.1) {$m$}; \node[left] at (0,1.45) {$m-1$};
+\node[below] at (1.7,.4) {$j$};
+\node[below] at (3.35,.4) {$j+m-W$};
+\draw[<->,copper] (1.72,2.2)--(3.33,2.2) node[midway,above] {$\alpha_w$};
+\end{scope}
+\end{tikzpicture}
+\caption{左图为 $s>0$ 时的内接矩形 $\mathcal I$ 与外接矩形 $\mathcal O$。右图说明求最大值时，若外投影同时触及 $j$ 与 $j+m$，则在长度为 $\alpha_w=m-W$ 的起点区间内，滑动窗口必少一行。}
+\end{figure}
+
+若两对边的整数个数均通过检验，则求最大值时外接矩形内的格点都能用连续 $k$ 列、$q$ 行覆盖，求最小值时内接矩形则包含这样的行列块。两种情形下式 \eqref{eq:block} 都能达到无方向限制的极值。若某项检验失败，由式 \eqref{eq:local} 和 \eqref{eq:refined} 得
+\begin{equation}\label{eq:fail}
+ \alpha_w(D)\le170D|t|/B+nRt^2\le\frac{696}{nB^2}.
+\end{equation}
+对正方形，由式 \eqref{eq:local} 有 $\alpha_n(D)\ge RB/4$，在 $nB^3\ge2^{17}$ 时与式 \eqref{eq:fail} 矛盾。因 $B\le2$，关于 $\beta$ 的假设蕴含起始条件 $nB^2\ge2^{16}$。当 $t=0$ 时直接用式 \eqref{eq:block}。两类情形的有限检验均已证毕。
+
+\subsection{同时逼近的下界}
+记 $\gamma(w)=\max_D \alpha_w(D)/\sqrt D$，其中取遍本原方向。特别地，$B\ge\gamma(h)$ 且 $B\ge(h/n)\gamma(n)$。
+\begin{lemma}\label{lem:pack}
+对任意 $k\ge1$ 及 $m=2^k-1$，有
+\[
+ \gamma(w)\gg_k w^{-1/m},\qquad
+ \#\{1\le w\le X:\gamma(w)\le u\}\ll_k 1+Xu^m .
+\]
+\end{lemma}
+\begin{proof}
+取 $k$ 个互异的模四余一素数，记其乘积为 $P$。$P$ 的每个因子 $d>1$ 均为无平方因子的两平方和，故都有本原表示。设正整数 $l$ 满足对每个这样的 $d$ 均有整数 $p_d$ 使 $|l\sqrt d-p_d|\le u\sqrt d$，其中 $0<u\le1$。令 $p_1=l$，考察代数整数
+\[
+ Z=\sum_{d\mid P}(P/d)p_d\sqrt d .
+\]
+各素数平方根独立变号，给出该多重二次域的 $2^k$ 个嵌入。可逐次添加平方根来证明。若新素数的平方根已在原域中，它在每个变号作用下都是特征向量。旧有的无平方因子根式对应互异特征，故此元素只能是其中一个根式的有理数倍，与唯一分解矛盾。这个归纳也说明这些根式线性无关。
+
+所以 $Z\ne0$。恒等嵌入下其大小为 $O_k(l)$，其余嵌入下各项的带符号主项 $Pl$ 之和为零，故大小均为 $O_k(u)$。范数绝对值至少为一，得到 $l\gg_k u^{-m}$。先取 $l=w$、$u=\gamma(w)$，再取两个增益不超过 $u$ 的宽度之差。对每个 $d$，两次取整的误差同号，故差的绝对值至多为 $u\sqrt d$。由间距下界即得计数估计。$u>1$ 时显然。
+\end{proof}
+
+任取充分大的 $k$，结合式 \eqref{eq:refined}，即证定理~\ref{th:main} 的其余结论。实际计算可不断将搜索半径加倍，用平方根的有理包围区间更新下界 $\beta$，直到半径超过 $4/\beta$。若下界的精度损失不超过 $1/n$，则对一切充分大的正方形检验必定成功。去掉整周期后，即使直接计算式 \eqref{eq:block}，所需操作数也至多为最终半径的多项式，每次操作涉及的整数只有 $O(\log n)$ 位。因此总位运算量为 $n^{o(1)}$。
+
+
+取前 $k$ 个模四余一素数还可给出显式的复杂度估计。令 $A=2^kP$，上面的范数证明给出 $1\le A(w+1)(A\gamma(w))^{2^k-1}$。由等差数列的素数定理 \cite{davenport} 得 $\log A=O(k\log(2k))$。当 $n$ 充分大时取 $k=\lceil\log_2\log n\rceil$，可将 $1/B$ 控制在 $\exp(O(\log\log n\cdot\log\log\log n))$ 以内。正方形算法的位运算量也符合该上界，包括初始搜索半径的步骤。
+
+\section{有多少矩形超出有限搜索的能力？}
+\subsection{可能失败的边长对数}
+按 $M\le n<2M$、$u<B\le2u$ 分组，其中 $M,u$ 取二的整数次幂。任意固定充分小的 $\eta>0$，由引理~\ref{lem:pack} 有 $u\gg_\eta M^{-\eta}$。当 $M$ 足够大时，取 $\beta=B$ 即满足有限检验的规模要求，且 $4/B\le\sqrt n$。因此搜索失败必有非完全平方数 $D\le16/u^2$ 及某边 $w\le2M$ 满足
+\[
+ \di(w\sqrt D,\Z)\le 700/(Mu^2).
+\]
+当 $1\le j\le2M$ 时，对平方差作因式分解，得 $\di(j\sqrt D,\Z)\ge1/(4M\sqrt D+1)$。故对固定的 $D$，圆周上的间距给出 $O(u^{-3})$ 个选择。对 $D$ 求和，得到 $O(u^{-5})$ 个可能的边长。另一边任取，对几何级数求和，即得 $O_\eta(N^{1+5\eta})$。
+
+若 $h\ge n/50$，则两边均满足 $\gamma(w)\le100u$。在引理~\ref{lem:pack} 中取 $k=3$，另一边就只有 $O(1+Mu^7)$ 个选择。取 $\eta<1/5$，将 $O(u^{-5}+Mu^2)$ 求和即得 $O(N)$，两个上界均得证。
+
+\subsection{两类确实失败的构造}
+两个构造均取 $n/50\le h\le n/25$、$n\ge10^7$。记 $f_d=\fr{h\sqrt d}$、$q=[h\sqrt D]_\sigma$。分别使用下列条件。
+\begin{align}
+ +:\quad &D=2,\quad k^2-2n^2=1,\quad 2\mid q,\quad
+ .46<f_2<.48,\quad f_5>.50,\label{eq:pellplus}\\
+ -:\quad &D=5,\quad k^2-5n^2=-1,\quad 5\mid q,\quad
+ .80<f_5<.82,\quad f_2<.40 .\label{eq:pellmin}
+\end{align}
+取正整数 $k$，于是 $k=[n\sqrt D]_\sigma$。式 \eqref{eq:pellplus} 取 $k+n\sqrt2=(3+2\sqrt2)^j$，式 \eqref{eq:pellmin} 取 $k+n\sqrt5=(2+\sqrt5)(9+4\sqrt5)^j$。两个序列中相邻的 $n$ 之比均有界。每组关于宽度的条件在 $h\sqrt2/2,h\sqrt5/5$ 的小数部分上给出正面积矩形或其并。引理~\ref{lem:pack} 中独立变号的论证也适用于 $2,5$。故由均匀分布 \cite{weyl}，将截止于 $n/25$ 与 $n/50$ 的两段计数相减，对每个充分大的上述 $n$ 得到 $\gg n$ 个宽度。
+
+两个构造均有 $D\mid q$，故所选方向的计数恒为 $C_\sigma=qk/D$。其分数 $L_D/n$ 均超过其余本原平方范数的分数至少 $1/64$。事实上，两者的下界分别为 $.52/\sqrt2$ 和 $.80/\sqrt5$。第一种情形中平方范数五的方向至多给出 $.54/\sqrt5$，第二种情形中对角方向至多给出 $.44/\sqrt2$。其余非完全平方数的候选值至多为 $1.04/\sqrt{10}$。平方范数二和五在对称意义下分别只有一个方向。在引理~\ref{lem:pair} 中取 $t=0$，并用所选方向的式 \eqref{eq:lower}，由 $n/64>32\sqrt n+1$ 可知长度不超过 $\sqrt n$ 的方向都不能更好。
+
+求最大值时有 $Y\equiv X\pmod2$。保留第 $0,\ldots,k-1$ 列和第 $0,\ldots,q-1$ 行内的全部格点，再添上 $(k,q-1)$，这是格点，因为 $k$ 为奇数。令 $t=.44/k$。在坐标 $X-tY,Y+tX$ 下，第一个跨度为 $k-t$，因为 $t(q-1)<1$ 且第零列的末行为 $q-2$。第二个跨度至多为 $q-1+kt$。两者均能严格放入，因为
+\[
+ (k-t)^2<(k^2-1)(1+t^2),\qquad q-1+kt<h\sqrt2.
+\]
+
+求最小值时取 $(a,b)=(2,1)$，故 $Y\equiv2X\pmod5$。因 $k\equiv\pm2\pmod5$，可选两列 $j,j+k$，使行号的最小非负剩余分别为零和四或四和零。取坐标 $U'=X+tY$、$V'=Y-tX$，其中 $|t|=.16/k$。选择符号使得在第 $0,\ldots,q-1$ 行上，右列最大的 $U'$ 比左列最大的 $U'$ 大 $k+4|t|$。当剩余依次为零、四时取 $t>0$，反之取 $t<0$。此时
+\[
+ (k+4|t|)^2>(k^2+1)(1+t^2).
+\]
+所需的 $U'$ 区间可严格安放在这两个值之间。选择 $V'$ 区间使整个矩形在 $Y$ 轴上的投影中心为 $(q-1)/2$。投影总长至多为 $h\sqrt5+|t|(k+1)<q+1$。其余行均无法进入。由 $|t|(q-1)<1$，第 $j+1,\ldots,j+k$ 列以外的列也无法进入。末列至少缺一个点，故计数至多为 $qk/5-1$。两个构造的中心都可微扰到一般位置。在每个佩尔序列中取不超过 $N$ 的最大可用 $n$，即得定理~\ref{th:exceptions} 的下界。
+
+\section{正方形的对角方向判据与纪录}
+针对 OEIS A354492 和 A354707 中的观察 \cite{squares,record}，直接用真实极值定义下列量，定义不依赖数表中给出的界：
+\[
+ A_n=n^2-n-E_-(n,n),\qquad C_n=E_+(n,n)-n^2-n-1.
+\]
+若 $A_n$ 大于此前所有值，就称 $n$ 为严格纪录位置。
+
+\begin{theorem}\label{th:record}
+令 $j=\lfloor n\sqrt2\rfloor$、$k=j+1$。对一切充分大的 $n$，有
+\begin{align*}
+ C_n\ge0 &\iff k^2>2n(n+1)
+       \iff \fr{n\sqrt2}<1-1/\sqrt2,\\
+ A_n>0 &\iff j^2<2n(n-1).
+\end{align*}
+两个事件的自然密度均为 $1-1/\sqrt2$，事件发生时相应极值均可在对角方向达到。到 $N$ 为止，$A_n$ 的严格纪录位置共有 $\asymp\sqrt N$ 个。满足 $k^2-2n^2\in\{1,2\}$ 的充分大的 $n$ 都是纪录位置。
+\end{theorem}
+\begin{proof}
+由定理~\ref{th:main}，存在达到极值且长度为 $n^{o(1)}$ 的本原方向。若其不是对角方向，则在引理~\ref{lem:pair} 中取 $t=0$，得相对于面积的增益不超过 $2n/\sqrt5+n^{o(1)}<n$，因为完全平方数对应的分数为零。对角方向的两个计数由奇偶性分别为 $\lfloor j^2/2\rfloor$ 和 $\lceil k^2/2\rceil$，于是得到两个整数判据。第一个等价于 $k>(2n+1)/\sqrt2$。第二个除 $j^2=2n(n-1)$ 外等价于 $\fr{n\sqrt2}>1/\sqrt2$。发生等号时 $\fr{n\sqrt2}=1/\sqrt2+O(1/n)$，由均匀分布知这些位置密度为零。
+
+置 $\kappa=\sqrt2-1$、$z_n=k-n\sqrt2$。当 $n$ 充分大且 $A_n$ 为正时，由对角方向的公式得
+\begin{align}
+ A_n &= k-n-\left\lceil (k^2-2n^2)/2\right\rceil,\nonumber\\
+ \kappa n-2nz_n-1&\le A_n\le \kappa n-nz_n+1 .\label{eq:rec}
+\end{align}
+下界只用对角方向，对所有 $n$ 都成立。用到 $\sqrt2$ 旋转的两个初等事实。由平方差分解，相隔 $l$ 项的两点在圆周上的距离至少为 $1/(4l)$。任意连续 $H$ 项中，必有一点从下方逼近一，距离为 $O(1/H)$。事实上，取 $p+q\sqrt2=(3+2\sqrt2)^i$ 中不超过 $H$ 的最大分母 $q$。则 $q\gg H$ 且 $\abs{\sqrt2-p/q}<1/q^2$。该段的前 $q$ 点与平移后间距为 $1/q$ 的均匀网格一一对应，偏移不超过 $1/q$，故 $H$ 充分大时有一点位于 $(1-4/q,1)$ 内。
+
+纪录值 $A_n$ 大于前 $\lceil\sqrt n\rceil$ 项中某个至少为 $\kappa n-O(\sqrt n)$ 的值，故 $z_n\ll n^{-1/2}$。由间距，在 $[N/2,N]$ 中至多有 $O(\sqrt N)$ 个这样的位置。对二进区间求和即可。
+
+反之，若 $z_n<1/(16\sqrt n)$ 且 $n$ 充分大，则 $A_n\ge\kappa n-\sqrt n/8-1$。若有 $m<n$ 满足 $A_m\ge A_n$，由式 \eqref{eq:rec} 可知，当 $n$ 充分大时必有 $n-m<\sqrt n/2$ 且 $z_m<1/(4\sqrt n)$。这与间距下界矛盾。将 $[N/2,N]$ 分成长 $\lceil C\sqrt N\rceil$ 的段，取充分大的常数 $C$，用网格论证得到 $\gg\sqrt N$ 个纪录位置。最后，$k^2-2n^2$ 为一或二时有 $z_n=O(1/n)$，末项得证。
+\end{proof}
+
+上述佩尔族包括 A084068 \cite{cloitre} 的各项。事实上，将 $(2+\sqrt2)(3+2\sqrt2)^i$ 与 $(3+2\sqrt2)^{i+1}$ 中的 $\sqrt2$ 系数交错排列，$i\ge0$。直接相乘即可得到该条目的初值 $1,2$ 及递推式 $a_m=c_m a_{m-1}-a_{m-2}$，其中奇数下标 $c_m=4$、偶数下标 $c_m=2$。两者的范数分别为二和一。这解释了 A354492 评论中预期边长 $41$ 会出现纪录的原因。下面的有限检验独立于渐近论证，确认了这一具体纪录。
+
+\section{数值核对、验证方法与适用范围}
+程序 \texttt{uniform.py} 按列计算式 \eqref{eq:block}，再把两个方向的整周期分离，按行计算剩余矩形，核对选定的结果。程序使用整数平方根和有理数定向取整。表~\ref{tab:cert} 将下界向下舍入至六位小数，各行均满足定理~\ref{th:main} 的规模条件。若程序仅报告候选值而未通过检验，该值只能作为界使用。
+\begin{table}[htbp]
+\centering\small
+\caption{通过检验的正方形计数。后两列给出相对于面积的差。}\label{tab:cert}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$&$\beta_-$&$\beta_+$&$E_--n^2$&$E_+-n^2$\\
+\midrule
+$10^6$&.874302&.618897&$-874\,303$&$618\,898$\\
+$10^7$&.882088&.532124&$-8\,820\,888$&$5\,321\,248$\\
+$10^8$&.670801&1.078607&$-67\,080\,159$&$107\,860\,725$\\
+$10^9$&.527636&.886577&$-527\,636\,078$&$886\,577\,485$\\
+$10^{12}$&.706325&1.279794&$-706\,325\,941\,000$&$1\,279\,794\,257\,938$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对 $n=10^6$，求最小值和最大值时分别检验了五个和十个方向，均略去平方范数为完全平方数的情形。实现最小值可取 $(a,b)=(2,1)$，在 $(X,Y)$ 坐标中取左下角 $(.01,-.99)$，边长 $n\sqrt5$。实现最大值可取 $(1,1)$，左下角 $(-.5,-.5)$，边长 $n\sqrt2$。文件 \texttt{uniform.csv} 给出直至 $10^{100}$ 的其他算例。程序 \texttt{obstructions.py} 核对第 4 节的十个构造，所得界证明能改进有限搜索的结果，未确定不限制方向时的最终计数。
+
+对小正方形，程序 \texttt{square-sweep.mjs} 使用文献 \cite{one} 的精确角度扫描，在 $1\le n\le64$ 上共遍历 $108\,907$ 个区间。对于长度不超过对角线的格点差向量，取其投影为零或绝对值等于边长的角度作为分界。由计数的局部常值性及文献 \cite{one} 的平移扫描，每个开区间只需选一个有理斜率。前二十对数值与文献 \cite{oeis} 的对角项一致，前 $51$ 个最大值均与 A354706 一致。当 $n=41$ 时，最小值为 $1624$，且 $A_{41}=16$ 为严格纪录。程序 \texttt{records.py} 用所有 $64$ 对数值核对两个判据，随后仅对对角方向计算到一百万。后一组数据未遍历所有角度。本文没有给出最终判据最早生效的位置。
+
+\section*{研究贡献与评议状态}
+杨质文发起研究并要求公开发布。选题、推导与复核、撰稿、编程和计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. \emph{The On-Line Encyclopedia of Integer Sequences}, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{squares} H. Pfoertner. Square covers and their deficits. \emph{The On-Line Encyclopedia of Integer Sequences}, A354706 and A354707 (2022). \url{https://oeis.org/A354706}, \url{https://oeis.org/A354707}.
+\bibitem{record} H. Pfoertner. Diagonal of A354703. \emph{The On-Line Encyclopedia of Integer Sequences}, A354492 (2022). \url{https://oeis.org/A354492}.
+\bibitem{cloitre} B. Cloitre. Alternating recurrence. \emph{The On-Line Encyclopedia of Integer Sequences}, A084068 (2003). \url{https://oeis.org/A084068}.
+\bibitem{skr} M. Skriganov. On integer points in polygons. \emph{Ann. Inst. Fourier} \textbf{43} (1993), 313--323. \url{https://doi.org/10.5802/aif.1333}.
+\bibitem{eh} F. Eisenbrand and N. H\"ahnle. Minimizing the number of lattice points in a translated polygon. \emph{Proc. 24th ACM--SIAM Symposium on Discrete Algorithms} (2013), 1123--1130. \url{https://doi.org/10.1137/1.9781611973105.80}.
+\bibitem{weyl} H. Weyl. \"Uber die Gleichverteilung von Zahlen mod. Eins. \emph{Math. Ann.} \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}.
+\bibitem{davenport} H. Davenport. \emph{Multiplicative Number Theory}. 2nd ed., revised by H. L. Montgomery. Springer, 1980. \url{https://doi.org/10.1007/978-1-4757-5927-3}.
+\bibitem{one} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.pdf}.
+\bibitem{four} Z. Yang. A one-point correction for lattice counts in long rectangles and exact extrema at width five. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/correction.pdf}.
+\end{thebibliography}
+\end{document}

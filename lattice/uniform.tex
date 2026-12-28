@@ -1,0 +1,355 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Lattice point extrema for large squares}
+\fancyhead[R]{\small Zhiwen Yang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Uniform lattice point extrema for rectangles and an exact rule for large squares},pdfauthor={Zhiwen Yang},pdfsubject={Geometry of numbers},pdfkeywords={geometry of numbers, lattice discrepancy, squares, Diophantine approximation}}
+\title{\bfseries\LARGE Uniform lattice point extrema for rectangles and an exact rule for large squares}
+\author{Zhiwen Yang}
+\date{\small Preprint, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count lattice points in translated and rotated rectangles with integer sides and lattice-free boundary. A sum of two rounding errors from perpendicular pairs of edges gives both extrema up to a uniform error smaller than every positive power of the longer side. For all sufficiently large squares the exact extrema follow from a search over primitive vectors of subpolynomial norm. We give an explicit test for individual squares and bound the number of exceptional rectangles. Among pairs of sides up to $N$ with aspect ratio at most fifty, the number for which a search up to the square root of the longer side fails has order $N$ for each extremum. We also obtain an eventual fractional-part criterion for the deficit in OEIS A354707.
+\par\medskip\noindent\textbf{Keywords. }geometry of numbers, lattice discrepancy, squares, Diophantine approximation
+\par\noindent\textbf{MSC 2020. }11H06, 11P21, 11J13, 52C05
+\end{abstract}
+\newcommand{\gain}{B}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\di}{\operatorname{dist}}
+\section{Two edge contributions}
+How many lattice points can a square with side one million contain? The answer is $1\,000\,000\,618\,898$. The minimum is $999\,999\,125\,697$. The maximizing square can be placed on the diagonal. For the minimum one may use slope $1/2$. We give a finite certificate for these answers and a rule that works for every sufficiently large integer square.
+
+Fix integers $1\le h\le n$. Translate and rotate an open $n\times h$ rectangle in the plane, requiring its boundary to avoid $\Z^2$. These are the conventions of the tables in \cite{oeis,squares}. Write $E_\sigma(n,h)$ for its greatest interior count if $\sigma=+1$ and its least if $\sigma=-1$. Use $[z]_\sigma$ for the ceiling and floor respectively. A direction is represented up to symmetry by a primitive vector $(a,b)$ with $a\ge b\ge0$ when the slope is rational. Put
+\begin{align}
+ D&=a^2+b^2,\quad R=\sqrt D,\quad \alpha_w(D)=\sigma([wR]_\sigma-wR),\nonumber\\
+ L_D&=\frac{n\alpha_h(D)+h\alpha_n(D)}R,\qquad
+ B=B_\sigma(n,h)=\frac1n\max_{(a,b)} L_D .\label{eq:score}
+\end{align}
+The maximum exists since $L_D\le 2n/R$ and the diagonal gives a positive value. Norms $R$ that are integers contribute zero. We always optimize over all real angles in the definition of $E_\sigma$.
+
+\begin{theorem}\label{th:main}
+For every $\varepsilon>0$, uniformly in $1\le h\le n$ and for either sign,
+\begin{equation}\label{eq:asym}
+ \sigma(E_\sigma(n,h)-nh)=nB+O_\varepsilon(n^\varepsilon).
+\end{equation}
+Suppose a number $0<\beta\le B$ satisfies $n\beta^3\ge 2^{17}$. It suffices to test translations at the primitive directions with $R\le 4/\beta$ to obtain the exact optimum if either of the following conditions holds.
+\begin{enumerate}
+\item $h=n$.
+\item For every nonsquare $D$ in this list and $w\in\{h,n\}$ one has
+\[
+ \alpha_w(D)>\frac{700}{n\beta^2}.
+\]
+\end{enumerate}
+For every $\varepsilon>0$ one has $B\gg_\varepsilon n^{-\varepsilon}$. In particular, for all sufficiently large squares, vectors of length $n^{o(1)}$ suffice.
+\end{theorem}
+
+Write $F_\sigma(N)$ for the number of pairs $1\le h\le n\le N$ at which the exact optimum cannot be achieved using a primitive direction of length at most $\sqrt n$. Write $F_\sigma^*(N)$ for the same count restricted to $h\ge n/50$.
+\begin{theorem}\label{th:exceptions}
+For both extrema,
+\[
+ F_\sigma(N)=N^{1+o(1)},\qquad F_\sigma^*(N)\asymp N .
+\]
+\end{theorem}
+
+Discrepancy estimates for polygons often fix their slopes and study Diophantine properties of the edges \cite{skr}. The optimization over translations of a given polygon has also been studied separately \cite{eh}. For thin rectangles of fixed integer width, one pair of opposite edges determines the leading term, with occasional improvements from small rotations \cite{one,four}. To include squares we retain both pairs. The argument below is independent of the fixed-width results. The key step is to measure the loss when an edge crosses far enough to switch the set of occupied rows.
+
+\section{A boundary sum with an explicit error}
+Use the coordinates
+\[
+ X=ax+by,\qquad Y=ay-bx .
+\]
+The image lattice $\Lambda$ is a rotated square lattice of spacing $R$ and covolume $D$. It has one residue $X\equiv rY\pmod D$ in each integer row, where $r=ba^{-1}\bmod D$ is a unit if $D>1$. For $D=1$ use $r=0$. Put $\psi(x)=\fr{x}-1/2$.
+
+\begin{lemma}\label{lem:edge}
+Let $I=[u,u+V)$ and $w(y)=w_0+ty$, $|t|\le1$. Then
+\[
+ \left|\sum_{j\in I\cap\Z}\psi\left(\frac{w(j)-rj}D\right)
+ -\frac1D\int_I\psi(w(y))\,dy\right|\le 3V|t|+15R .
+\]
+\end{lemma}
+\begin{proof}
+We may take $w_0$ generic by right continuity. Round both endpoints of $I$ up, at a cost at most one in the integral after division by $D$. Partition the new interval of length $V'\le V+1$ into blocks of $D$ consecutive units and a final block of length less than $D$. On each block freeze $w$ at its left endpoint.
+
+On a block of length $l\le D$, the smooth parts of the changes in the sum and integral together cost at most $|t|l^2/D$. Each integer crossed by $w$ in the block costs at most one in the sum, because the $rj$ there are distinct modulo $D$. Its integral cost is at most $l/D$. There are at most $|t|V'+1$ crossings in all. Thus freezing costs at most $3|t|V'+2$. On every full block the frozen terms cancel by
+\[
+ \sum_{j=0}^{D-1}\psi((u-j)/D)=\psi(u).
+\]
+
+On the last block the frozen sum has mean zero as a function of $u$ modulo $D$. The difference of its values at two arguments in one period is, up to sign, the lattice discrepancy of an axis-parallel half-open box with both sides at most $D$. Indeed the linear change gives its area divided by $D$, and the jumps count the points. Assign to each lattice point its centered fundamental square, contained within coordinate distance $R$. Enlarging and shrinking the box by $R$ on each side bounds the discrepancy by $(4RD+4R^2)/D\le8R$. The frozen integral on this block costs at most $1/2$. Combining the bounds proves the lemma.
+\end{proof}
+
+\subsection{Pairing opposite sides}
+In the scaled plane write $U=nR$, $V=hR$. From a vertex $(x_0,y_0)$ take adjacent sides $(Uc,Us)$ and $(-Vs,Vc)$, where $c=\cos\delta>0$, $s=\sin\delta$, and $t=\tan\delta$ with $|t|\le1$. The angle $\delta$ measures the deviation from the chosen primitive direction. Define
+\begin{align*}
+ J_y&=\int_0^{Uc}\!\big[\psi(y_0+tx)-\psi(y_0+tx+V)\big]\,dx,\\
+ J_x&=\int_0^{Vc}\!\big[\psi(x_0-ty)-\psi(x_0-ty+U)\big]\,dy .
+\end{align*}
+\begin{lemma}\label{lem:pair}
+For an admissible generic placement with $P$ points,
+\[
+ \left|P-nh-(J_x+J_y)/D\right|\le 32R+10U|t|.
+\]
+\end{lemma}
+\begin{proof}
+Let $\ell(y),r_1(y)$ be the left and right boundaries on a horizontal line where the section is nonempty. At integer $y$ its count is
+\[
+ \frac{r_1(y)-\ell(y)}D+
+ \psi\left(\frac{\ell(y)-ry}D\right)-
+ \psi\left(\frac{r_1(y)-ry}D\right).
+\]
+By integrating vertical sections, the sum of the first terms minus $nh$ is $1/D$ times the integral of the lower minus the upper boundary sawtooth over $X$. The two short edges contribute at most $V|s|/D$. Parameterize the two long edges from their respective starting points. Their integrals give $J_y/D$ with $V$ replaced by $Vc$ in the integrand.
+
+In the two row sums of sawtooths the long edges cost at most $U|s|+1$. On each short edge apply Lemma~\ref{lem:edge} in the $Y$ variable. This yields $J_x/D$ with $U$ replaced by $Uc$ in the integrand, up to $6V|t|+30R$. For $t\ne0$, changing the argument of an integrated sawtooth by $z$ costs at most $|z/t|$ by comparing the two endpoints of the integral after substitution. Thus replacing $Uc,Vc$ by $U,V$ costs at most $(U+V)|t|/D$, since $1-c\le t^2$. For $t=0$ the replacements are identities. Summing proves the estimate.
+\end{proof}
+
+Each integrand is the number of integers in a moving interval minus its length, apart from endpoint conventions on a null set. Each has mean zero over one period in the initial coordinate. Consequently
+\begin{equation}\label{eq:envelope}
+ \sigma(J_x+J_y)/D\le cL_D\le L_D,\qquad
+ |J_x|+|J_y|\le 2/|t|\quad (t\ne0).
+\end{equation}
+The second estimate follows by deleting full periods. A generic translation is always possible because the boundary is disjoint from the lattice and the count is locally constant.
+
+\section{Localization and exact counting}
+\subsection{A finite direction test}
+At the exact direction $(a,b)$, translate to select $q=[hR]_\sigma$ rows and $k=[nR]_\sigma$ columns. These rounded choices are best by inclusion. Every pair of consecutive blocks of these sizes is attainable. A lattice translation sets the first row to zero. For $D>1$ write $z_j=(-ba^{-1}j\bmod D)$ in $[0,D)$, and for $D=1$ take $z_j=0$. The exact answer at this direction is
+\begin{equation}\label{eq:block}
+ C_\sigma(a,b)=\opt_{0\le i<D}
+ \sum_{j=i}^{i+k-1}\left\lfloor\frac{q+D-1-z_j}{D}\right\rfloor ,
+\end{equation}
+where $\opt$ denotes the chosen extremum. Complete periods of $D$ columns contribute $q$ each. Averaging the sum over $i$ gives $qk/D$, so a direction attaining the maximum in \eqref{eq:score} gives
+\begin{equation}\label{eq:lower}
+ \sigma(E_\sigma-nh)\ge nB+\sigma\,\alpha_n(D)\alpha_h(D)/D\ge nB-1 .
+\end{equation}
+
+Suppose first that $nB^2\ge 2^{16}$. Reduce the long side angle $\theta$ of an optimizing rectangle to $[0,\pi/4]$. With $Q=\lceil\sqrt n\rceil$, the pigeonhole principle applied to the first $Q+1$ multiples of $\tan\theta$ provides $1\le a\le Q$, $0\le b\le a$ with $|a\tan\theta-b|\le1/Q$. We can divide out common factors. The corresponding angle difference has
+\[
+ R\le\sqrt2 Q\le3\sqrt n,\qquad
+ |\sin\delta|\le1/(QR),\qquad |t|\le2/(QR).
+\]
+The error in Lemma~\ref{lem:pair} is at most $116\sqrt n$. Since $nB\ge256\sqrt n$, the signed sum of the two integrals divided by $D$ is at least $nB/2$ by \eqref{eq:lower}. The two bounds in \eqref{eq:envelope} give
+\begin{equation}\label{eq:local}
+ L_D\ge nB/2,\qquad R\le4/B,\qquad |t|\le4/(nDB).
+\end{equation}
+In particular $D$ is nonsquare. Reinsert these inequalities into Lemma~\ref{lem:pair}. Its error is now at most $168/B$. This proves
+\begin{equation}\label{eq:refined}
+ -1\le\sigma(E_\sigma-nh)-nB\le168/B,\qquad
+ 0\le cL_D-\sigma(J_x+J_y)/D\le170/B ,
+\end{equation}
+where $B\le2$ was used. The second bound controls the total loss from the two ideal moving intervals.
+
+\subsection{The cost of changing rows}
+Assume $t\ne0$. For one of the two edge pairs put $W=wR$ for the scaled separation and let $A$ be the absolute drift of the starting coordinate along the other side. Thus for the integral $J_y$ we use $W=V$, $A=U|s|$. The analogous values for $J_x$ are $U,V|s|$. Let $p$ be the smaller of the two starting coordinates. The corresponding integrand counts integers in $(z,z+W)$ minus $W$ as $z$ runs over $[p,p+A]$, with measure $dz/|t|$. Set $m=[W]_\sigma$ and $\Delta=W(1-c)$.
+
+For the maximum, all coordinates of actual points are in $(p,p+A+Wc)$. If this contains $m+1$ integers $j,\ldots,j+m$, then $[p,p+A]$ contains $(j,j+m-W)$. Throughout this last interval, the moving window loses one point relative to $m$. The loss in the integral is at least $\alpha_w(D)/|t|$.
+
+For the minimum use the inner interval $(p+A,p+Wc)$. The product of the two inner intervals is inside the rectangle. Indeed, at a fixed position along one side the projection of the other side gives an interval of length $Wc$, and the common part is precisely the indicated inner interval. Equivalently, the four lines bounding the rectangle are satisfied throughout this product, by taking the worst endpoint of each linear inequality. For $s>0$ and the chosen vertex at the origin this reads $0<X<Uc-Vs$, $Us<Y<Vc$, which gives $0<cX+sY<U$ and $0<-sX+cY<V$. Reflect for $s<0$. If an inner interval has fewer than $m$ integers, take $j=\lfloor p+A\rfloor$. Then $j+m\ge p+Wc$, hence $p\le j-\alpha_w(D)+\Delta$. For $z\in(j-\alpha_w(D),j)$ the ideal window contains $j,\ldots,j+m$. Its excess in the integral is at least $(\alpha_w(D)-\Delta)_+/|t|$, where $x_+=\max(x,0)$.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.95cm,font=\small]
+\draw[copper,densely dashed,thick] (-.6,0) rectangle (5,4);
+\fill[inkblue!10] (0,1) rectangle (4.4,3);
+\draw[inkblue,thick] (0,1) rectangle (4.4,3);
+\draw[black,very thick] (0,0)--(5,1)--(4.4,4)--(-.6,3)--cycle;
+\foreach \x/\y in {0/0,5/1,4.4/4,-.6/3}{\fill (\x,\y) circle (1.55pt);}
+\draw[gray,dotted] (0,0)--(0,1)--(5,1) (4.4,4)--(4.4,3)--(-.6,3);
+\node[below] at (0,0) {$0$};
+\node[below] at (4.4,0) {$Uc-Vs$};
+\node[left] at (-.6,1) {$Us$};
+\node[left] at (-.6,3) {$Vc$};
+\node[inkblue] at (2.2,2) {$\mathcal I$};
+\node[copper] at (.18,3.59) {$\mathcal O$};
+\begin{scope}[shift={(7,0)}]
+\fill[copper!14] (1.7,.4) rectangle (3.35,3.7);
+\draw[->] (0,.4)--(5.15,.4) node[right] {$z$};
+\draw[->] (0,.4)--(0,3.75);
+\draw[inkblue,very thick] (0,3.1)--(1.7,3.1) (1.7,1.45)--(3.35,1.45) (3.35,3.1)--(5,3.1);
+\draw[copper,dashed] (1.7,.4)--(1.7,3.1)--(3.35,3.1)--(3.35,.4);
+\node[left] at (0,3.1) {$m$}; \node[left] at (0,1.45) {$m-1$};
+\node[below] at (1.7,.4) {$j$};
+\node[below] at (3.35,.4) {$j+m-W$};
+\draw[<->,copper] (1.72,2.2)--(3.33,2.2) node[midway,above] {$\alpha_w$};
+\end{scope}
+\end{tikzpicture}
+\caption{The inner box $\mathcal I$ and outer box $\mathcal O$ for $s>0$ (left). If the outer projection reaches both $j$ and $j+m$, the moving interval misses a row for a span of $\alpha_w=m-W$ in its starting position (right, maximum case).}
+\end{figure}
+
+If neither pair fails its integer count test, the outer box for the maximum is covered on lattice coordinates by a $k$ by $q$ block, or the inner box for the minimum contains such a block. In either case \eqref{eq:block} attains the unrestricted optimum. If a test fails, \eqref{eq:local} and \eqref{eq:refined} imply
+\begin{equation}\label{eq:fail}
+ \alpha_w(D)\le170D|t|/B+nRt^2\le\frac{696}{nB^2}.
+\end{equation}
+For a square, \eqref{eq:local} gives $\alpha_n(D)\ge RB/4$, contradicting \eqref{eq:fail} when $nB^3\ge2^{17}$. Since $B\le2$, the hypothesis on $\beta$ implies the initial condition $nB^2\ge2^{16}$. The case $t=0$ follows directly from \eqref{eq:block}. This proves the finite test for both shapes.
+
+\subsection{A simultaneous approximation bound}
+Write $\gamma(w)=\max_D \alpha_w(D)/\sqrt D$ over primitive directions. In particular $B\ge\gamma(h)$ and $B\ge(h/n)\gamma(n)$.
+\begin{lemma}\label{lem:pack}
+For any $k\ge1$ and $m=2^k-1$,
+\[
+ \gamma(w)\gg_k w^{-1/m},\qquad
+ \#\{1\le w\le X:\gamma(w)\le u\}\ll_k 1+Xu^m .
+\]
+\end{lemma}
+\begin{proof}
+Choose $k$ distinct primes congruent to one modulo four. Let $P$ be their product. Every divisor $d>1$ of $P$ is a squarefree sum of two squares and hence has a primitive representation. Suppose a positive integer $l$ satisfies $|l\sqrt d-p_d|\le u\sqrt d$ at every such $d$ for some integers $p_d$, where $0<u\le1$. Put $p_1=l$. Consider the algebraic integer
+\[
+ Z=\sum_{d\mid P}(P/d)p_d\sqrt d .
+\]
+The $2^k$ sign changes of the prime square roots are the embeddings of the multiquadratic field. This follows from independence of the prime square classes. For completeness, at each adjoining step a square root of a new prime already in the preceding field would be an eigenvector of every sign change. The old squarefree monomials have distinct characters, so this element would be a rational multiple of one monomial, impossible by factorization. This induction also gives linear independence of the monomials.
+
+Thus $Z\ne0$. Its identity embedding is $O_k(l)$, while each other embedding is $O_k(u)$ because the signed contributions of $Pl$ cancel. Its norm has absolute value at least one. Hence $l\gg_k u^{-m}$. Apply this first to $l=w$ with $u=\gamma(w)$ and then to differences of two such widths with gains at most $u$. For each $d$, both rounding errors have the same sign, so their difference has absolute value at most $u\sqrt d$. The spacing bound proves the count. The case $u>1$ is immediate.
+\end{proof}
+
+Taking $k$ arbitrarily large and using \eqref{eq:refined} proves the remaining assertions in Theorem~\ref{th:main}. Algorithmically one can double the search radius, updating a rational lower bound $\beta$ from enclosed square roots, until the radius exceeds $4/\beta$. For all sufficiently large squares the test then succeeds if the enclosure loss is at most $1/n$. Even a direct evaluation of \eqref{eq:block} after removing full periods requires only a polynomial number of operations in the final radius, on integers of $O(\log n)$ bits. This gives $n^{o(1)}$ bit operations.
+
+
+An explicit complexity estimate follows by taking the first $k$ primes congruent to one modulo four. With $A=2^kP$ the norm proof gives $1\le A(w+1)(A\gamma(w))^{2^k-1}$. The prime number theorem in progressions \cite{davenport} gives $\log A=O(k\log(2k))$. Taking $k=\lceil\log_2\log n\rceil$ for large $n$ bounds $1/B$ by $\exp(O(\log\log n\cdot\log\log\log n))$. The same bound holds for the bit cost of the square algorithm, including the initial search for a radius.
+
+\section{How many rectangles escape the finite search?}
+\subsection{Counting the possible failures}
+Group pairs into $M\le n<2M$ and $u<B\le 2u$ with $M,u$ powers of two. For any fixed small $\eta>0$, Lemma~\ref{lem:pack} gives $u\gg_\eta M^{-\eta}$. For large $M$ the finite test applies with $\beta=B$ whenever its second condition holds, and $4/B\le\sqrt n$. A failure thus requires a nonsquare $D\le16/u^2$ and a side $w\le 2M$ with
+\[
+ \di(w\sqrt D,\Z)\le 700/(Mu^2).
+\]
+For $1\le j\le 2M$, factoring the difference of squares gives $\di(j\sqrt D,\Z)\ge1/(4M\sqrt D+1)$. Thus for fixed $D$ there are $O(u^{-3})$ choices by spacing on the circle, hence $O(u^{-5})$ possible sides after summing over $D$. Allowing all choices for the other side and summing the geometric series gives $O_\eta(N^{1+5\eta})$.
+
+If $h\ge n/50$, both sides have $\gamma(w)\le100u$. By Lemma~\ref{lem:pack} with $k=3$ the other side now has $O(1+Mu^7)$ choices. Summing $O(u^{-5}+Mu^2)$ gives $O(N)$ upon choosing $\eta<1/5$. This proves both upper bounds.
+
+\subsection{Two families of genuine failures}
+In each construction choose $n/50\le h\le n/25$, $n\ge10^7$. Superscripts on fractional parts are avoided by putting $f_d=\fr{h\sqrt d}$. Use the following conditions, with $q=[h\sqrt D]_\sigma$.
+\begin{align}
+ +:\quad &D=2,\quad k^2-2n^2=1,\quad 2\mid q,\quad
+ .46<f_2<.48,\quad f_5>.50,\label{eq:pellplus}\\
+ -:\quad &D=5,\quad k^2-5n^2=-1,\quad 5\mid q,\quad
+ .80<f_5<.82,\quad f_2<.40 .\label{eq:pellmin}
+\end{align}
+Here $k$ is positive, so $k=[n\sqrt D]_\sigma$. For \eqref{eq:pellplus} take $k+n\sqrt2=(3+2\sqrt2)^j$, and for \eqref{eq:pellmin} take $k+n\sqrt5=(2+\sqrt5)(9+4\sqrt5)^j$. In either sequence consecutive $n$ have bounded ratio. Each row's width conditions specify a box of positive volume in the fractional parts of $h\sqrt2/2,h\sqrt5/5$ or a union of such boxes. The independent sign changes used in Lemma~\ref{lem:pack} also apply to $2,5$. Equidistribution \cite{weyl}, by subtracting the two initial segments at $n/25$ and $n/50$, therefore gives $\gg n$ choices of $h$ for each large $n$.
+
+Each chosen direction has $C_\sigma=qk/D$ because $D\mid q$. In each row its score $L_D/n$ exceeds every other primitive squared norm's score by more than $1/64$. Indeed the two lower bounds are $.52/\sqrt2$ and $.80/\sqrt5$. In the first row a competitor of norm squared five gives at most $.54/\sqrt5$. In the second, the diagonal gives at most $.44/\sqrt2$. All remaining nonsquare competitors give at most $1.04/\sqrt{10}$. Norms squared two and five each have just one direction up to symmetry. By Lemma~\ref{lem:pair} at $t=0$ and \eqref{eq:lower} for the chosen direction, $n/64>32\sqrt n+1$ rules out any better direction of length at most $\sqrt n$.
+
+For the maximum use $Y\equiv X\pmod2$. Retain the points in columns $0,\ldots,k-1$ and rows $0,\ldots,q-1$, and add $(k,q-1)$, which is allowed since $k$ is odd. Set $t=.44/k$. In coordinates $X-tY,Y+tX$ the first span is $k-t$, since $t(q-1)<1$ and the last row in column zero is $q-2$. The second span is at most $q-1+kt$. Both fit strictly, since
+\[
+ (k-t)^2<(k^2-1)(1+t^2),\qquad q-1+kt<h\sqrt2.
+\]
+
+For the minimum use $(a,b)=(2,1)$, so $Y\equiv2X\pmod5$. Since $k\equiv\pm2\pmod5$, choose columns $j,j+k$ with least row residues $0,4$ in some order. Use the coordinates $U'=X+tY$, $V'=Y-tX$, with $|t|=.16/k$. Choose the sign so that the largest $U'$ in the right column on rows $0,\ldots,q-1$ exceeds the largest on the left by $k+4|t|$. If the residues are $0,4$ use $t>0$, otherwise $t<0$. We have
+\[
+ (k+4|t|)^2>(k^2+1)(1+t^2).
+\]
+Thus the required $U'$ interval fits strictly between these two values. Choose the $V'$ interval to center the $Y$ projection at $(q-1)/2$. Its total span in $Y$ is at most $h\sqrt5+|t|(k+1)<q+1$. No other row can enter. Since $|t|(q-1)<1$, no column outside $j+1,\ldots,j+k$ can enter either. At least one point in the last column is absent, so the count is at most $qk/5-1$. Both constructions allow generic perturbations of the center. Taking the largest available $n\le N$ in each Pell sequence proves the lower bounds of Theorem~\ref{th:exceptions}.
+
+\section{Diagonal tests and records for squares}
+To treat the observations in OEIS A354492 and A354707 \cite{squares,record}, define the following quantities using actual extrema, independently of any tabulated bounds:
+\[
+ A_n=n^2-n-E_-(n,n),\qquad C_n=E_+(n,n)-n^2-n-1.
+\]
+We study strict upper records of $A_n$, i.e. indices at which the value exceeds every earlier value.
+
+\begin{theorem}\label{th:record}
+Put $j=\lfloor n\sqrt2\rfloor$ and $k=j+1$. For all sufficiently large $n$,
+\begin{align*}
+ C_n\ge0 &\iff k^2>2n(n+1)
+       \iff \fr{n\sqrt2}<1-1/\sqrt2,\\
+ A_n>0 &\iff j^2<2n(n-1).
+\end{align*}
+Both events have natural density $1-1/\sqrt2$. In each event the corresponding extremum can be attained on the diagonal. There are $\asymp\sqrt N$ strict record positions of $A_n$ up to $N$. Every sufficiently large $n$ with $k^2-2n^2\in\{1,2\}$ is one of them.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:main} gives an attaining direction of length $n^{o(1)}$. If this is not diagonal, Lemma~\ref{lem:pair} at $t=0$ bounds its signed gain by $2n/\sqrt5+n^{o(1)}<n$, since square norms give zero score. The diagonal counts are $\lfloor j^2/2\rfloor$ and $\lceil k^2/2\rceil$, by parity. The two integer tests follow. The first is equivalent to $k>(2n+1)/\sqrt2$. The second is equivalent to $\fr{n\sqrt2}>1/\sqrt2$ except at $j^2=2n(n-1)$. At these indices $\fr{n\sqrt2}=1/\sqrt2+O(1/n)$, a zero-density event by equidistribution.
+
+Put $\kappa=\sqrt2-1$ and $z_n=k-n\sqrt2$. Whenever $n$ is large and $A_n$ positive, the diagonal formula gives
+\begin{align}
+ A_n &= k-n-\left\lceil (k^2-2n^2)/2\right\rceil,\nonumber\\
+ \kappa n-2nz_n-1&\le A_n\le \kappa n-nz_n+1 .\label{eq:rec}
+\end{align}
+The lower bound holds for all $n$ by using the diagonal alone. We use two elementary facts about the rotation by $\sqrt2$. Points $l$ indices apart have circular distance at least $1/(4l)$ by factoring a difference of squares. Every segment of $H$ consecutive indices comes within $O(1/H)$ of the top of the unit interval from below. Indeed take $p+q\sqrt2=(3+2\sqrt2)^i$ with the largest $q\le H$. Then $q\gg H$ and $\abs{\sqrt2-p/q}<1/q^2$. The first $q$ points in the segment are within $1/q$ of a shifted mesh of spacing $1/q$. In particular a point lies in $(1-4/q,1)$ for large $H$.
+
+A record at $n$ beats a value in the preceding $\lceil\sqrt n\rceil$ positions of size at least $\kappa n-O(\sqrt n)$. Hence $z_n\ll n^{-1/2}$. By spacing, at most $O(\sqrt N)$ such points lie in $[N/2,N]$. Sum over dyadic intervals.
+
+Conversely, if $z_n<1/(16\sqrt n)$ and $n$ is large, then $A_n\ge\kappa n-\sqrt n/8-1$. Any $m<n$ with $A_m\ge A_n$ would by \eqref{eq:rec} have $n-m<\sqrt n/2$ and $z_m<1/(4\sqrt n)$ for large $n$. This contradicts the spacing bound. The mesh argument with blocks of length $\lceil C\sqrt N\rceil$ in $[N/2,N]$, for a sufficiently large constant $C$, gives $\gg\sqrt N$ records. Finally $k^2-2n^2=1$ or $2$ gives $z_n=O(1/n)$, proving the last claim.
+\end{proof}
+
+The Pell families just obtained include the terms of A084068 \cite{cloitre}. In fact, interleave the $\sqrt2$ coefficients of $(2+\sqrt2)(3+2\sqrt2)^i$ for $i\ge0$ with those of $(3+2\sqrt2)^{i+1}$. Multiplication gives the initial terms $1,2$ and the given recurrence $a_m=c_m a_{m-1}-a_{m-2}$, with $c_m=4$ for odd $m$ and $c_m=2$ for even $m$. The norms are respectively two and one. This explains the record at $41$ anticipated in the comments of A354492. The finite verification below confirms that particular record independently of the asymptotic statement.
+
+\section{Checks, certificates and scope}
+The script \texttt{uniform.py} evaluates \eqref{eq:block} by column counts and checks selected results by splitting both dimensions into periods and counting the remaining box by rows. It uses integer square roots with directed rational rounding. Table~\ref{tab:cert} uses lower bounds rounded down to six decimals. Each satisfies the size hypothesis of Theorem~\ref{th:main}. A reported candidate without a certificate is only a bound.
+\begin{table}[htbp]
+\centering\small
+\caption{Certified square counts, expressed as offsets from area.}\label{tab:cert}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$&$\beta_-$&$\beta_+$&$E_--n^2$&$E_+-n^2$\\
+\midrule
+$10^6$&.874302&.618897&$-874\,303$&$618\,898$\\
+$10^7$&.882088&.532124&$-8\,820\,888$&$5\,321\,248$\\
+$10^8$&.670801&1.078607&$-67\,080\,159$&$107\,860\,725$\\
+$10^9$&.527636&.886577&$-527\,636\,078$&$886\,577\,485$\\
+$10^{12}$&.706325&1.279794&$-706\,325\,941\,000$&$1\,279\,794\,257\,938$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n=10^6$ the two direction lists tested have five and ten nonsquare candidates. To realize the minimum, use $(a,b)=(2,1)$ with lower endpoints $(.01,-.99)$ for $(X,Y)$ and side $n\sqrt5$. The maximum uses $(1,1)$ with lower endpoints $(-.5,-.5)$ and side $n\sqrt2$. Further examples through $10^{100}$ are included in \texttt{uniform.csv}. The script \texttt{obstructions.py} verifies ten constructions from Section~4. Its bounds certify an improvement over the finite search and do not identify the final unrestricted count.
+
+For small squares, \texttt{square-sweep.mjs} runs the exact angular sweep of \cite{one} over all $108\,907$ cells for $1\le n\le64$. It sorts the roots at which a lattice difference of length at most the diagonal has a projection zero or equal in absolute value to the side. One rational slope in each open cell suffices by local constancy and the translation sweep in \cite{one}. The first twenty pairs agree with the diagonals of \cite{oeis}, and all first $51$ maxima agree with A354706. At $n=41$ the minimum is $1624$, and $A_{41}=16$ is a strict record. The script \texttt{records.py} checks the two tests against all $64$ pairs and then takes the diagonal alone up to a million. This latter sample is not an unrestricted enumeration. No first threshold for the eventual rules is claimed.
+
+\section*{Contributions and review status}
+Zhiwen Yang initiated the project and requested its public release. OpenAI language models identified the questions, developed and checked the arguments, drafted the manuscripts, and wrote and ran the accompanying programs. This preprint has not undergone independent peer review. The literature search was limited, and no claim of priority is made.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. \emph{The On-Line Encyclopedia of Integer Sequences}, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{squares} H. Pfoertner. Square covers and their deficits. \emph{The On-Line Encyclopedia of Integer Sequences}, A354706 and A354707 (2022). \url{https://oeis.org/A354706}, \url{https://oeis.org/A354707}.
+\bibitem{record} H. Pfoertner. Diagonal of A354703. \emph{The On-Line Encyclopedia of Integer Sequences}, A354492 (2022). \url{https://oeis.org/A354492}.
+\bibitem{cloitre} B. Cloitre. Alternating recurrence. \emph{The On-Line Encyclopedia of Integer Sequences}, A084068 (2003). \url{https://oeis.org/A084068}.
+\bibitem{skr} M. Skriganov. On integer points in polygons. \emph{Ann. Inst. Fourier} \textbf{43} (1993), 313--323. \url{https://doi.org/10.5802/aif.1333}.
+\bibitem{eh} F. Eisenbrand and N. H\"ahnle. Minimizing the number of lattice points in a translated polygon. \emph{Proc. 24th ACM--SIAM Symposium on Discrete Algorithms} (2013), 1123--1130. \url{https://doi.org/10.1137/1.9781611973105.80}.
+\bibitem{weyl} H. Weyl. \"Uber die Gleichverteilung von Zahlen mod. Eins. \emph{Math. Ann.} \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}.
+\bibitem{davenport} H. Davenport. \emph{Multiplicative Number Theory}. 2nd ed., revised by H. L. Montgomery. Springer, 1980. \url{https://doi.org/10.1007/978-1-4757-5927-3}.
+\bibitem{one} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.pdf}.
+\bibitem{four} Z. Yang. A one-point correction for lattice counts in long rectangles and exact extrema at width five. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/correction.pdf}.
+\end{thebibliography}
+\end{document}

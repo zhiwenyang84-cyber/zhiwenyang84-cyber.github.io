@@ -1,0 +1,331 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\refname}{References}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\tablename}{Table}
+\renewcommand{\figurename}{Figure}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Fixed-level visits in rotation walks}
+\fancyhead[R]{\small Zhiwen Yang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Fixed-level visits in a family of quadratic rotation walks},pdfauthor={Zhiwen Yang},pdfsubject={Irrational rotations and continued fractions},pdfkeywords={irrational rotations, visit counts, continued fractions, generating functions}}
+\title{\bfseries\LARGE Fixed-level visits in a family of quadratic rotation walks}
+\author{Zhiwen Yang}
+\date{\small Preprint, 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the partial sums of $(-1)^{\lfloor j\alpha\rfloor}$ at $\alpha=\sqrt{b^2+1}-b$ for a positive integer $b$. We count visits to each fixed nonnegative height in every prefix starting at time zero. Relative to the number of visits to zero, the count at height $k$ grows as an explicit multiple of $(\log N)^k$. A rational generating function gives the complete height distributions at convergent denominators. A digit expansion gives an exact continuous periodic factor in the zero count and sharp lower and upper limits for all fixed heights. We also deduce the record and zero formulas in three OEIS entries, relating them to prior results of Bruin and Fokkink.
+\par\medskip\noindent\textbf{Keywords. }irrational rotations, visit counts, continued fractions, generating functions
+\par\noindent\textbf{MSC 2020. }11K38, 11B85, 11A55, 37E10
+\end{abstract}
+\newcommand{\coeff}{\operatorname{coeff}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Zc}{\mathcal Z}
+\newcommand{\vc}{\vphantom{\big|}}
+\section{Visits before an arbitrary time}
+For a positive integer $b$ put
+\[
+ a=2b,\qquad s=\sqrt{b^2+1},\qquad \alpha=s-b,\qquad
+ \beta=s+b=\alpha^{-1},\qquad \lambda=\beta^2 .
+\]
+We consider the walk and its visit counts
+\begin{equation}\label{eq:walk}
+ S(0)=0,\qquad S(n)=\sum_{j=1}^n(-1)^{\lfloor j\alpha\rfloor},\qquad
+ C_k(N)=\#\{0\le n<N:S(n)=k\}.
+\end{equation}
+Each step depends on which half of the unit circle contains $j\alpha/2$ modulo one. We fix the starting point at zero and include time zero in every nonempty prefix. For $b=1$ the walk begins
+\[
+ 0,\ 1,\ 2,\ 1,\ 0,\ 1,\ 2,\ 3,\ 2,\ 1,\ 2,\ 3,\ 4,\ 3,\ 2,\ 3,\ 4,\ldots .
+\]
+In the first million terms, zero occurs $192$ times and level four occurs $45\,232$ times. What determines the growth at different heights?
+
+\begin{theorem}\label{th:ratio}
+Write $L=\log_\lambda N$ and $c=2b/(b+1)$. Uniformly for integers $1\le k\le\sqrt L$ as $N\to\infty$,
+\begin{equation}\label{eq:ratio}
+ \frac{C_k(N)}{C_0(N)}
+ =\frac{(cL)^k}{k!}\left(1+O_b\left(\frac{k^2}{L}\right)\right).
+\end{equation}
+In particular the leading term is asymptotically exact when $k=o(\sqrt L)$.
+\end{theorem}
+
+\begin{theorem}\label{th:profile}
+Put $D=b+1$, $\delta=\log_\lambda D$ and $B=b\lambda/(\lambda-1)$. There is an explicit continuous function $\Phi$ of period one with
+\begin{equation}\label{eq:profile}
+ C_0(N)=(sN)^\delta\Phi(\log_\lambda(sN))\qquad(N\in\N,\ N\ge1).
+\end{equation}
+For each fixed $k\ge0$, the lower and upper limits as $N\to\infty$ of
+\[
+ \frac{k!\,C_k(N)}{(sN)^\delta(c\log_\lambda N)^k}
+\]
+are $1/D$ and $B^{-\delta}$, respectively. These are the minimum and maximum of $\Phi$.
+\end{theorem}
+
+\subsection{Related work}
+The walk at $b=1$ is OEIS A348295. Its records and zeros are the subject of conjectural formulas in A084068 and A348299 \cite{oeis}. Bruin and Fokkink \cite[Theorems 9 and 11]{bruin} give digit descriptions of zeros and records in a broader class. Their rotation number here is
+\[
+ \xi=\alpha/2=[0;\overline{4b,b}],
+\]
+so their results apply. We give a direct block proof of the corresponding formulas and the ceiling recurrence in Section~\ref{sec:records}. Adamczewski \cite{adam} reports a proof of unboundedness for A348295 using a Pell shift. Fokkink \cite[Theorem 1.1]{fokkink} characterizes automaticity of fixed-level sets for quadratic rotations. Aaronson, Bromberg and Nakada \cite{aaron} develop generating function transitions for visit distributions in discrepancy walks. Dolgopyat and Sarig \cite{sarig} study ratios of visit frequencies and temporal local limits for the discrepancy $D_{n+1}(\xi)=(1+S(n))/2$ in their notation. Our focus here is the ratio of level counts for arbitrary cutoffs, including growing heights, and the exact size of the oscillations for the walk \eqref{eq:walk}.
+
+\section{The block structure}
+Define $P_0=0$, $P_1=1$, $P_{i+2}=aP_{i+1}+P_i$. The convergents of $\alpha=[0;\overline a]$ are $p_i/q_i=P_i/P_{i+1}$ for $i\ge0$. Write
+\[
+ v_r=P_{2r},\qquad u_r=P_{2r+1},\qquad H_r=ar .
+\]
+In particular $v_0=0$, $u_0=1$, $v_{r+1}=a u_r+v_r$ and $u_{r+1}=a v_{r+1}+u_r$.
+
+\begin{lemma}\label{le:shift}
+For $i\ge0$ and $0\le j<q_{i+1}$,
+\begin{equation}\label{eq:shift}
+ S(q_i+j)=S(q_i)+(-1)^iS(j).
+\end{equation}
+Moreover $S(u_r)=1$ and $S(v_r)=H_r$.
+\end{lemma}
+\begin{proof}
+The recurrence gives $q_i\alpha-p_i=(-1)^i\alpha^{i+1}$ and consecutive pairs $(q_i,p_i),(q_{i+1},p_{i+1})$ have determinant $\pm1$. For any $0<l<q_{i+1}$ and integer $m$ write $(l,m)$ in this basis with integer coefficients $x,y$. If $y\ge1$ then $x\le-1$, whereas $y\le0$ gives $x\ge1$. Hence
+\[
+ |l\alpha-m|=\alpha^{i+1}|x-\alpha y|\ge\alpha^{i+1}.
+\]
+Adding $q_i\alpha-p_i$ to $l\alpha$ cannot cross an integer, and the endpoint is irrational. Thus $\lfloor(q_i+l)\alpha\rfloor=p_i+\lfloor l\alpha\rfloor$. Since $p_i\equiv i\bmod2$, summing gives \eqref{eq:shift}. Unfolding $q_{i+1}=a q_i+q_{i-1}$ by this identity with $q_{-1}=0$ gives
+\[
+ S(q_{i+1})=\left(\sum_{l=0}^{a-1}(-1)^{il}\right) S(q_i)+S(q_{i-1}).
+\]
+The coefficient is $a$ for even $i$ and zero for odd $i$. Now use $S(0)=0$ and $S(1)=1$.
+\end{proof}
+
+Let $\mathcal U_r,\mathcal V_r$ be the words of heights $S(n)$ for $0\le n<u_r$ and $0\le n<v_r$, respectively. For a word at scale $r$, a star replaces each entry $x$ by $H_r-x$ without reversing order. A shift by $j$ adds $j$ to every entry. Writing concatenation from left to right and a power for repetition, the lemma gives
+\begin{equation}\label{eq:block}
+\begin{aligned}
+ \mathcal V_{r+1}
+ &=\mathcal U_r\,(\mathcal U_r+1)\cdots(\mathcal U_r+a-1)\,(\mathcal V_r+a),\\
+ \mathcal U_{r+1}
+ &=(\mathcal V_{r+1}\,\mathcal V_{r+1}^{*})^b\,\mathcal U_r .
+\end{aligned}
+\end{equation}
+The first line uses successive shifts by $u_r$. Each shift by $v_{r+1}$ in the second line reflects heights about $H_{r+1}/2$. Initially $\mathcal U_0=(0)$ and $\mathcal V_0$ is empty. Induction gives the ranges $[0,H_r]$ for $\mathcal U_r$ and $[0,H_r-1]$ for $\mathcal V_r$ when $r\ge1$. Indeed the first line extends the upper bound to $H_r+a-1$, and the first reflected copy in the second line reaches $H_r+a$.
+
+\section{A rational generating function and coefficient estimates}
+For a word $\mathcal W$, let its polynomial be $\sum_{x\in\mathcal W}z^x$, counting repetitions. Denote the four polynomials at scale $r$ by $U_r,V_r,U_r^*,V_r^*$. Put
+\[
+ \begin{aligned}
+ A(z)&=1+z+\cdots+z^{a-1},\\
+ T(z)&=D(1+z^a)+a(z+\cdots+z^{a-1}),\\
+ \Delta(t,z)&=1-T(z)t+z^a t^2.
+ \end{aligned}
+\]
+\begin{proposition}\label{pr:gen}
+The four generating functions have a common denominator,
+\begin{equation}\label{eq:gen}
+ \sum_{r\ge0}t^r\big(U_r,V_r,U_r^*,V_r^*\big)
+ =\frac{\big(1-z^a t,\ tA(z),\ 1-t,\ tzA(z)\big)}{\Delta(t,z)} .
+\end{equation}
+In particular $C_0(u_r)=D^r$ and $C_1(u_r)=arD^{r-1}$. For $b=1$ the denominator is $1-2(1+z+z^2)t+z^2t^2$.
+\end{proposition}
+\begin{proof}
+Use the same letters without subscripts for the series in $t$. Taking both ordinary and reflected counts in \eqref{eq:block} gives
+\[
+ \begin{aligned}
+ V&=tA(z)U+tz^a V, & V^*&=tzA(z)U^*+tV^*,\\
+ U&=1+b(V+V^*)+tU, & U^*&=1+b(V+V^*)+tz^a U^* .
+ \end{aligned}
+\]
+In the first reflected identity the shifts are $a,a-1,\ldots,1$ for the copies of $\mathcal U_r^*$, and zero for the final $\mathcal V_r^*$. The second pair gives a common numerator $1+b(V+V^*)$. Eliminating it yields \eqref{eq:gen} because $(1-t)(1-z^at)-bt(1+z)A(z)=\Delta(t,z)$.
+\end{proof}
+
+\subsection{Passing from complete blocks to all cutoffs}
+Let $G_N(z)=\sum_{0\le n<N}z^{S(n)}$. Write $\Lambda(z)$ and $\Lambda_2(z)$ for the roots of $x^2-T(z)x+z^a=0$ that equal $D$ and $0$ at $z=0$. They are analytic and distinct on a sufficiently small closed disk about zero. Shrink it so that $|\Lambda|>1+\epsilon$ and $|\Lambda_2|<1$ there, for some $\epsilon>0$. Partial fractions in \eqref{eq:gen} or the resulting second-order recurrence give
+\begin{equation}\label{eq:root}
+ |U_j|+|V_j|+|U_j^*|+|V_j^*|\ll_b|\Lambda(z)|^j .
+\end{equation}
+
+Choose $r$ with $u_r\le N<u_{r+1}$. Expand $\mathcal U_{r+1}$ into words at scale $r$ by substituting the first line of \eqref{eq:block} and its reflection into the second. Each new word is a nonnegative shift of one of the four types. The same holds starting with any of the four types, as seen from the four identities in the proof of Proposition~\ref{pr:gen}. Each expansion contains at most $a(a+1)+1$ words. A prefix ends in at most one incomplete word. Expand just that word at the next scale and continue. This expresses $G_N$ as a sum of at most $a(a+1)+1$ complete polynomials per scale $j\le r$, each multiplied by a nonnegative power of $z$.
+
+Since $u_r=(\beta\lambda^r+\alpha\lambda^{-r})/(2s)$, we have $r=L+O_b(1)$. In the disk, taken inside $|z|<1$, summing \eqref{eq:root} gives $|G_N(z)|\ll_b|\Lambda(z)|^r$. Also $C_0(N)\ge D^r$. Taking the analytic logarithm with value zero at the origin, put
+\[
+ f(z)=\log\!\left(\frac{\Lambda(z)}D\right),\qquad
+ B_N(z)=\frac{G_N(z)}{C_0(N)}\exp(-L f(z)).
+\]
+Then $B_N(0)=1$ and the functions $B_N$ are uniformly bounded on the disk. The root equation gives
+\begin{equation}\label{eq:taylor}
+ f(z)=cz+\nu z^2+O_b(z^3),\qquad
+ \nu=\begin{cases}1/4& b=1,\\2b/(b+1)^2& b\ge2.\end{cases}
+\end{equation}
+In fact $\Lambda=T-z^a/\Lambda$, and the second term affects the quadratic coefficient only for $a=2$.
+
+\subsection{Proof of Theorem~\ref{th:ratio} and the transition at the square root scale}
+For $H(z)=\sum h_jz^j$ write $\|H\|_x=\sum|h_j|x^j$. At $x=k/(cL)$ we have
+\begin{equation}\label{eq:maj}
+ \left|\frac{[z^k]e^{cLz}H(z)}{(cL)^k/k!}\right|\le\|H\|_x ,
+\end{equation}
+since $k!/(k-j)!\le k^j$. For sufficiently small $x$, Cauchy's estimates give $\|B_N-1\|_x\ll_b x$ and $\|f-cz\|_x\ll_b x^2$. The norm is submultiplicative. Thus for $1\le k\le\sqrt L$,
+\[
+ \big\|B_N e^{L(f-cz)}-1\big\|_x
+ \le(1+O_b(x))\exp(O_b(Lx^2))-1
+ \ll_b k^2/L.
+\]
+Using \eqref{eq:maj} proves Theorem~\ref{th:ratio}.
+
+\begin{corollary}\label{co:crossover}
+If $k/\sqrt L\to y$ for $0\le y<\infty$, then
+\[
+ \frac{k!\,C_k(N)}{C_0(N)(cL)^k}\longrightarrow \exp(\nu y^2/c^2).
+\]
+\end{corollary}
+\begin{proof}
+For $y=0$ this follows from the theorem, with $k=0$ immediate. Otherwise the norm in \eqref{eq:maj} of $B_N e^{L(f-cz)}-e^{L\nu z^2}$ is $O_{b,y}(x+Lx^3)=o(1)$ by \eqref{eq:taylor} and $Lx^2=O_{b,y}(1)$. Keeping the quadratic exponential gives the normalized coefficient
+\[
+ \sum_{j=0}^{\lfloor k/2\rfloor}
+ \frac{(\nu/c^2)^j}{j!}\frac{k!}{(k-2j)!\,L^j}.
+\]
+For fixed $j$ the last factor tends to $y^{2j}$ and is bounded by $(k^2/L)^j$. The exponential series supplies a summable majorant.
+\end{proof}
+
+\section{Records and a positional representation of the zeros}\label{sec:records}
+To determine the factor $C_0(N)$ in Theorem~\ref{th:ratio} we need the zeros in increasing order. We first recover the record and zero descriptions of \cite{bruin} for our family, directly from \eqref{eq:block}.
+
+\begin{proposition}\label{pr:zeros}
+The first visit to height $ar+j$ with $r\ge0$ and $0\le j<a$ occurs at $v_r+j u_r$. Let $Z(m)$ be the zero of rank $m$ starting with $Z(0)=0$. For the base $D$ expansion $m=\sum_{i\ge1}e_iD^{i-1}$ one has
+\begin{equation}\label{eq:digits}
+ Z(m)=\sum_{i\ge1}e_i w_i,\qquad
+ w_i=2v_i=\frac{\lambda^i-\lambda^{-i}}s .
+\end{equation}
+Equivalently, for $0\le e\le b$,
+\begin{equation}\label{eq:ceiling}
+ Z(Dm+e)=\lceil\lambda Z(m)\rceil+4be .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first occurrence of $H_r$ in $\mathcal U_r$ is at $v_r$, the beginning of the first reflected block for $r\ge1$. The assertion for $r=0$ holds at zero. In $\mathcal V_{r+1}$ the first block reaching $H_r+j$ is $\mathcal U_r+j$, proving the record formula.
+
+The zeros in $\mathcal V_{r+1}$ all come from its first copy of $\mathcal U_r$. The reflected word $\mathcal V_{r+1}^*$ has no zeros. Thus if $\Zc_r$ lists the zeros in $\mathcal U_r$, the ordered list $\Zc_{r+1}$ is the concatenation of
+\[
+ \Zc_r,\quad 2v_{r+1}+\Zc_r,\quad\ldots,\quad 2b v_{r+1}+\Zc_r.
+\]
+Starting with $\Zc_0=(0)$ proves \eqref{eq:digits}, using the two roots $\beta,-\alpha$ of the recurrence for $P_i$. Finally $w_{i+1}-\lambda w_i=4b\lambda^{-i}$. For $m>0$ the shift of all its digits by one place therefore gives
+\[
+ 0<Z(Dm)-\lambda Z(m)<\frac{4b^2}{\lambda-1}<1.
+\]
+The shifted zero is the ceiling. The case $m=0$ is immediate and $w_1=4b$ gives the last digit.
+\end{proof}
+
+\subsection{Specialization to the three OEIS entries}
+For $b=1$ the first visits to $2r$ and $2r+1$ occur at $P_{2r}$ and $P_{2r}+P_{2r+1}$. Their interleaving, omitting height zero, is
+\[
+ 1,\ 2,\ 7,\ 12,\ 41,\ 70,\ 239,\ 408,\ldots .
+\]
+The Pell recurrence gives $a_{2r}=2a_{2r-1}-a_{2r-2}$ and $a_{2r+1}=4a_{2r}-a_{2r-1}$ for these indices, with $a_0=0$. This is A084068, as proposed by Song for the walk A348295. Also $P_{2i}/2$ has initial terms $0,1$ and recurrence $x_{i+2}=6x_{i+1}-x_i$, identifying A001109. Equation~\eqref{eq:digits} therefore gives the binary formula for A348299, whose $n$th entry is $Z(n-1)$. Every zero is divisible by four, and \eqref{eq:ceiling} gives the proposed recursion with multiplier $3+2\sqrt2$. The walk visits every nonnegative height infinitely often by Theorem~\ref{th:ratio}.
+
+\section{The exact periodic factor and its extrema}
+Let $E_0,E_1,\ldots$ be independent uniform digits in $\{0,\ldots,b\}$. Define
+\[
+ X=\sum_{i\ge0}E_i\lambda^{-i},\qquad F(x)=\Prb(X\le x).
+\]
+The support lies in $[0,B]$. Distinct digit strings are ordered lexicographically because the tail after any place contributes at most $b/(\lambda-1)<1$ in units of that place. Thus the coding is injective. Each individual string has probability zero, so $F$ is continuous.
+
+\subsection{An exact coupling}
+For any positive integer $J$, reverse the first $J$ digits and put $Z_J=\sum_{i=1}^J E_{J-i}w_i$. This is uniform on the first $D^J$ zeros. A cancellation particular to the quadratic unit gives
+\begin{align*}
+ 0\le \frac{\lambda^J X}s-Z_J
+ &=\frac1s\left(\sum_{i=1}^J E_{J-i}\lambda^{-i}
+              +\sum_{i\ge J} E_i\lambda^{J-i}\right)\\
+ &< \frac{b(\lambda+1)}{s(\lambda-1)}=1 .
+\end{align*}
+Hence $Z_J=\lfloor\lambda^JX/s\rfloor$ exactly. If $\lambda^J\ge sN$, the next zero $w_{J+1}$ exceeds $N$, so continuity and the integer cutoff give
+\begin{equation}\label{eq:F}
+ C_0(N)=D^J\Prb(Z_J<N)=D^J F(sN/\lambda^J).
+\end{equation}
+Taking $J=\lceil\log_\lambda(sN)\rceil$ proves \eqref{eq:profile} with
+\[
+ \Phi(t)=\frac{F(\lambda^{t-\lceil t\rceil})}{(\lambda^{t-\lceil t\rceil})^\delta}.
+\]
+Conditioning on the initial digit gives $F(x)=F(\lambda x)/D$ for $0\le x\le1$, with the endpoint valid by continuity. This matches the two endpoint values of the periodic function.
+
+\subsection{Sharp bounds}
+We prove on $[0,B]$ that
+\begin{equation}\label{eq:sharp}
+ x^\delta/D\le F(x)\le(x/B)^\delta.
+\end{equation}
+At a support point $x=\sum_{i\ge0}e_i\lambda^{-i}$, counting strings in lexicographic order gives $F(x)=\sum_{i\ge0}e_i D^{-i-1}$. Write $p=1/\delta>1$. Then
+\[
+ x=\sum_{i\ge0} e_i D^{-pi}
+ \le\left(\sum_{i\ge0}e_iD^{-i}\right)^p=(DF(x))^p ,
+\]
+giving the first inequality. For the second we show $x\ge BF(x)^p$ by prepending digits to finite strings and passing to the limit. If the tail has value $x'$ and $F(x')=y$, prepending $j$ gives $x=j+x'/\lambda$ and $F(x)=(j+y)/D$. The induction step follows from
+\[
+ (j+y)^p-y^p\le (j+1)^p-1
+ \le \frac{j}{b}(D^p-1)=\frac{j\lambda}{B}.
+\]
+The first bound uses $y\le1$, the second uses convexity on $[0,b]$ as a function of $j$. The zero string starts the induction. In a gap of the support $F$ is constant, so \eqref{eq:sharp} holds there by the endpoint bounds.
+
+Equality in the lower bound holds at $x=1$, and equality in the upper bound holds at $x=B/\lambda=b/(\lambda-1)$, where $F(x)=1/D$. Both lie in $[1/\lambda,1]$. The fractional parts of $\log_\lambda(sN)$ accumulate at every phase, by taking integers $N$ nearest to $\lambda^{j+t}/s$ as $j\to\infty$. Thus both extrema are approached. Combining \eqref{eq:profile} and Theorem~\ref{th:ratio} completes the proof of Theorem~\ref{th:profile}.
+\hfill$\square$
+
+\newpage
+\section{Exact finite checks}
+The program \texttt{pellwalk.py} computes each step using $\lfloor n\alpha\rfloor=\lfloor\sqrt{(b^2+1)n^2}\rfloor-bn$. For each $b$ in Table~\ref{tab:sample} it enumerates the first million terms. It checks every first visit and every zero against Proposition~\ref{pr:zeros}, and compares every complete histogram ending at $u_r$ or $v_r$ with the recurrence from \eqref{eq:gen}. There are $16,10,8,6$ nonempty complete histograms in the four runs. The file \texttt{pellwalk.csv} also reports shorter prefixes. These checks use no floating-point approximations.
+\begin{table}[htbp]
+\centering
+\caption{Counts at $0\le n<10^6$ and the highest level reached.}\label{tab:sample}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$ & $C_0$ & $C_1$ & $C_2$ & $C_3$ & $C_4$ & $\max S$\\
+\midrule
+1 & 192 & 1568 & 6752 & 20016 & 45232 & 16\\
+2 & 162 & 1080 & 3915 & 10383 & 22345 & 20\\
+3 & 128 & 768 & 2496 & 5952 & 11784 & 24\\
+5 & 180 & 924 & 2504 & 4984 & 8370 & 30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section*{Contributions and review status}
+Zhiwen Yang initiated the project and requested its public release. OpenAI language models identified the questions, developed and checked the arguments, drafted the manuscripts, and wrote and ran the accompanying programs. This preprint has not undergone independent peer review. The literature search was limited, and no claim of priority is made.
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} J. Song, B. Cloitre and contributors. The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A348295}, \url{https://oeis.org/A348299}, \url{https://oeis.org/A084068}, \url{https://oeis.org/A001109}.
+\bibitem{bruin} H. Bruin and R. Fokkink. On the records and zeros of a deterministic random walk. \emph{Adv. Appl. Math.} \textbf{172} (2026), 102963. \url{https://doi.org/10.1016/j.aam.2025.102963}. Theorem numbers refer to \url{https://arxiv.org/abs/2503.11734v2}.
+\bibitem{adam} T. Adamczewski. OEIS Open: How many conjectures can language models turn into theorems? Preprint (2026), Appendix A, p.~16. \url{https://arxiv.org/abs/2608.11941v2}.
+\bibitem{fokkink} R. Fokkink. On the automaticity of zeros of deterministic random walks. Preprint (2026). \url{https://arxiv.org/abs/2612.33655v2}.
+\bibitem{aaron} J. Aaronson, M. Bromberg and H. Nakada. Discrepancy skew products and affine random walks. \emph{Israel J. Math.} \textbf{221} (2017), 973--1010. \url{https://arxiv.org/abs/1603.07233v5}.
+\bibitem{sarig} D. Dolgopyat and O. Sarig. Generic points on the staircase and irregularities in uniform distribution. Preprint (2026). \url{https://arxiv.org/abs/2609.33590v1}.
+\end{thebibliography}
+\end{document}

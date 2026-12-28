@@ -1,0 +1,258 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice for references.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,caption,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\renewcommand{\proofname}{证明}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 旋转矩形内整点数的极值}\fancyhead[R]{\small 杨质文}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={宽度为一至四的旋转矩形内整点数的极值},pdfauthor={杨质文},pdfsubject={Geometry of numbers}}
+\title{\bfseries\LARGE 宽度为一至四的旋转矩形内整点数的极值}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 27 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+设长、宽均为正整数的矩形可在单位方格上任意平移和旋转，且边界不经过整点。本文确定宽度为一至四时内部整点数的最小值与最大值。宽为三时，方向 $(2,1)$ 与 $(1,1)$ 分别达到两个极值。宽为四时，对角方向达到最小值，而最大值恰在长度满足 $r^{2}-2n^{2}=1$ 时超过对角方向的计数一个点。对宽三和宽四的证明结合有限精确枚举与长带估计，并给出可复算的判定程序。
+\par\medskip\noindent\textbf{关键词\quad }整点，旋转矩形，佩尔方程，精确枚举
+\par\noindent\textbf{MSC 2020. }11H06, 11P21, 52C05
+\end{abstract}
+
+\section{引言与主要结果}
+
+在平面内对 $n\times h$ 矩形作任意平移与旋转，记其内部整点数的极小值和极大值为 $m(n,h)$ 和 $M(n,h)$。整点集取 $\mathbb{Z} ^{2}$，要求矩形边界不含整点。此约定与 Pfoertner 的两张数表 \cite{r1,r2} 一致。若允许整点落在边界上再将其剔除，最小值可能改变。本文求适用于所有整数长度的公式，尤其关注小幅旋转能否改善有理方向的计数。
+\begin{theorem}
+设 $n\ge h$ 为正整数，令 $k=\lfloor n\sqrt{2}\rfloor$，$r=k+1$，$P=\lfloor n\sqrt{5}\rfloor$，$R=P+1$。当 $R^{2}-5n^{2}=1$ 或 $n\in \{3,7,8,12\}$ 时取 $e=1$，其余取零。当 $r^{2}-2n^{2}=1$ 时取 $b=1$，其余取零。则极值如下。
+\end{theorem}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{各宽度的精确极值}
+\begin{tabular}{@{}ccc@{}}\toprule
+$h$ & $m(n,h)$ & $M(n,h)$ \\ \midrule
+1 & $\lfloor n/\sqrt{2}\rfloor$ & $r$ \\
+2 & $k$ & $R+e$ \\
+3 & $P+\lfloor P/5\rfloor$ & $\lceil 5r/2\rceil$ \\
+4 & $\lfloor 5k/2\rfloor$ & $3r+b$ \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+早期札记 \cite{r4} 处理了前两行。本文进一步给出后两行。例如，$M(12,4)=52$，而对角方向最多只能容纳 51 点。宽三时没有这样的修正。第 2、3 节给出前两行的初等证明。后两行用到第 4 节的有限验证引理和第 5、6 节的估计。
+
+由对称性可设长边单位向量为 $(c,s)=(\cos  \theta ,\sin  \theta )$，其中 $0\le \theta \le \pi /4$。矩形附近只有有限个整点，故合法摆法在充分小扰动下保持点数不变。以下可避开临界角和辅助分割线上的整点。
+
+\section{投影坐标与前三个界}
+
+对互素整数方向 $(a,b)$，令 $D=a^{2}+b^{2}$，$X=ax+by$，$Y=ay-bx$。此变换将距离放大 $\sqrt{D}$ 倍。若长边相对参考方向的偏角正切为 $t$，沿长、短边的未归一化坐标为
+\begin{equation}
+  U=X+tY,\qquad V=Y-tX,\qquad \lambda =\sqrt{D(1+t^{2})}.
+\end{equation}
+
+点集在两轴上的跨度须分别小于 $n\lambda$ 与 $h\lambda$。方向 $(1,1)$ 对应 $Y\equiv X$ 模 2，方向 $(2,1)$ 对应 $Y\equiv 2X$ 模 5。反转 $Y$ 时同时反转 $t$ 和同余式中的符号。取 $t=0$，平移选取连续整数行和列。在 $p$ 行 $q$ 列中，奇偶条件给出的最小值为 $\lfloor pq/2\rfloor$，最大值为 $\lceil pq/2\rceil$。取斜率 $1/2$，五行每列恰有一点，第六行每五列再添一点。由此得到宽三、宽四各公式中的基准值。
+
+\subsection{单位宽度的带}
+
+将两条长边延长为无限带。设点到带下边的横向距离为 $z$。在单位宽带内，若 $z>s$ 则向东走一步，若 $z<1-c$ 则向北走一步，其余情形向东北走一步。最后一种情形有 $1-s\le z+c-s\le c$。新点仍在带内，纵向前进至多 $c+s\le \sqrt{2}$。一般角度下竖截段长 $1/c>1$，故带内两端都有任意远的整点。从左端之前最后一个投影点出发，矩形内至少有 $\lfloor n/\sqrt{2}\rfloor$ 个点。
+
+单位带中不同整点的 $x+y$ 互异，因为 $(1,-1)$ 的横向投影绝对值为 $c+s\ge 1$。两端点距离平方为小于 $n^{2}+1$ 的整数，故两点坐标和之差至多为 $n\sqrt{2}$，从而得到上界 $r$。取对角方向，单位带可选一行或两行，投影点距分别为 $\sqrt{2}$ 和 $1/\sqrt{2}$，两界均可取到。
+
+\subsection{宽二的下界}
+
+沿宽度平分后，每个长 $c+s$ 的截块至少有两点。长 $c$ 的截块至少有一点，因为 $z>s$ 时可向东走，其余情形可向北走。写 $k=2j+d$，其中 $d\in \{0,1\}$，由下式可排下第一种截块 $j$ 个及第二种截块 $d$ 个。
+\begin{equation}
+  j(c+s)+dc \le  \sqrt{(j+d)^{2}+j^{2}} = \sqrt{\lceil k^{2}/2\rceil } \le  n.
+\end{equation}
+
+取对角方向的两行可达等号。
+
+\section{宽二的例外长度}
+
+采用方向 $(2,1)$ 的坐标。同列两点相差 $(-1,2)$ 的非零整数倍，横向间距至少为 $s+2c\ge 2$，不合带宽。若首末列相距 $d$、纵坐标相差 $q$，则原坐标下距离平方的整数性给出
+\begin{equation}
+  d^{2}+q^{2} \le  5n^{2}+15,\qquad q\equiv 2d\quad (\mathrm{mod}\,  5).
+\end{equation}
+
+当 $n\ge 3$ 时 $(R+1)^{2}>5n^{2}+15$，$n=2$ 时直接成立。因此，若超过五行构造的 $R$ 个点，平移后必须占满 $0,\ldots ,R$ 各列。记纵坐标为 $Y_{i}$，令 $Y_{0}=0$、$Y_{R}=q$，并置 $\Delta =R^{2}-5n^{2}$。
+
+\subsection{构造}
+
+若 $\Delta =1$，取 $Y_{i}$ 为 $2i$ 模 5 在 $[-2,2]$ 中的代表元，此时 $q=\pm 2$。令 $t=-q/(6R)$，则 $V$ 的极差至多为 $4+1/3<2\sqrt{5}$。因 $4|t|<1$，纵向坐标严格递增，跨度为 $R-2/(3R)<\sqrt{R^{2}-1}=n\sqrt{5}$。两界均为严格不等式。相应长度来自 $9+4\sqrt{5}$ 的正整数次幂，即以 $0,4$ 起始、满足 $n_{j+2}=18n_{j+1}-n_{j}$ 的序列的正项 \cite{r3}。
+
+另有四种短矩形构造。下表按指定方向取 $X,Y$ 坐标，选取闭区间内的全部整点。跨度均严格小于相应边长的放大值。由于 $b$ 模 $D$ 可逆，可用 $bX+aY\equiv 0$ 模 $D$ 逐行计数。
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{宽度为二时的四种例外摆法}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$n$ & $(a,b)$ & $X$ & $Y$ & $R+1$ \\ \midrule
+3 & $(1,1)$ & $0,\ldots ,4$ & $0,\ldots ,2$ & 8 \\
+7 & $(3,1)$ & $0,\ldots ,22$ & $0,\ldots ,6$ & 17 \\
+8 & $(3,1)$ & $0,\ldots ,25$ & $0,\ldots ,6$ & 19 \\
+12 & $(3,2)$ & $0,\ldots ,43$ & $6,\ldots ,13$ & 28 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+在 $2\le n\le 20$ 时，$\Delta$ 依次为
+\begin{equation}
+  5,4,1,19,16,11,4,36,29,20,9,55,44,31,16,76,61,44,25.
+\end{equation}
+
+除已构造者外，$\Delta +q^{2}\le 15$ 仅留下 $n=2$。此时 $R=5$ 迫使 $q=0$，原端点差为 $(2,1)$，纵向投影至少为二，矛盾。
+
+\subsection{排除其余例外}
+
+设 $n\ge 21$、$\Delta \ne 1$ 且存在 $R+1$ 点。此时 $R\ge 47$，$\Delta +q^{2}\in \{5,10,15\}$。因 $\Delta \equiv R^{2}-n^{2}$ 模 4，故 $\Delta \ne 6$。逐一检查 $|q|\le 3$，得 $|q|\le 2$ 且 $\sqrt{\Delta +q^{2}}\ge |q|+1$。从两投影平方和中减去纵向上界的平方，得到
+\begin{equation}
+  (|q|+1)\sqrt{1+t^{2}}<|q-Rt|<W=2\sqrt{5(1+t^{2})}.
+\end{equation}
+
+先由 $-1/2\le t\le 1/3$ 得 $W\le 5$，故 $1<R|t|<7$，$|t|<1/6$，$W<4.55$。若 $a\equiv 2d$ 模 5 且 $|a-dt|\le 5/12$，则只要下标有效，就有 $Y_{i+d}-Y_{i}=a$。其他同余值与 $dt$ 的距离至少为 $5-5/12>W$。
+
+若 $|t|\le 1/12$，取 $(d,a)=(5,0)$。每五列重复一次，五个纵坐标互异，极差至少为四。在前五列和末五列分别取使 $V$ 差扩大的两个极端值，得到 $4+(R-8)|t|>4+39/47>W$。否则，正负两种 $t$ 分别取 $(8,1)$ 和 $(7,-1)$。置 $j=\lfloor R/d\rfloor$，则 $Y_{jd}=ja$，从而
+\begin{equation}
+  W>|q-ja-(R-jd)t|\ge j-aq.
+\end{equation}
+
+当 $R\ge 56$ 时右端至少为五。当 $47\le R<56$ 时，长度 $21,22,23,24$ 对应 $\Delta =4,80,59,36$，仅余 $n=21$。此时 $R=47$、$q=-1$，而 $j-aq$ 等于六或五，仍矛盾。宽二的证明完成。
+
+\section{有限问题的精确化}
+
+宽三时，以斜率 $1/2$ 为参考方向，若偏角正切的绝对值不超过 $1/20$ 就称为近角。宽四时参考方向换为斜率一。其余称为远角。普通斜率的分界点分别为 $18/41,22/39$ 和 $19/21$。
+\begin{lemma}
+宽三在 $3\le n\le 40$、宽四在 $4\le n\le 34$ 时满足定理 1。限于远角，宽三长 38 的最小值为 104，宽四长 31 的最小值为 110，宽四长 29 的最大值为 122。宽四在 $4\le n\le 34$ 时的远角最大值均不超过 $3r$。
+\end{lemma}
+\begin{proof}
+沿用文献 \cite{r5} 的临界角思路，以单边扫描和直接隔离斜率根实现。固定下述临界集合之外的角度。沿带向前移动至点数第一次变化。极大时必有一点从后边离开，极小时必有一点从前边进入，后一情形作中心反射。平移该点至原点，以实际长度坐标统计其余点
+\begin{equation}
+  0<u<n,\qquad z<v<z+h,\qquad -h<z<0.
+\end{equation}
+
+以 $v$ 和 $v-h$ 为事件扫描 $z$。最小值直接取扫描下界，最大值在上界加上原点。微小平移可实现二者。带边所在直线可避开全部整点，单位带的论证保证下一事件存在。候选资格或事件次序改变时，相关点对同在一个闭矩形内，故其差向量长度至多为对角线长。旋转直角即可交换两个投影检验。因此只需在 $[0,1]$ 中下列方程的各根处分割：
+\begin{equation}
+  (x+ys)^{2}=j^{2}(1+s^{2}),\qquad x^{2}+y^{2}\le n^{2}+h^{2},\qquad j\in \{0,n,h\}.
+\end{equation}
+
+这里 $s$ 为斜率，$(x,y)$ 遍历非零整数向量。有理根约分，无理根由首项为正的本原二次多项式与根号符号标识。以整数平方根计算各根的 $\lfloor Ss\rfloor$，增大 $S$ 直至相邻数值至少相差二。各区间取较小根之后的第一个网格点。合法摆法在小角度变化下保持不变，有理分界点处亦然。
+
+程序 \texttt{verify.mjs} 实现这一过程。在样本斜率 $m/S$ 处，放大后的投影为 $Sx+my$ 和 $Sy-mx$。严格上界用 $\lfloor \sqrt{j^{2}(S^{2}+m^{2})-1}\rfloor$ 判定。下表列开区间总数，受限角度的检验单列。前两行为额外核对。程序内的整数断言给出有限比较结果。
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{精确枚举检验的斜率开区间数}
+\begin{tabular}{@{}cccc@{}}\toprule
+宽度 & 长度 & 全部角度 & 远角 \\ \midrule
+1 & 1–80 & 171567 & — \\
+2 & 2–80 & 171893 & — \\
+3 & 3–40 & 21518 & 1237 (38) \\
+4 & 4–34 & 13397 & 12578 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+\end{proof}
+
+\subsection{远角的递推}
+
+宽三时，长度增加 38 使 $P$ 至多增加 85，目标下界至多增加 102，而远角的长 38 截块至少含 104 点。宽四时，长度增加 31 使 $k$ 至多增加 44，目标下界至多增加 110。长度增加 29 使 $r$ 至少增加 41，故 $3r$ 至少增加 123。依次切下相应长度的截块，用引理归纳，得到两种宽度的远角下界及宽四更强的远角上界 $3r$。归纳步骤分别从 $n=41$ 与 $n=35$ 开始。
+
+\section{参考方向附近的下界}
+
+沿用第 2 节坐标，分别取 $(D,h)=(5,3)$ 或 $(2,4)$。置 $L=n\sqrt{D}$，$K=\lfloor L\rfloor$，$\tau =|t|\le 1/20$，$w=K\tau$。两种宽度分别假定 $n\ge 41$ 和 $n\ge 35$，均有 $K\ge 49$。写 $F_{3}(K)=K+\lfloor K/5\rfloor$、$F_{4}(K)=\lfloor 5K/2\rfloor$，要证点数至少为 $F_{h}(K)$。
+
+\subsection{偏移量较小时}
+
+固定 $U$ 时，条件 $V=(1+t^{2})Y-tU$ 给出允许的行区间。对整个纵向跨度上的区间取交集，其长度为
+\begin{equation}
+  (h\sqrt{D}-L\tau )/\sqrt{1+\tau ^{2}}.
+\end{equation}
+
+宽三且 $w\le 0.65$ 时，因 $L\tau \le 0.70$，交集长度大于六。宽四且 $w\le 0.58$ 时，因 $L\tau \le 0.63$，长度大于五。将所选连续行平移至从零起始。若周期投影点列中任一点到其后第 $N$ 个点的距离不超过 $n\lambda$，则一般位置的长 $n\lambda$ 区间至少含 $N$ 点。只需从区间左端前的最后一点算起。
+
+宽三时写 $K=5j+i$，其中 $0\le i\le 4$。五列内各点按纵向排序，当 $t\ge 0$ 时行号依次为 $0,5,2,4,1,3$，当 $t<0$ 时为 $5,0,2,4,1,3$。首两点位于零列，其余依次位于第 1 至 4 列。按周期逐项作差，跨 $6j+i$ 步的距离至多为 $K+d_{i} \tau$，其中可取如下上界。
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{宽度为三时的偏移修正界}
+\begin{tabular}{@{}cccccc@{}}\toprule
+$i$ & 0 & 1 & 2 & 3 & 4 \\ \midrule
+$t\ge 0$ & 0 & 2 & $-1$ & 1 & $-2$ \\
+$t<0$ & 0 & 3 & 1 & $-1$ & 2 \\
+$5n^{2}-K^{2}\ge$ & 5 & 4 & 1 & 1 & 4 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+末行来自模五运算。除 $d_{i}=3$ 外，柯西不等式给出 $K+d_{i} \tau \le L\sqrt{1+\tau ^{2}}$。在例外项有 $6w+9\tau ^{2}\le 3.9225<4$，因而 $(K+3\tau )^{2}<L^{2}$。宽四时以反射使 $t\ge 0$。周期为二，一个周期中 $U$ 依次为 $0,2t,4t,1+t,1+3t$。当 $K=2j$ 时跨 $5j$ 步前进 $K$，当 $K=2j+1$ 时跨 $5j+2$ 步至多前进 $2j+\max (4t,1-t)\le K$。小偏移情形得证。
+
+\subsection{完整列的分块计数}
+
+其余情形必要时反转 $Y$ 使 $t=\tau$，置 $W=h\sqrt{D(1+\tau ^{2})}$。两长边在 $X$ 轴上的投影交集至少含 $m$ 个连续完整列，其中
+\begin{equation}
+  m=\lfloor (L-h\sqrt{D} \tau )/\sqrt{1+\tau ^{2}}\rfloor ,\qquad d=K-m<1+h\sqrt{D} \tau +w\tau /2.
+\end{equation}
+
+这里用了 $1-1/\sqrt{1+\tau ^{2}}\le \tau ^{2}/2$。每 $D$ 列分为一块，共 $J=\lfloor m/D\rfloor$ 块。若块首的纵截区间为 $(z,z+W)$，则各列共有区间为 $(z+(D-1)\tau ,z+W)$。由同余关系，每个共有整数行恰好贡献一点。两种宽度分别至少有 $p=6$ 或 $5$ 行，余列各自至少含一点或两点。因此尚未计入额外点时已有 $F_{h}(m)$ 点。
+
+若块首的 $z$ 落在下列开区间内，其中 $l$ 为某个整数，则该块至少再贡献一点。各块起点组成公差 $D\tau$ 的等差数列。
+\begin{equation}
+  l+p+1-W < z < l+1-(D-1)\tau .
+\end{equation}
+
+宽三和宽四的有利区间长度分别大于 $0.508$ 和 $0.606$，间隙长度分别小于 $0.3+4\tau$ 和 $0.344+\tau$。若 $w\le 5$，则 $d\le 1$，至多需要两个或三个有利起点。若不足此数，相继的不利起点间距分别至多为 $10\tau$ 或 $6\tau$，无法跨过有利区间，故须同处一个间隙。但其跨度分别至少为 $5\tau (J-2)\ge w-15\tau$ 或 $2\tau (J-3)\ge w-8\tau$。因 $w>0.65$ 或 $w>0.58$ 且 $K\ge 49$，均超过间隙长度。
+
+若 $w>5$，起点总跨度 $T=D\tau (J-1)$ 至少为 $\tau (m-2D+1)$。宽三得 $T>0.998w-0.52$，宽四得 $T>0.998w-0.215$。其中至少有 $T-2$ 个完整单位周期，每周期至少含两个或六个有利起点。宽三有 $F_{3}(K)-F_{3}(m)\le d+\lceil d/5\rceil <2.604+0.03w$。宽四有 $F_{4}(K)-F_{4}(m)\le 2.5d+0.5<3.708+0.0625w$。两种情形均足以补足差额。
+
+\section{宽三、宽四的上界}
+
+\subsection{宽度为三}
+
+设 $n\ge 41$。斜率不超过 $1/2$ 时用 $(2,1)$ 坐标，写 $t=-u$，$0\le u\le 1/2$。因带宽 $W=3\sqrt{5(1+u^{2})}$，每列至多两点。由同余关系，相邻两列若各有两点，所需跨度至少为 $5+\min (2+u,3-u)=7+u\ge W$，不可能。因此列跨度为 $d$ 时点数至多为 $3(d+1)/2+1/2$。由 $d\le \sqrt{5(n^{2}+8)}$ 和 $\sqrt{n^{2}+8}\le n+4/n$，该量在 $n\ge 41$ 时小于 $5n\sqrt{2}/2$。
+
+斜率介于 $1/2$ 和一之间时取 $X=x+y$、$Y=x-y$，有 $0\le t\le 1/3$。此时 $W=3\sqrt{2(1+t^{2})}\le \sqrt{20}$，每列至多三点。相邻两列若均有三点，所需跨度至少为 $4+1-t>W$。故连续 $r$ 列至多有 $\lceil 5r/2\rceil$ 点。距离平方的整数性给出 $d^{2}\le 2n^{2}+16<(r+1)^{2}$。因此若要改善，首末列必须为零列和第 $r$ 列。
+
+设 $q$ 遍历末列纵坐标减首列纵坐标的所有可能差值。则 $q^{2}\le 16-(r^{2}-2n^{2})\le 15$，且 $q\equiv r$ 模二。中间 $r-1$ 列至多有 $\lceil 5(r-1)/2\rceil$ 点。若要改善，首末列总点数在 $r$ 为偶数时至少为三，奇数时至少为四。因此 $q$ 的极差分别至少为二或四，由奇偶性可知存在非正差与非负差。
+
+具体地，取 $q\ge 0$ 的点对，其 $U$ 跨度至少为 $r$，故 $(rt)^{2}>r^{2}-2n^{2}\ge 1$。取 $q\le 0$ 的点对得 $rt<W$。因此 $t<\sqrt{20}/58$。从假定点数减去 $2(r+1)$，知三点列至少有 $r/2-1$ 个。它们不能相邻，故跨度至少为 $r-4$，相继间距至多为六。相继三点列的中心行号相差小于 $W-4+6t<1$，所以完全相同。于是 $W>4+(r-4)t>4+1-4/r$，矛盾。
+
+\subsection{宽度为四}
+
+设 $n\ge 35$。只需考虑 $X=x+y$、$Y=x-y$、$0\le t\le 1/20$。此时 $W=4\sqrt{2(1+t^{2})}<5.664$，$d^{2}\le 2n^{2}+30<(r+1)^{2}$。每列至多三点。若超过 $3r$，就有 $r+1$ 列，按每列三点计总缺额至多为二。每种奇偶性内相继满列的距离不超过六，中心行号同奇偶且差小于 $W-4+6t<2$，因此相同。存在相邻满列，故两种中心相差一。
+
+首六列和末六列中都有两种奇偶性的满列。前端取高中心，后端取低中心，得 $5+(r-10)t<W$。因 $r\ge 50$，故 $rt<0.83$。从而 $n\sqrt{2(1+t^{2})}<r$，首末列各点对的差 $q=Y_{r}-Y_{0}$ 都须为负。两端共至少四点，故 $q$ 的极差至少为四。又 $rt-q<W<5.664$，因此最小差为 $-5$，最大差为 $-1$，两端共恰有四点，改进至多一点。现有 $rt<W-5<0.664$，取 $q=-1$ 得
+\begin{equation}
+  0<r^{2}-2n^{2}<2rt+(rt)^{2}<2.
+\end{equation}
+
+反之，若 $r^{2}-2n^{2}=1$，取 $t=1/(2r)$。对零至第 $r$ 列，在行号 $-1$ 至 4 中选同奇偶者，左端删去零行，右端删去第三行。因 $r$ 为奇数，两端所余行号分别为 $2,4$ 和 $-1,1$。所得 $3r+1$ 点的纵向跨度为 $r-t$，横向跨度至多为 $5+rt$。平方比较可知前者小于 $\sqrt{(r^{2}-1)(1+t^{2})}$，后者小于 $4\sqrt{2}$。定理 1 得证。
+
+\section{复现与范围}
+
+运行 \texttt{node verify.mjs}，将标准输出与 \texttt{results.csv} 比较。228 项全角度与 32 项受限角度计算共覆盖 392190 个开区间。有限断言构成宽三、宽四证明的一部分。宽一和宽二的计算仅作一致性复核。定理 1 不能直接代入更大的宽度。
+
+\section*{研究贡献与评议状态}
+
+杨质文发起本研究并要求公开发布。选题、论证、撰文、编程及所报告的计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{r1} H. Pfoertner. OEIS A354702. Minimum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354702}
+\bibitem{r2} H. Pfoertner. OEIS A354704. Maximum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354704}
+\bibitem{r3} The OEIS Foundation. Pell solutions, A060645 and A023039. \url{https://oeis.org/A060645}
+\bibitem{r4} Z. Yang. Lattice points in thin rectangles and exceptional lengths from Pell's equation. Online research note, v1.1, 2026. \url{https://lattice-rectangle-note.xavier-yang.chatgpt.site/}
+\bibitem{r5} Exact enumeration program linked from OEIS A354702. \url{https://oeis.org/A354702/a354702.py.txt}
+\end{thebibliography}
+\end{document}

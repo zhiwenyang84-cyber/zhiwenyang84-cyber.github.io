@@ -1,0 +1,205 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice for references.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=28mm,bottom=29mm,left=29mm,right=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,caption,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\tablename}{表}
+\renewcommand{\proofname}{证明}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 长矩形中的对角方向}\fancyhead[R]{\small 杨质文}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={长矩形中对角方向何时同时错过整点数的两个极值？},pdfauthor={杨质文},pdfsubject={Geometry of numbers}}
+\title{\bfseries\LARGE 长矩形中对角方向何时同时错过整点数的两个极值？}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 27 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+固定正整数宽度，让整数长度趋于无穷。在边界不含整点的条件下，考察长边斜率为一时，任意平移都无法达到全局最小值或最大值的长度集合。忽略有限个长度后，该集合只有三种可能，即全部长度、佩尔方程 $m^{2}-2n^{2}=1$ 正解的分母、空集。本文给出仅需比较四个平方范数的精确判据，并算出三类宽度的自然密度。证明先定位最优方向，再分析两端整点的奇偶性。
+\par\medskip\noindent\textbf{关键词\quad }数的几何，整点，佩尔方程，均匀分布
+\par\noindent\textbf{MSC 2020. }11H06, 11J71, 11K06, 52C05
+\end{abstract}
+
+\section{对角方向与极值}
+
+设整数 $n\ge h\ge 1$。在边界不含整点的条件下，任意平移和旋转 $n\times h$ 开矩形，求其中整点数的最小值和最大值，约定同文献 \cite{r1,r2}。若某方向存在一种平移达到某个极值，就称该方向达到该极值。两个极值允许使用不同平移。以 $T_{h}$ 表示长边斜率为一时两个极值均无法达到的长度集合。
+
+宽度为四时，对角方向在无穷多个长度上错过最大值，却总能达到最小值 \cite{r3}。为了区分这种现象和两个极值同时错过的情形，记
+\begin{equation}
+  P=\{n\in \mathbb{Z}  : n\ge 1, \sqrt{2n^{2}+1}\in \mathbb{Z} \}.
+\end{equation}
+
+集合 $P$ 的前几项为 $2,12,70,408$。对 $j\in \{2,5,10,13\}$，令 $r_{j}=1/\sqrt{j}$，$X_{j}=\{h\sqrt{j}\}/\sqrt{j}$，其中分子的大括号表示小数部分。置 $x=X_{2}$，$A=r_{2}$，$B=r_{5}$，$C=r_{10}$，$D=r_{13}$。若 $X_{2}$ 在四个数中最大，称对角方向在下界比较中胜出。若 $A-X_{2}$ 在四个 $r_{j}-X_{j}$ 中最大，称其在上界比较中胜出。比较均无平局。
+\begin{theorem}
+若对角方向两项比较都失利，则 $T_{h}$ 包含所有充分大的整数。若仅在上界比较中胜出、$x>1-A$ 且 $\lceil h\sqrt{2}\rceil$ 为偶数，则 $T_{h}$ 与 $P$ 的对称差有限。其余情形下 $T_{h}$ 有限。
+\end{theorem}
+
+第一类的最小宽度为 322，第二类为 59。这里给出的是宽度，尚未给出各宽度所需的长度阈值。为表述密度，置
+\begin{equation}
+  L=A-B,\qquad a=1-A,\qquad u=C-L,\qquad v=D-L.
+\end{equation}
+\begin{theorem}
+依照定理 1 的顺序，三类正整数宽度的自然密度分别为 $p,q,1-p-q$，其中
+\end{theorem}
+\begin{equation}
+  p=(u^{3}+v^{3})/(3ABC)-v^{4}/(6ABCD),
+\end{equation}
+\begin{equation}
+  q=(B-a)^{2}/(4AB)+L(C-a)^{2}/(4ABC)-p/4.
+\end{equation}
+
+三项换算为百分数约为 0.06131\%、1.90277\% 和 98.03591\%。本文沿用文献 \cite{r4} 的固定宽度方法。由于必须区分固定方向和邻近方向，下面完整给出定位论证。
+
+\section{固定宽度下的方向定位}
+
+\subsection{有理方向与主项}
+
+由对称性只考虑第一八分角。本节始终固定最小值或最大值中的一种。对本原向量 $(b,c)$，$b\ge c\ge 0$，记 $d=b^{2}+c^{2}$，$R=\sqrt{d}$，引入放大坐标
+\begin{equation}
+  X=bx+cy,\qquad Y=by-cx.
+\end{equation}
+
+每个整数行都出现，该行的列号构成模 $d$ 的一个剩余类。求最小时取 $l=\lfloor hR\rfloor$，求最大时取 $l=\lceil hR\rceil$。该方向下可选连续 $l$ 行，借助格平移使首行为零。再对连续 $\lfloor nR\rfloor$ 或 $\lceil nR\rceil$ 列的起始列号试遍 $d$ 个剩余类，即得充分大 $n$ 时该方向的极值。每个固定候选方向的主项为 $nl/R$，误差有界。若 $hR$ 为整数，充分长的边落在整数行上必经过整点，因而不允许。
+
+令 $\rho$ 为 $l/R$ 的最优值，$F$ 为取到它的方向集合。与面积系数 $h$ 相比，两种问题中对角方向的改进量都大于 $1/(4h+2)$。事实上，取 $h\sqrt{2}$ 两侧相邻整数之一作 $k$，分解 $|k^{2}-2h^{2}|\ge 1$ 即得。各有理方向的改进量均小于 $1/R$。故 $F$ 非空且有限，其中 $R$ 均为无理数并满足 $R<4h+2$。记限制在 $F$ 内的极值为 $B_{h}(n)$，全局极值为 $E_{h}(n)$。
+\begin{lemma}
+固定 $h$ 时有 $E_{h}(n)=\rho n+O_{h}(1)$。每个最优方向距 $F$ 中某方向至多 $O_{h}(1/n)$。在相应的放大坐标中，有一个长为 $nR-O_{h}(1)$ 的中间区间，每个截面都遇到相同的 $l$ 个整数行。求最大值时其余行不可能贡献整点，求最小值时所选各行的纵向开区间均被完整保留。
+\end{lemma}
+
+\subsection{截面法证明}
+\begin{proof}
+取一列收敛的最优角度，对应长度趋于无穷。任选上述有理参考角 $\alpha$，记带符号的角差为 $\delta$，$t=\tan  \delta$。两长边在 $X$ 轴上的投影交于区间 $I$，长度为 $nR \cos  \delta -hR|\sin  \delta |$。在此区间内，纵截面为 $(z,z+H)$，其中 $z=z_{0}+tX$，$H=hR/\cos  \delta$。以 $g(X)$ 表示其中整数个数。两端余块大小有界，每个水平行的计数误差至多为一，故
+\begin{equation}
+  |E_{h}(n)-(1/d)\int _{I} g(X) dX|\le nR|\sin  \delta |+O_{h,R}(1).
+\end{equation}
+
+这是因为所涉行数至多为 $nR|\sin  \delta |+O_{h,R}(1)$。若 $t\ne 0$，函数 $g$ 的周期为 $1/|t|$，均值为 $H$，末尾不足一周期的积分误差至多为 $1/|t|$。另有 $H|I|/d=hn+O_{h}(1)$。如果极限角 $\theta$ 的斜率无理，则 $|E_{h}(n)/n-h|$ 的上极限至多为 $|b \sin  \theta -c \cos  \theta |$。取斜率的连分数渐近分数可使该量任意小，与对角方向的改进量矛盾。
+
+现在以有理极限方向本身为参考。任何使 $n|t|$ 趋于无穷的子列都导致同一矛盾，故 $t=O(1/n)$。若 $hR$ 为整数，在一周期内对超出该整数的部分积分，可知不满一周期的误差至多为 $(H-hR)/|t|=O(|t|)$。当 $t=0$ 时由边界条件直接得到整数基准。这仍将给出密度 $h$。
+
+否则，充分大时 $g$ 只取 $hR$ 两侧相邻的两个整数。与 $B_{h}(n)=\rho n+O_{h}(1)$ 比较可知，参考方向必在 $F$ 中，并得到所述的 $E_{h}(n)$ 估计。因 $g-l$ 不变号，又有
+\begin{equation}
+  \int _{I} |g(X)-l| dX=O_{h}(1).
+\end{equation}
+
+记 $f'=\{H\}$。求最大值时，$z$ 的有利区间是 $(j-f',j)$，行号为 $j,\ldots ,j+l-1$。求最小值时，有利区间是 $[j,j+1-f']$，行号为 $j+1,\ldots ,j+l$。有利区间与间隙的长度均有正下界。穿过整个间隙会使上式积分至少按 $n$ 的量级增长。故去掉两端有界长度后，全段对应同一组行。
+
+求最大值时，外部各行距开截面至少为 $1-f'$。求最小值时，所选各行留有至少 $f'$ 的内部余量。两端有界区间内，延长的长边仅偏移 $O_{h}(1/n)$，相应的排除或包含关系一直保持到短边。由紧性可知各界一致成立，否则可对违反者取上述收敛子列。
+\end{proof}
+
+\section{对角方向的算术条件}
+
+\subsection{为何只需四项比较}
+
+若本原向量的平方范数 $j$ 不是完全平方数，两种改进量为 $X_{j}$ 和 $r_{j}-X_{j}$，否则均为零。前五个非平方值为 $2,5,10,13,17$。前四项不可能打平，因为相应平方根之比无理，而取整所得整数为正。
+
+若 $x\le L$，则 $A-x\ge B$，对角方向在所有有理方向中唯一赢得上界比较，此时 $x<a$。若 $x\ge B$，则它唯一赢得下界比较。在余下区间 $L<x<B$ 内，两种对角改进量均超过 $L>1/\sqrt{17}$。故在此区间中，第 1 节的比较足以确定定位引理中两个问题的胜出方向。任一项比较失利，都会产生线性差距，使充分大时对角方向无法达到相应极值。
+
+\subsection{最小值的稳定性}
+
+设对角方向唯一赢得下界比较。置 $Q=\lfloor h\sqrt{2}\rfloor$，$k=\lfloor n\sqrt{2}\rfloor$。在放大坐标 $X=x_{1}+x_{2}$、$Y=x_{2}-x_{1}$ 下，格条件为 $X\equiv Y$ 模二。精确取对角方向时，选连续行列得到最小值 $\lfloor Qk/2\rfloor$。对附近的最小摆法，引理给出连续 $Q$ 行，各行允许的列区间长度为 $S=n\sqrt{2}\sqrt{1+t^{2}}$，平移量为 $-tY$。可稍作扰动以避开端点相等的情形。
+
+相邻两行奇偶相反，共有区间长度至少为 $k$。这是因为 $k^{2}+1\le 2n^{2}$，由柯西不等式得 $k+|t|\le S$。故每对至少贡献 $k$ 点。若尚余一行，则至少贡献 $\lfloor k/2\rfloor$ 点，从而最小值保持不变。
+
+\subsection{最大值与佩尔条件}
+
+设对角方向唯一赢得上界比较。置 $Q=\lceil h\sqrt{2}\rceil$，$m=\lceil n\sqrt{2}\rceil$，$f=\{h\sqrt{2}\}$，$\tau =m|t|$，$\Delta =m^{2}-2n^{2}$。精确取对角方向时可达 $\lceil Qm/2\rceil$。在长为 $m-O_{h}(1)$ 的中间区间上，下端点 $z$ 始终留在一个长为 $f+O_{h}(1/n^{2})$ 的有利区间内。因此
+\begin{equation}
+  \tau \le f+O_{h}(1/n),\qquad S^{2}=(m^{2}-\Delta )(1+t^{2})<m^{2}.
+\end{equation}
+
+因 $\Delta \ge 1$ 且 $f<1$，严格不等式最终成立。对可能的 $Q$ 行，即使截短也按整个纵向区间计上界。若 $m$ 为偶数，每行至多 $m/2$ 点。若 $m$ 为奇数，由 $S+(Q-1)|t|<m+1$，各行总共至多覆盖 $m+1$ 个整数列。不超过 $m$ 列时，由奇偶性无法超过对角点数。
+
+若有 $m+1$ 列，首末列相距 $m$。在施加奇偶限制之前，因区间端点单调且 $S<m$，两端可用的行分属不相交的连续行段，设长度为 $i,j$。两端至多贡献 $\lceil i/2\rceil +\lceil j/2\rceil$ 点。当 $Q$ 为奇数时，由 $i+j\le Q$，此数至多为 $\lceil Q/2\rceil$。中间至多有 $Q(m-1)/2$ 点。因此只有 $m$ 奇且 $Q$ 偶时才可能改善，且至多多出一点。
+
+将相邻行逐对配好。某一对须超过 $m$ 点，由奇偶互补得 $S+|t|>m$。平方化简得 $\Delta <2\tau +\tau ^{2}$。但 $m$ 为奇数时，$\Delta$ 模八为一或七，故最终只能有 $\Delta =1$。若无穷多次改善，必有 $f\ge \sqrt{2}-1$。等号只能发生在 $h=1$，此时不可能改善 \cite{r3}。故无穷多次改善要求 $x>a$。
+
+反之，设 $Q$ 为偶数，$\Delta =1$，并取 $\sqrt{2}-1<c<f$。在第 $0,\ldots ,Q-1$ 行中选取第 $1,\ldots ,m-1$ 列所有奇偶相符的点，另取 $(0,0)$ 和奇数行上的 $(m,Y)$。共得 $Qm/2+1$ 点。对充分大的 $m$，它们在 $U=X-cY/m$、$V=Y+cX/m$ 上的跨度分别为 $m-c/m$ 和至多 $Q-1+c$。前一跨度满足
+\begin{equation}
+  (m^{2}-1)(1+c^{2}/m^{2})-(m-c/m)^{2}=2c+c^{2}-1-2c^{2}/m^{2}>0.
+\end{equation}
+
+后一跨度由 $Q-1+c<h\sqrt{2}$ 也可放入。严格余量保证可以避开边界整点。至此定理 1 得证，其中两端区间 $x\le L$ 和 $x\ge B$ 只需保证一个稳定极值。
+
+\section{三类宽度的自然密度}
+
+\subsection{两项比较同时失利}
+
+由合成域中 $\sqrt{2},\sqrt{5},\sqrt{13}$ 的独立变号可知，$1,\sqrt{2},\sqrt{5},\sqrt{10},\sqrt{13}$ 在有理数域上线性无关。由外尔定理 \cite{r5}，四个 $X_{j}$ 的极限分布为各区间 $[0,r_{j}]$ 上独立的均匀分布。把 $h\sqrt{2}$ 的小数部分换为 $h\sqrt{2}/2$ 的小数部分，还可同时记录 $\lceil h\sqrt{2}\rceil$ 的奇偶性。极限中，两种奇偶性等概率且独立于四项比较。所有比较的边界均为零测集。
+
+若两项均失利，两个胜出改进量之和大于 $A$。两者不可能来自同一指标，因为该指标的改进量之和至多为 $B$。又因 $2C<A$，两者不能都避开指标 5。所以下界与上界胜出者组成的有序对只能是 $(5,10)$、$(5,13)$ 或其逆序。对 $(5,10)$ 置 $w=X_{5}$，$y=C-X_{10}$。必须有 $w+y>A$，从而 $w>A-C>C$，$y>L$，并有 $B-w<y$。此时 $x$ 的允许比例为 $(w+y-A)/A$，$X_{13}$ 的允许比例为 $\min (1,y/D)$。先将 $w$ 从 $A-y$ 积至 $B$ 得
+\begin{equation}
+  p_{5,10}=(1/(2ABC))\int _{L}^{C} (y-L)^{2} \min (1,y/D) dy.
+\end{equation}
+
+在 $D$ 处分段可得 $p_{5,10}=u^{3}/(6ABC)-v^{4}/(24ABCD)$。对 $(5,13)$，在 $L<y<D$ 内剩余指标的允许比例始终是 $y/C$，故 $p_{5,13}=v^{3}/(6ABC)-v^{4}/(24ABCD)$。同时反射 $X_{j}\mapsto r_{j}-X_{j}$ 保持体积，并交换两种胜出者。将以上两项之和加倍即得 $p$。
+
+\subsection{佩尔型}
+
+先要求 $x>a$，暂不计奇偶性。事件 $X_{5}>x>a$ 的概率为 $(B-a)^{2}/(2AB)$。须扣除其中的双重失利，恰为下界由指标 5 胜出的双重失利。事实上，在该事件内 $A-x>B-X_{5}$，若上界失利，只能由 10 或 13 胜出。反过来，若双重失利中 5 赢得下界，则 $x>A-C>a$。应扣除的量为 $p/2$。
+
+若 $X_{5}\le x$，因 $D<a$，只有 10 能击败对角方向的下界。这要求 $a<x<C$ 且 $X_{10}>x$。因 $A-x>C$，上界胜出仅需 $x-L<X_{5}\le x$，区间长为 $L$。积分得 $L(C-a)^{2}/(2ABC)$。合并两部分再因偶性条件除以二，即证定理 2。
+
+\section{其他方向的固定宽度例外}
+
+为完整起见，下面给出文献 \cite{r4} 中定位方法的一般推论。沿用第 2 节记号，固定一种极值，令 $N_{h}$ 为满足 $E_{h}(n)\ne B_{h}(n)$ 的长度集合。
+\begin{theorem}
+除有限项外，$N_{h}$ 是有限个互不相交的序列尾部的并。各序列由方程 $k^{2}-An^{2}=c$ 的正解的第二坐标组成，通过同一佩尔单位 $\eta >1$ 生成。本节局部记号 $A$ 为非平方正整数，$c$ 仅取有限个非零整数值。若有 $J$ 个尾部，不超过 $T$ 的例外个数为 $J \log  T/\log  \eta +O_{h}(1)$。
+\end{theorem}
+\begin{proof}
+对 $i\in F$ 沿用 $R_{i},d_{i},l_{i}$。两长边投影的交集和矩形在 $X$ 轴上的总投影长度均为 $nR_{i}+O_{h}(1/n)$。除非 $nR_{i}$ 距某整数为 $O_{h}(1/n)$，交集至少含 $\lfloor nR_{i}\rfloor$ 列，总投影至多含 $\lceil nR_{i}\rceil$ 列。由引理对行的包含关系，取精确方向至少能达到倾斜摆法的效果。故出现例外要求某个 $i$ 满足上述近似。
+
+取 $L$ 为各 $l_{i}$ 的最小公倍数，$e_{i}=L/l_{i}$，$\lambda =L/\rho =e_{i} R_{i}$，$A=\lambda ^{2}$，则 $A$ 为非平方整数。必要条件为某整数 $k$ 满足 $|k-n\lambda |=O_{h}(1/n)$，故 $k^{2}-An^{2}=c$ 有界且非零。固定 $c$ 及 $k$ 模各 $e_{i} d_{i}$ 的最小公倍数 $M$ 的余数。则 $K_{i}=\lfloor k/e_{i}\rfloor$ 是 $k$ 的仿射函数，模 $d_{i}$ 的余数固定。$c$ 的符号也决定 $nR_{i}$ 相对于 $K_{i}$ 的取整方向。
+
+作格平移，将起始角点置于 $[0,d_{i})^{2}$。存在仅依赖于 $h$ 的充分大整数 $C_{0}$，使每个此类最优矩形都落在 $[-C_{0},K_{i}+C_{0}]\times [-C_{0},C_{0}]$ 内，并在闭区间 $C_{0}\le X\le K_{i}-C_{0}$ 上具有相同的连续 $l_{i}$ 行。这由引理和 $t=O_{h}(1/n)$ 得到。固定行号后，因 $l_{i}/(e_{i} d_{i})=L/A$，中段点数为 $(L/A)k$ 加常数。右端相对 $K_{i}$ 编号后，两端只有有限个候选格点。
+
+对每种行号和端点选择，可行性是半代数条件。量化角点和单位方向，限制四角在框内，并按指定状态要求两端各点严格位于内部或外部。对框内每个整数行，要求中段每个实数 $X$ 都满足相应的严格包含或排除关系。消元前先以仿射式代入 $K_{i}$，以范数方程的正根代入 $k$，不在实数上施加同余约束。由实量词消去 \cite{r6}，所得实轴子集的成员关系最终恒定。回到指定整数后，$E_{h}$ 与 $B_{h}$ 均为 $(L/A)k$ 加各自固定常数，例外与否遂稳定。
+
+取范数为一的佩尔单位的正整数次幂 $\eta$，使系数模 $M$ 为 $(1,0)$。模 $M$ 的可逆元群有限，故这样的幂存在。将 $k+n\sqrt{A}$ 乘以 $\eta$ 的整数次幂保持范数与余数。约化到 $[1,\eta )$ 后，共轭量亦有界，故只余有限个初值。每条轨道的大正项按几何级数增长。充分大时 $n\lambda$ 附近的 $k$ 唯一，故不同尾部不相交，计数结论随之成立。
+\end{proof}
+
+\section{宽度分类的有限核对}
+
+程序 \texttt{classes.mjs} 通过整数平方比较各取整量。对指标 $j$，两项检验归结为比较 $2\lfloor h\sqrt{j}\rfloor ^{2}$ 与 $j\lfloor h\sqrt{2}\rfloor ^{2}$ 及相应的向上取整式。严格阈值 $x>a$ 化为 $2(h-1)^{2}>(\lfloor h\sqrt{2}\rfloor -1)^{2}$。这一计算独立于体积积分，可核对各类个数与首例，不检验长度上的稳定性。
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{五个初始区间内的宽度分类}
+\begin{tabular}{@{}cccc@{}}\toprule
+宽度上限 & 余有限型 & 佩尔型 & 有限型 \\ \midrule
+100 & 0 & 3 & 97 \\
+1000 & 1 & 20 & 979 \\
+10000 & 8 & 190 & 9802 \\
+100000 & 64 & 1898 & 98038 \\
+1000000 & 622 & 19014 & 980364 \\
+\bottomrule\end{tabular}
+\end{minipage}
+\end{center}
+
+例如 $h=59$ 时，下界比较由 5 胜出，上界比较由 2 胜出。$h=322$ 时，下界由 13 胜出，上界由 5 胜出。运行 \texttt{node classes.mjs} 即可复现 \texttt{frequencies.csv}。
+
+\section*{研究贡献与评议状态}
+
+杨质文发起本研究并要求公开发布。选题、论证、撰文、编程及所报告的计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{r1} H. Pfoertner. OEIS A354702. Minimum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354702}
+\bibitem{r2} H. Pfoertner. OEIS A354704. Maximum lattice-point counts for rotated rectangles, 2022. \url{https://oeis.org/A354704}
+\bibitem{r3} Z. Yang. Lattice point extrema in rotating rectangles of widths one to four. Companion preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/extrema.html}
+\bibitem{r4} Z. Yang. Lattice points in thin rectangles and exceptional lengths from Pell's equation. Online research note, v1.1, 2026. \url{https://lattice-rectangle-note.xavier-yang.chatgpt.site/}
+\bibitem{r5} H. Weyl. Über die Gleichverteilung von Zahlen mod. Eins. Mathematische Annalen 77 (1916), 313–352. \url{https://doi.org/10.1007/BF01475864}
+\bibitem{r6} S. Basu, R. Pollack and M.-F. Roy. Algorithms in Real Algebraic Geometry. 2nd ed., Springer, 2006. \url{https://doi.org/10.1007/3-540-33099-2}
+\end{thebibliography}
+\end{document}

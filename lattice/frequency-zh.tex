@@ -1,0 +1,324 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{example}{例}
+\newtheorem{remark}{注}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 微小转角与一点修正}
+\fancyhead[R]{\small 杨质文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={微小转角改变矩形整点数极值的频率},pdfauthor={杨质文},pdfsubject={Geometry of numbers},pdfkeywords={整点，旋转矩形，佩尔方程，自然密度}}
+\title{\bfseries\LARGE 微小转角改变矩形整点数极值的频率}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 28 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+固定开矩形的整数宽度，在主项最优方向附近微调角度，可能使整点数的极值改变一点。本文计算这种改变在无穷多个整数长度处出现时，所对应宽度的自然密度。最小值和最大值的密度分别约为 $5.57465\%$ 和 $32.21637\%$。两种现象都发生的宽度可完全分类，其密度有闭式，约为 $0.15036\%$。在这类宽度下，两组例外长度最终分别由符号相反的佩尔方程给出，奇偶性也不同。对任意固定宽度，在同一充分大的长度处至多有一种修正。
+\par\medskip\noindent\textbf{关键词\quad }整点，旋转矩形，佩尔方程，自然密度
+\par\noindent\textbf{MSC 2020. }11H06, 11D09, 11K06, 52C05
+\end{abstract}
+\section{例外长度与宽度的分布}
+考察正整数边长为 $n\ge h$ 的开矩形。允许任意旋转和平移，要求边界上没有 $\mathbb Z^2$ 的点，约定与文献 \cite{oeis} 一致。记内部整点数的最小值和最大值为 $E_-(n,h)$ 和 $E_+(n,h)$。下文用 $\sigma=-1$ 表示求最小值，$\sigma=+1$ 表示求最大值，相应地 $[z]_\sigma$ 表示向下或向上取整。
+
+利用对称性，以本原向量 $v=(a,b)$ 表示长边的有理方向，其中 $a\ge b\ge0$。设 $D=a^2+b^2$，记
+\[
+ q_D^\sigma=[h\sqrt D]_\sigma,\qquad
+ G_D^\sigma=\sigma(q_D^\sigma/\sqrt D-h),\qquad
+ t_\sigma=\max_v G_D^\sigma.
+\]
+固定 $h$ 和 $v$，选取最优平移可得 $nq_D^\sigma/\sqrt D+O_{h,v}(1)$ 个点 \cite{directions}。若 $G_D^\sigma=t_\sigma$，就称这个方向对符号 $\sigma$ 而言为\emph{主项最优方向}。对角方向的增益为正，而每个方向的增益都小于 $1/\sqrt D$，故这样的方向只有有限个。记 $B_\sigma(n,h)$ 为限制方向在相应主项最优方向集合内、仍允许任意平移时的精确极值。
+
+本文研究微调角度能多频繁地改善该基准值。令
+\[
+ \begin{gathered} N_h=2^{22}(h+1)^{11},\qquad
+ C_\sigma(h)=\{n\in\N:n\ge N_h,\ E_\sigma(n,h)\ne B_\sigma(n,h)\},\\
+  \mathcal A_\sigma=\{h:|C_\sigma(h)|=\infty\}.\end{gathered}
+\]
+这里采用一点修正定理 \cite{correction} 给出的保守起点。在这些例外长度处，改变量恰为 $\sigma$。尽管 $C_\sigma(h)$ 中不超过 $X$ 的整数至多有 $O_h(\log X)$ 个，宽度集合 $\mathcal A_\sigma$ 仍可占相当大的比例。下文的自然密度为 $\dens S=\lim_{X\to\infty}|S\cap[1,X]|/X$。
+
+\begin{theorem}\label{th:main}
+对每个正整数宽度 $h$，集合 $C_-(h)$ 和 $C_+(h)$ 互不相交，但可以同时为无穷集。下列宽度密度存在且满足
+\begin{align*}
+ 0.05574653176 &< \dens\mathcal A_- < 0.05574653179,\\
+ 0.32216367055 &< \dens\mathcal A_+ < 0.32216367058,\\
+ 0.00150360582 &< \dens(\mathcal A_-\cap\mathcal A_+) < 0.00150360583.
+\end{align*}
+\end{theorem}
+
+例如 $h=537$ 同时属于两个宽度集合。超过上述界后，最小值恰在 $5n^2-1$ 为完全平方数时得到改善，最大值恰在 $2n^2+1$ 为完全平方数时得到改善。第~\ref{sec:both} 节证明互斥性并给出双侧修正的完整分类，第~\ref{sec:joint} 节求联合密度，第~\ref{sec:single} 和~\ref{sec:compute} 节求单侧密度，包括多个方向并列的情形。
+
+\section{两种修正为何不能出现在同一长度}\label{sec:both}
+\subsection{端列判据}
+先列出所需的一点修正定理 \cite[定理 1 和推论 1]{correction}。固定符号及相应的主项最优方向 $v$，略写 $q=q_D^\sigma$。令
+\[
+ k=[n\sqrt D]_\sigma,\quad c_v=\sigma(k^2-Dn^2),\quad F_v=1-\sqrt D\,t_\sigma,\quad
+ \alpha_j=(-ba^{-1}j\bmod D).
+\]
+此处 $D$ 非完全平方数，$c_v$ 是正整数，$0<F_v<1$，余数取在 $[0,D)$ 中。在坐标 $(ax+by,ay-bx)$ 下，第 $j$ 列的行号恰为模 $D$ 同余于 $\alpha_j$ 的整数。记
+\[
+ A_j=\#\{0\le i<q:i\in\Z,\ i\equiv\alpha_j\bmod D\},
+ \qquad W_j=\sum_{r=0}^{k-1}A_{j+r}.
+\]
+平移极值 $B_v$ 是 $W_j$ 在模 $D$ 的各个起点上的相应极值。取满足 $W_j=W_{j+1}=B_v$ 且 $A_j=A_{j+k}>0$ 的起点，记 $|\alpha_j-\alpha_{j+k}|$ 的最大值为 $g_v$，无此起点时取零。对于 $n\ge N_h$，端列判据为
+\begin{equation}\label{eq:test}
+n\in C_\sigma(h)\ \Longleftrightarrow\
+ \exists v\ \text{为主项最优方向，且}\quad B_v=B_\sigma(n,h),\qquad c_v<2g_v F_v+\sigma F_v^2.
+\end{equation}
+通过判据时总有 $1\le g_v\le D-1$ 和 $c_v<2D$。
+
+\subsection{双侧修正的分类}
+记 $x=t_-$、$y=t_+$，并定义
+\[
+ A=1/\sqrt2,\qquad B=\sqrt2-1,\qquad R=A-B,\qquad
+ u_d=\frac{\sqrt{d(d-2)}-(d-2)}{\sqrt d}\quad (d=5,10).
+\]
+对角方向的两种增益之和为 $A$，故 $x+y\ge A$。
+
+\begin{theorem}\label{th:joint}
+两个集合 $C_-(h)$ 和 $C_+(h)$ 都非空的充要条件是，存在 $d\in\{5,10\}$ 满足
+\begin{equation}\label{eq:both}
+ x=G_d^-<u_d,\qquad q_d^-\equiv0\pmod d,\qquad
+ y=G_2^+<B,\qquad q_2^+\equiv0\pmod2.
+\end{equation}
+此时两个集合均为无穷集，且对每个 $n\ge N_h$ 都有
+\[
+ n\in C_-(h)\ \Longleftrightarrow\ dn^2-1\in\mathcal Q,
+ \qquad n\in C_+(h)\ \Longleftrightarrow\ 2n^2+1\in\mathcal Q,
+\]
+其中 $\mathcal Q=\{j^2:j\in\Z\}$ 表示完全平方数集合。
+\end{theorem}
+
+\begin{proof}
+设下侧和上侧修正都曾出现，允许长度不同。每侧各选一个通过判据的方向。下侧不可能取 $D=2$，因为 $2F_v-F_v^2<1$。若下侧取 $D=5$，则 $8F_v-F_v^2>1$，从而 $x<u_5$。若上侧取 $D=5$，则必有
+\[
+ y<(4-\sqrt{10})/\sqrt5.
+\]
+事实上，若 $c_v=1$，则 $k\equiv\pm1\pmod5$。由 $\alpha_j=2j\bmod 5$ 知 $g_v\le3$，故 $F_v>\sqrt{10}-3$。若 $c_v\ge2$，由 $g_v\le4$ 得 $F_v>\sqrt{18}-4>\sqrt{10}-3$。
+
+两侧不可能都在 $D=5$ 时取得主项最优，因为该处两种增益之和为 $1/\sqrt5<A$。本原向量的范数平方中，去掉完全平方数后，$2,5$ 之后的下一项是 $10$。由
+\[
+ 1/\sqrt{10}<(4-\sqrt{10})/\sqrt5<u_5,\qquad
+ u_5+1/\sqrt{10}<A
+\]
+及 $x+y\ge A$ 可知，上侧通过判据的方向只能是对角方向。在此 $c_v<3$，而 $c_v=2$ 将使 $k$ 为偶数，从而 $g_v=0$。故 $c_v=1$，且 $g_v=1$ 要求两列点数相同，等价于 $q_2^+$ 为偶数。此时严格判据为 $y<B$。
+
+于是 $x>R=0.29289\ldots>1/\sqrt{13}$，下侧只剩 $d=5,10$。两侧都没有并列。事实上，因 $q_D^\sigma>0$，主项系数相等要求两个平方根之比为有理数，故二者有相同的无平方因子部分。任何额外的本原方向若有不同的范数，则其范数须为原范数的至少五倍，因为本原平方和不被 $4$ 或 $9$ 整除。这样的方向达不到 $x>R$ 或 $y\ge A-1/\sqrt5$。而 $2,5,10$ 在所取扇区内各只有一种表示。
+
+在下侧判据中 $F_v<1-R\sqrt d$。当 $d=5$ 时，这给出 $c_v<3$，且模五计算排除 $c_v=2$。当 $d=10$ 时，得到 $c_v<2$。两种情形均有 $c_v=1$。同余式 $k^2\equiv-1\bmod d$ 的解为 $k\equiv\pm w\bmod d$，其中 $w=\sqrt{d-1}$。因 $\alpha_j=wj\bmod d$，正间距只能是 $1$ 或 $d-1$。只有后者可通过判据。这要求余数为 $0$ 和 $d-1$ 的两列非空且点数相同，等价于 $d\mid q_d^-$。反过来，满足整除条件时所有列的点数相同，$k$ 取任一允许余数均可实现间距 $d-1$。剩余不等式 $2(d-1)F_v-F_v^2>1$ 恰为 $x<u_d$。
+
+条件 \eqref{eq:both} 下，相同的增益界保证方向唯一。$dn^2-1$ 或 $2n^2+1$ 的正整数平方根自动满足相应的取整要求，故上述检验也充分。取 $w+\sqrt d$ 的正奇数次幂及 $3+2\sqrt2$ 的正整数次幂即可分别得到无穷多解。最后，模四计算表明下侧方程要求 $n$ 为奇数，上侧方程要求 $n$ 为偶数。这也证明了定理~\ref{th:main} 中的互斥性。
+\end{proof}
+
+\section{双侧密度的闭式}\label{sec:joint}
+我们对文献 \cite{directions} 中的宽度分布稍作细化。记 $\cS$ 为所有大于一、无平方因子且能表示为两个整数平方和的整数的集合，令 $r_j=1/\sqrt j$。对互异的 $j\in\cS$，增益 $G_j^-$ 的极限联合分布为各区间 $[0,r_j]$ 上独立的均匀分布，且 $G_j^+=r_j-G_j^-$。对每个选定的 $j$，还可指定 $q_j^\sigma$ 模任意固定整数 $L_j\ge1$ 的余数。该余数均匀分布，并与增益及其他指标的取值独立。每个指标只指定一个符号。
+
+事实上，对任意有限多个指标，由不同无平方因子整数的平方根的线性无关性，$1$ 与各 $\sqrt j/L_j$ 在有理数域上线性无关。由外尔判别法 \cite{weyl}，向量 $(h\sqrt j\bmod L_j)_j$ 在相应的长方体内均匀分布。将各坐标分成整数部分和小数部分即得断言。检验主项最优方向时只需比较这些指标。每个非完全平方的本原平方和 $D$ 都可写成 $m^2d$，其中 $d\in\cS$，且取整给出 $G_D^\sigma\le G_d^\sigma$。相关的两平方和定理与约化细节见文献 \cite{directions}。
+
+\begin{proposition}\label{prop:formula}
+对 $d=5,10$ 置 $z_d=u_d-R$。联合密度为 $P_5+P_{10}$，其中
+\begin{align}
+ P_5&=\frac1{\sqrt{10}}\left(\frac{z_5^2}2-\frac{\sqrt{10}}6(r_{10}-R)^3\right),\label{eq:p5}\\
+ P_{10}&=\frac1{\sqrt{20}}\left((\sqrt5 A-1)\frac{z_{10}^2}2+\frac{\sqrt5}6 z_{10}^3\right).\label{eq:p10}
+\end{align}
+\end{proposition}
+\begin{proof}
+两个选定增益 $x=G_d^-$ 和 $y=G_2^+$ 的联合密度为 $\sqrt{2d}$，两个余数条件贡献因子 $1/(2d)$。与这两个指标在相反符号下的增益比较，只需 $x+y>A$，边界为零测集。因此积分权重为 $1/\sqrt{2d}$，区域为
+\[
+ R<x<u_d,\qquad A-x<y<B.
+\]
+两坐标均超过 $r_{13}$，因此只剩一个指标需要检验。当 $d=5$ 时，$y>A-u_5>r_{10}$，故指标 $10$ 贡献因子 $\min(1,\sqrt{10}\,x)$。去掉此因子后的积分为面积 $z_5^2/2$。减去损失量 $\sqrt{10}\int_R^{r_{10}}(x-R)(r_{10}-x)\,dx$ 并乘以权重，即得式 \eqref{eq:p5}。当 $d=10$ 时，两坐标均小于 $r_5$。$G_5^-$ 的允许区间为 $[r_5-y,x]$，所以剩余因子为 $\sqrt5(x+y)-1$。先对 $y$ 积分即得式 \eqref{eq:p10}。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=64cm,y=35cm,shift={(-.29,-.30)}]
+\fill[inkblue!10] (.292893219,.414213562)--(.390410021,.414213562)--(.390410021,.316696760)--cycle;
+\fill[copper!28] (.292893219,.414213562)--(.316227766,.414213562)--(.316227766,.390879015)--cycle;
+\draw[inkblue,line width=.9pt] (.292893219,.414213562)--(.390410021,.414213562)--(.390410021,.316696760)--cycle;
+\draw[copper,dashed] (.316227766,.414213562)--(.316227766,.310);
+\draw[->] (.286,.31)--(.401,.31) node[right]{$x$};
+\draw[->] (.286,.31)--(.286,.43) node[above]{$y$};
+\draw (.286,.414213562) node[left]{$B$}--(.288,.414213562);
+\foreach \v/\t in {.292893219/R,.316227766/r_{10},.390410021/u_5}
+ \draw (\v,.310)--(\v,.307) node[below]{$\t$};
+\node at (.354,.393) {$1$};
+\node[rotate=-28.7] at (.335,.355) {$x+y=A$};
+\node at (.34,.434) {$d=5$};
+\end{scope}
+\begin{scope}[shift={(8.45,0)}]
+\fill[inkblue!10] (.41,4)--(5,4)--(5,.55)--cycle;
+\draw[inkblue,line width=.9pt] (.41,4)--(5,4)--(5,.55)--cycle;
+\draw[->] (.09,.35)--(5.55,.35) node[right]{$x$};
+\draw[->] (.09,.35)--(.09,4.55) node[above]{$y$};
+\draw (.09,4) node[left]{$B$}--(.19,4);
+\draw (.41,.35)--(.41,.245) node[below]{$R$};
+\draw (5,.35)--(5,.245) node[below]{$u_{10}$};
+\node at (3.35,3.34) {$\sqrt5(x+y)-1$};
+\node[rotate=-36.9] at (2.32,2.26) {$x+y=A$};
+\node at (2.75,4.69) {$d=10$};
+\end{scope}
+\end{tikzpicture}
+\caption{两处积分区域采用不同的坐标比例。左图深色角区内通过剩余比较的概率为 $\sqrt{10}\,x$。右图中该概率在整个三角形内变化。}
+\end{figure}
+
+数值为 $P_5=0.00150147058\ldots$ 和 $P_{10}=0.00000213524\ldots$。程序 \texttt{dual.py} 对前一百万个宽度进行独立检验。对每个宽度，程序枚举本原主项最优方向，检验所有端列余数及所有满足 $c_v\equiv\sigma k^2\bmod D$ 且低于严格阈值的正整数 $c_v$。即使尚未处理并列，也未证明相应的范数方程有解，这仍给出必要条件。每个通过双侧检验的宽度在两侧各有唯一的最优方向，且通过的所有余数均可由定理~\ref{th:joint} 中的佩尔方程解族实现。$d=5$ 时共有 $1\,504$ 个宽度，最小为 $537$。$d=10$ 时只有 $116\,214$、$530\,621$ 和 $665\,957$。
+
+\section{各增益区间上的有限计算}\label{sec:single}
+以下固定一个符号。记 $t=t_\sigma$，用 $d\in\cS$ 表示相应的胜出无平方因子部分。因不同无平方因子整数的平方根之比为无理数，$d$ 唯一。置 $Q=q_d^\sigma$。对每个满足 $D=m^2d$ 的本原方向 $v$，取整给出
+\begin{equation}\label{eq:tie}
+v\ \text{为主项最优方向}\quad\Longleftrightarrow\quad
+ q_D^\sigma=mQ\quad\Longleftrightarrow\quad t<1/(m\sqrt d).
+\end{equation}
+固定截断值 $T>2$。先考虑 $t>1/\sqrt T$ 的宽度，此时所有主项最优方向的范数平方都小于 $T$。对每个可能的 $d$，由式 \eqref{eq:tie} 中的 $1/(m\sqrt d)$ 将 $(1/\sqrt T,1/\sqrt d)$ 分段。每个所得区间 $I=(a_I,b_I)$ 上，与该 $d$ 对应的主项最优方向集合 $V$ 保持不变。端点对应的宽度密度为零。记
+\[
+ L=\lcm_{v\in V}(m d).
+\]
+
+\subsection{纵向取整的同步性}
+某个方向上的小范数 $c_v$ 本身只保证 $n\sqrt d$ 接近分母为 $m$ 的有理数。下面证明有贡献的有理数必为整数。
+
+\begin{lemma}\label{lem:align}
+在固定区间与固定 $d$ 下，宽度充分大时，每个充分大的例外长度均满足
+\begin{equation}\label{eq:norm}
+ \ell=[n\sqrt d]_\sigma,\qquad
+ 0<c=\sigma(\ell^2-dn^2)<2d,\qquad
+ [n\sqrt D]_\sigma=m\ell\quad(v\in V).
+\end{equation}
+反过来，若充分大的正整数 $\ell,n$ 满足式 \eqref{eq:norm} 中的范数条件，则所列取整关系全部成立。
+\end{lemma}
+\begin{proof}
+取一个通过检验的方向 $v$，设其乘数为 $m$，并令 $k=[nm\sqrt d]_\sigma$。由 $c_v<2D$，有理数 $k/m$ 与 $n\sqrt d$ 相差 $O_T(1/n)$，且在符号 $\sigma$ 指定的一侧。每个长为 $D$ 列的周期包含 $q_D^\sigma=mQ$ 个点。因每列点数之差至多为一，部分周期的点数与均值相差至多 $D$。于是 $|B_v-Qk/(md)|\le D$。乘数为一的主项最优方向取平移极值后，在所求极值的意义下至少和均值 $Q\ell/d$ 一样好。
+
+若 $m\nmid k$，则对充分大的 $n$，向整数取整给出 $\sigma(\ell-k/m)\ge1/m$。后一方向将比 $v$ 至少改善 $Q/(md)-D$ 个点，该量在宽度充分大时为正。这与 $B_v=B_\sigma$ 矛盾。因此 $k=m\ell$，将 $c_v$ 除以 $m^2$ 即得式 \eqref{eq:norm} 中的范数条件。只要该条件成立，$\ell-n\sqrt d$ 的符号为 $\sigma$，大小为 $O_T(1/n)$。对充分大的 $n$，乘以任一所列乘数后，所需的取整关系依然成立。
+\end{proof}
+
+\subsection{每个宽度余数的阈值}
+在式 \eqref{eq:norm} 下，对于充分大的 $h$，给定 $Q,\ell$ 模 $L$ 的余数，就可确定各 $B_v$ 的次序和所有间距 $g_v$。事实上，置 $r=Q\bmod(md)$、$s=\ell\bmod(md)$，将每列点数减去 $\lfloor Q/(md)\rfloor$，得到周期为 $D$ 的序列 $\mathbf1_{\alpha_j<mr}$。若 $U_v$ 为这个序列中连续 $ms$ 项之和的相应极值，则
+\begin{equation}\label{eq:window}
+ dB_v-Q\ell=dU_v-rs.
+\end{equation}
+恢复完整周期和每列减去的点数即可得到此式。两种计算的最优起点相同。宽度充分大时原来的各列都非空，故间距检验只需使用余数。
+
+对每个余数 $s_0\bmod L$，用 $c(s_0)$ 表示满足如下条件的最小正整数 $c<2d$。方程 $\ell^2-dn^2=\sigma c$ 有正整数解且 $\ell\equiv s_0\bmod L$。不存在这样的解时跳过该余数。只要存在一个解，就可乘以范数为一且在 $\Z[\sqrt d]$ 中模 $L$ 同余于 $1$ 的大于一的单位的各次幂，得到同余类内任意大的解 \cite{pell}。这样的单位可由佩尔方程的正解取适当次幂得到，因为模 $L$ 的单位群有限。
+
+固定 $Q\equiv r_0\bmod L$。对每个保留的 $s_0$，只考虑式 \eqref{eq:window} 中达到最优值的方向，并记 $c=c(s_0)$、$g=g_v$。若 $m^2c\ge2g+\sigma$，则略去本项。否则令
+\[
+ \tau(v,c,g)=
+ \frac{1+\sigma\bigl(g-\sqrt{g^2+\sigma m^2c}\bigr)}{m\sqrt d}.
+\]
+取各方向和各余数所得数值的最大值为 $\tau_{r_0}$，空集时取零。因 $F_v=1-m\sqrt d\,t$、$c_v=m^2c$，严格判据等价于 $t<\tau(v,c,g)$。固定 $s_0$ 时，更大的 $c$ 只会增加通过检验的难度。于是由引理~\ref{lem:align} 和上述余数论证，在此区间与该 $d$ 下，除了有限多个宽度外，
+\begin{equation}\label{eq:width}
+ h\in\mathcal A_\sigma\quad\Longleftrightarrow\quad t<\tau_{Q\bmod L}.
+\end{equation}
+
+\subsection{密度公式}
+仍记 $r_j=1/\sqrt j$，其中 $j\in\cS$。令
+\[
+ f_{d,T}(t)=\sqrt d\!
+ \prod_{\substack{j\in\cS,\ j\le T\\j\ne d}}\min(1,t\sqrt j),
+ \qquad H(T)=\prod_{\substack{j\in\cS\\j\le T}}\sqrt{j/T}.
+\]
+对 $\cS$ 中每个 $d<T$ 和该 $d$ 的每个区间 $I$，计算
+\begin{equation}\label{eq:mass}
+ P_\sigma(d,I)=\frac1L\sum_{r_0=0}^{L-1}
+ \int_{a_I}^{\min(b_I,\tau_{r_0})} f_{d,T}(t)\,dt,
+\end{equation}
+其中空区间贡献为零。记各项之和为 $S_\sigma(T)$。
+
+\begin{proposition}\label{prop:truncation}
+两个单侧密度均存在，且满足
+\[
+ S_\sigma(T)\le\dens\mathcal A_\sigma\le S_\sigma(T)+H(T).
+\]
+\end{proposition}
+\begin{proof}
+当 $t>1/\sqrt T$ 时，只需比较有限乘积中的其他增益。由第~\ref{sec:joint} 节的联合分布和式 \eqref{eq:width} 得式 \eqref{eq:mass}。恰好落在区间端点或阈值上的情形密度为零。未计入的宽度的所有增益均不超过 $1/\sqrt T$，这一事件的密度为 $H(T)$。因此对任意 $T$，上密度与下密度之差至多为 $H(T)\le\sqrt{2/T}$。存在性及所述界随之成立。
+\end{proof}
+
+\section{数值界与检验}\label{sec:compute}
+程序 \texttt{tilt.py} 用整数和有理数运算计算命题~\ref{prop:truncation} 的界。取 $T=240$，保留 $46$ 个无平方因子指标。只有 $d=2,5$ 允许大于一的乘数，且该乘数只能是 $5$。同一范数平方对应的不同表示分别检验，例如 $65$ 对应 $(8,1)$ 与 $(7,4)$。
+
+计算 $c(s_0)$ 时，用连分数选取范数为 $1$ 或 $-1$ 的单位 $\eta=X+Y\sqrt d>1$，其中 $X,Y>0$。将绝对范数为 $c$ 的解乘以 $\eta$ 的适当整数次幂，允许负次幂，可使
+\[
+ \sqrt{c/\eta}\le\ell+n\sqrt d<\sqrt{c\eta}.
+\]
+共轭数的绝对值至多为 $\sqrt{c\eta}$，故 $|n|\le\sqrt{c\eta/d}<\sqrt{4X+2}$。枚举满足该界、$0<|\ell^2-dn^2|<2d$ 及 $\ell+n\sqrt d>0$ 的有符号初始解。反复乘以 $\eta$，记录 $(\ell\bmod L,n\bmod L,\operatorname{sgn}(\ell^2-dn^2))$ 直到回到初态。因变换可逆，循环也覆盖负次幂。共轭数的绝对值趋于零，故每个状态都能在任意大的正整数解中再次出现。因此每个余数和符号只保留最小绝对范数即可精确计算。
+
+程序取 $U=10^{32}$，用整数平方根将 $\sqrt j$ 夹在 $\lfloor U\sqrt j\rfloor/U$ 与下一个网格点之间，并对各阈值向外取界。将 $f_{d,T}$ 中的平方根分别换成下界和上界，得到上下界函数。在相邻倒数分点间这些函数均为单项式。逐段精确积分，将结果向外取整到同一网格，再用相反方向的两个累积积分界相减。
+\begin{table}[htbp]
+\centering\small
+\caption{式 \eqref{eq:mass} 的部分贡献，四舍五入至小数点后十位。乘数列给出相应区间上的最大乘数。}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & 乘数 & 最小值 & 最大值\\
+\midrule
+ 2 & 1 & 0.0000000000 & 0.0957507096\\
+ 2 & 5 & 0.0000001595 & 0.0000253090\\
+ 5 & 1 & 0.0322951638 & 0.1274459244\\
+ 5 & 5 & 0.0000000111 & 0.0000000286\\
+10 & 1 & 0.0101851345 & 0.0465115222\\
+13 & 1 & 0.0088465496 & 0.0303249289\\
+17 & 1 & 0.0025680987 & 0.0132524202\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+输出文件 \texttt{tilt.csv} 给出 $H(240)<2.2061\cdot10^{-11}$。加入此尾项之前，有限和满足
+\begin{align*}
+ 0.0557465317660 &< S_-(240)<0.0557465317661,\\
+ 0.3221636705514 &< S_+(240)<0.3221636705515.
+\end{align*}
+结合命题~\ref{prop:formula}，这就得到定理~\ref{th:main} 的各个界。两个单侧密度相差较大。虽然两侧主项最优方向的分布相同 \cite{directions}，但端列的严格判据不同。特别地，对角方向独占主项最优时，给上侧密度贡献了近十个百分点，而对下侧密度没有贡献。
+
+
+\section*{研究贡献与评议状态}
+杨质文发起研究并要求公开发布。选题、推导与复核、撰稿、编程和计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+
+\bibitem{oeis} H. Pfoertner. Integer lattice points in rotated rectangles. The On-Line Encyclopedia of Integer Sequences, A354702 and A354704 (2022). \url{https://oeis.org/A354702}, \url{https://oeis.org/A354704}.
+\bibitem{directions} Z. Yang. How often is a direction optimal for lattice points in long rectangles? Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/directions.pdf}.
+\bibitem{correction} Z. Yang. A one-point correction for lattice counts in long rectangles and exact extrema at width five. Preprint, 2026. \url{https://zhiwenyang84-cyber.github.io/lattice/correction.pdf}.
+\bibitem{weyl} H. Weyl. \"Uber die Gleichverteilung von Zahlen mod. Eins. \emph{Math. Ann.} \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}.
+\bibitem{pell} E. J. Barbeau. \emph{Pell's Equation}. Problem Books in Mathematics. Springer, New York, 2003. \url{https://doi.org/10.1007/b97610}.
+
+\end{thebibliography}
+\end{document}

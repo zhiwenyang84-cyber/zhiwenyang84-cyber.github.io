@@ -1,0 +1,329 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice, or latexmk -xelatex.
+\documentclass[UTF8,11pt,a4paper,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[a4paper,top=26.5mm,bottom=27.5mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,caption,fancyhdr}
+\usepackage{graphicx,tikz,xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\definecolor{inkblue}{HTML}{184B65}
+\definecolor{copper}{HTML}{984824}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\qq}{\quad}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\dens}{dens}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\newtheorem{example}{例}
+\newtheorem{remark}{注}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 旋转游走中固定高度的访问次数}
+\fancyhead[R]{\small 杨质文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={一族二次无理旋转游走中固定高度的访问次数},pdfauthor={杨质文},pdfsubject={Irrational rotations and continued fractions},pdfkeywords={无理旋转，访问次数，连分数，生成函数}}
+\title{\bfseries\LARGE 一族二次无理旋转游走中固定高度的访问次数}
+\author{杨质文}
+\date{\small 预印本，2026 年 12 月 28 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+对正整数 $b$，令 $\alpha=\sqrt{b^2+1}-b$，考察 $(-1)^{\lfloor j\alpha\rfloor}$ 的部分和。本文统计从时刻零开始的任意前缀中访问各个固定非负高度的次数。相对于访问零点的次数，高度 $k$ 的访问次数按 $(\log N)^k$ 的显式常数倍增长。利用有理生成函数可求出渐近分数分母所对应前缀的完整高度分布。数位展开给出零点计数中精确的连续周期因子，并由此得到各固定高度计数的尖锐上下极限。文中还导出三个 OEIS 条目中的首次到达及零点公式，说明它们与 Bruin 和 Fokkink 已有结果的关系。
+\par\medskip\noindent\textbf{关键词\quad }无理旋转，访问次数，连分数，生成函数
+\par\noindent\textbf{MSC 2020. }11K38, 11B85, 11A55, 37E10
+\end{abstract}
+\newcommand{\coeff}{\operatorname{coeff}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Hc}{\mathcal H}
+\newcommand{\Zc}{\mathcal Z}
+\newcommand{\vc}{\vphantom{\big|}}
+\section{任意截止时刻前的访问次数}
+设 $b$ 为正整数，置
+\[
+ a=2b,\qquad s=\sqrt{b^2+1},\qquad \alpha=s-b,\qquad
+ \beta=s+b=\alpha^{-1},\qquad \lambda=\beta^2 .
+\]
+考察如下游走及其访问次数
+\begin{equation}\label{eq:walk}
+ S(0)=0,\qquad S(n)=\sum_{j=1}^n(-1)^{\lfloor j\alpha\rfloor},\qquad
+ C_k(N)=\#\{0\le n<N:S(n)=k\}.
+\end{equation}
+每一步取决于 $j\alpha/2$ 的小数部分落在单位圆的哪一半。固定起点为零，每个非空前缀都计入时刻零。取 $b=1$ 时，游走从以下各项开始
+\[
+ 0,\ 1,\ 2,\ 1,\ 0,\ 1,\ 2,\ 3,\ 2,\ 1,\ 2,\ 3,\ 4,\ 3,\ 2,\ 3,\ 4,\ldots .
+\]
+在前一百万项中，高度零出现 $192$ 次，高度四出现 $45\,232$ 次。不同高度的访问次数如何增长？
+
+\begin{theorem}\label{th:ratio}
+记 $L=\log_\lambda N$，$c=2b/(b+1)$。当 $N\to\infty$ 时，对整数 $1\le k\le\sqrt L$ 一致地有
+\begin{equation}\label{eq:ratio}
+ \frac{C_k(N)}{C_0(N)}
+ =\frac{(cL)^k}{k!}\left(1+O_b\left(\frac{k^2}{L}\right)\right).
+\end{equation}
+特别地，若 $k=o(\sqrt L)$，则相对误差趋于零。
+\end{theorem}
+
+\begin{theorem}\label{th:profile}
+置 $D=b+1$，$\delta=\log_\lambda D$，$B=b\lambda/(\lambda-1)$。存在可显式给出的周期为一的连续函数 $\Phi$，使得
+\begin{equation}\label{eq:profile}
+ C_0(N)=(sN)^\delta\Phi(\log_\lambda(sN))\qquad(N\in\N,\ N\ge1).
+\end{equation}
+对每个固定的 $k\ge0$，当 $N\to\infty$ 时，下式的下极限和上极限
+\[
+ \frac{k!\,C_k(N)}{(sN)^\delta(c\log_\lambda N)^k}
+\]
+分别为 $1/D$ 和 $B^{-\delta}$，即 $\Phi$ 的最小值和最大值。
+\end{theorem}
+
+\subsection{相关工作}
+当 $b=1$ 时，游走即为 OEIS A348295。关于其首次到达和零点的猜想公式见 A084068 和 A348299 \cite{oeis}。Bruin 和 Fokkink 在更广的情形下用数位刻画了零点和纪录 \cite[定理 9 和 11]{bruin}。他们的旋转数在这里为
+\[
+ \xi=\alpha/2=[0;\overline{4b,b}],
+\]
+因此可直接应用他们的结果。第~\ref{sec:records} 节用分块法直接证明相应公式及取上整递推式。Adamczewski \cite{adam} 报告了用佩尔数平移证明 A348295 无界的方法。Fokkink \cite[定理 1.1]{fokkink} 刻画了二次无理旋转中固定高度访问集合的自动性。Aaronson、Bromberg 和 Nakada \cite{aaron} 研究了偏差游走中访问分布生成函数的转移关系。Dolgopyat 和 Sarig \cite{sarig} 研究了偏差的访问频率之比及时间局部极限定理，他们的记号满足 $D_{n+1}(\xi)=(1+S(n))/2$。本文着重考察式 \eqref{eq:walk} 在任意截止时刻的高度计数之比，包括高度增长时的情形，并求出振荡的精确幅度。
+
+\section{分块结构}
+定义 $P_0=0$，$P_1=1$，$P_{i+2}=aP_{i+1}+P_i$。则 $\alpha=[0;\overline a]$ 的渐近分数为 $p_i/q_i=P_i/P_{i+1}$，其中 $i\ge0$。记
+\[
+ v_r=P_{2r},\qquad u_r=P_{2r+1},\qquad H_r=ar .
+\]
+特别地，$v_0=0$，$u_0=1$，$v_{r+1}=a u_r+v_r$，$u_{r+1}=a v_{r+1}+u_r$。
+
+\begin{lemma}\label{le:shift}
+对 $i\ge0$ 及 $0\le j<q_{i+1}$，有
+\begin{equation}\label{eq:shift}
+ S(q_i+j)=S(q_i)+(-1)^iS(j).
+\end{equation}
+此外，$S(u_r)=1$ 且 $S(v_r)=H_r$。
+\end{lemma}
+\begin{proof}
+由递推式，$q_i\alpha-p_i=(-1)^i\alpha^{i+1}$，且相邻两对 $(q_i,p_i),(q_{i+1},p_{i+1})$ 的行列式为 $\pm1$。对任意 $0<l<q_{i+1}$ 及整数 $m$，将 $(l,m)$ 按此基展开，记其整数系数为 $x,y$。若 $y\ge1$ 则 $x\le-1$，若 $y\le0$ 则 $x\ge1$。故
+\[
+ |l\alpha-m|=\alpha^{i+1}|x-\alpha y|\ge\alpha^{i+1}.
+\]
+给 $l\alpha$ 加上 $q_i\alpha-p_i$ 不会越过整数，且终点为无理数。因此 $\lfloor(q_i+l)\alpha\rfloor=p_i+\lfloor l\alpha\rfloor$。由 $p_i\equiv i\bmod2$，求和即得式 \eqref{eq:shift}。置 $q_{-1}=0$，将 $q_{i+1}=a q_i+q_{i-1}$ 用此恒等式逐次展开，得
+\[
+ S(q_{i+1})=\left(\sum_{l=0}^{a-1}(-1)^{il}\right) S(q_i)+S(q_{i-1}).
+\]
+当 $i$ 为偶数时系数为 $a$，为奇数时系数为零。结合 $S(0)=0$ 和 $S(1)=1$ 即得结论。
+\end{proof}
+
+以 $\mathcal U_r,\mathcal V_r$ 分别记 $0\le n<u_r$ 和 $0\le n<v_r$ 时依次列出的高度 $S(n)$ 所成的字。对第 $r$ 层的字，加星号表示将每个元素 $x$ 换成 $H_r-x$，顺序保持不变。加 $j$ 表示给所有元素加 $j$。从左到右连接各字，以幂表示重复，由引理得
+\begin{equation}\label{eq:block}
+\begin{aligned}
+ \mathcal V_{r+1}
+ &=\mathcal U_r\,(\mathcal U_r+1)\cdots(\mathcal U_r+a-1)\,(\mathcal V_r+a),\\
+ \mathcal U_{r+1}
+ &=(\mathcal V_{r+1}\,\mathcal V_{r+1}^{*})^b\,\mathcal U_r .
+\end{aligned}
+\end{equation}
+第一行逐次平移 $u_r$。第二行每次平移 $v_{r+1}$ 都将高度关于 $H_{r+1}/2$ 反射。初值为 $\mathcal U_0=(0)$，$\mathcal V_0$ 为空字。由归纳，$\mathcal U_r$ 的取值范围为 $[0,H_r]$，而 $r\ge1$ 时 $\mathcal V_r$ 的取值范围为 $[0,H_r-1]$。事实上第一行把上界延伸至 $H_r+a-1$，第二行的首个反射副本达到 $H_r+a$。
+
+\section{有理生成函数与系数估计}
+对任一字 $\mathcal W$，定义其多项式为 $\sum_{x\in\mathcal W}z^x$，每个重复元素分别计入。第 $r$ 层的四个多项式记为 $U_r,V_r,U_r^*,V_r^*$。置
+\[
+ \begin{aligned}
+ A(z)&=1+z+\cdots+z^{a-1},\\
+ T(z)&=D(1+z^a)+a(z+\cdots+z^{a-1}),\\
+ \Delta(t,z)&=1-T(z)t+z^a t^2.
+ \end{aligned}
+\]
+\begin{proposition}\label{pr:gen}
+四个生成函数有共同分母，具体为
+\begin{equation}\label{eq:gen}
+ \sum_{r\ge0}t^r\big(U_r,V_r,U_r^*,V_r^*\big)
+ =\frac{\big(1-z^a t,\ tA(z),\ 1-t,\ tzA(z)\big)}{\Delta(t,z)} .
+\end{equation}
+特别地，$C_0(u_r)=D^r$ 且 $C_1(u_r)=arD^{r-1}$。当 $b=1$ 时分母为 $1-2(1+z+z^2)t+z^2t^2$。
+\end{proposition}
+\begin{proof}
+用去掉下标的相应字母表示关于 $t$ 的级数。将式 \eqref{eq:block} 分别用于原计数与反射计数，得到
+\[
+ \begin{aligned}
+ V&=tA(z)U+tz^a V, & V^*&=tzA(z)U^*+tV^*,\\
+ U&=1+b(V+V^*)+tU, & U^*&=1+b(V+V^*)+tz^a U^* .
+ \end{aligned}
+\]
+第一个反射等式中，各个 $\mathcal U_r^*$ 副本的平移量依次为 $a,a-1,\ldots,1$，末尾 $\mathcal V_r^*$ 的平移量为零。第二行两式移项后有公共分子 $1+b(V+V^*)$。消去该项并利用 $(1-t)(1-z^at)-bt(1+z)A(z)=\Delta(t,z)$，即得式 \eqref{eq:gen}。
+\end{proof}
+
+\subsection{从完整分块到任意截止时刻}
+定义 $G_N(z)=\sum_{0\le n<N}z^{S(n)}$。以 $\Lambda(z)$ 和 $\Lambda_2(z)$ 表示方程 $x^2-T(z)x+z^a=0$ 的两个根，在 $z=0$ 时分别取值 $D$ 和 $0$。在零点附近充分小的闭圆盘上，两根解析且相异。将圆盘缩小，使某个 $\epsilon>0$ 满足 $|\Lambda|>1+\epsilon$ 及 $|\Lambda_2|<1$。将式 \eqref{eq:gen} 作部分分式分解，或用它导出的二阶递推，得到
+\begin{equation}\label{eq:root}
+ |U_j|+|V_j|+|U_j^*|+|V_j^*|\ll_b|\Lambda(z)|^j .
+\end{equation}
+
+取 $r$ 使 $u_r\le N<u_{r+1}$。将式 \eqref{eq:block} 第一行及其反射式代入第二行，即可把 $\mathcal U_{r+1}$ 展开为第 $r$ 层的字。每个新字都是四种类型之一加上非负整数。由命题~\ref{pr:gen} 证明中的四个等式，从任一类型开始也有相同性质。每次展开至多产生 $a(a+1)+1$ 个字。一个前缀至多在最后留下一个不完整的字。下一层仅展开这个字，逐层继续。由此，$G_N$ 表为各层 $j\le r$ 的完整多项式之和，每层至多 $a(a+1)+1$ 项，各项乘以 $z$ 的非负整数次幂。
+
+由于 $u_r=(\beta\lambda^r+\alpha\lambda^{-r})/(2s)$，有 $r=L+O_b(1)$。取上述圆盘包含于 $|z|<1$ 内，对式 \eqref{eq:root} 求和得 $|G_N(z)|\ll_b|\Lambda(z)|^r$。又有 $C_0(N)\ge D^r$。取在原点值为零的解析对数，定义
+\[
+ f(z)=\log\!\left(\frac{\Lambda(z)}D\right),\qquad
+ B_N(z)=\frac{G_N(z)}{C_0(N)}\exp(-L f(z)).
+\]
+则 $B_N(0)=1$，且各个 $B_N$ 在圆盘上一致有界。由根所满足的方程可得
+\begin{equation}\label{eq:taylor}
+ f(z)=cz+\nu z^2+O_b(z^3),\qquad
+ \nu=\begin{cases}1/4& b=1,\\2b/(b+1)^2& b\ge2.\end{cases}
+\end{equation}
+事实上 $\Lambda=T-z^a/\Lambda$，右侧第二项仅在 $a=2$ 时影响二次项系数。
+
+\subsection{定理~\ref{th:ratio} 的证明及平方根尺度上的过渡}
+对 $H(z)=\sum h_jz^j$ 记 $\|H\|_x=\sum|h_j|x^j$。取 $x=k/(cL)$，则
+\begin{equation}\label{eq:maj}
+ \left|\frac{[z^k]e^{cLz}H(z)}{(cL)^k/k!}\right|\le\|H\|_x ,
+\end{equation}
+此式来自 $k!/(k-j)!\le k^j$。当 $x$ 充分小时，柯西估计给出 $\|B_N-1\|_x\ll_b x$ 及 $\|f-cz\|_x\ll_b x^2$。利用范数的次乘性，对 $1\le k\le\sqrt L$ 有
+\[
+ \big\|B_N e^{L(f-cz)}-1\big\|_x
+ \le(1+O_b(x))\exp(O_b(Lx^2))-1
+ \ll_b k^2/L.
+\]
+应用式 \eqref{eq:maj} 即证定理~\ref{th:ratio}。
+
+\begin{corollary}\label{co:crossover}
+若 $k/\sqrt L\to y$，其中 $0\le y<\infty$，则
+\[
+ \frac{k!\,C_k(N)}{C_0(N)(cL)^k}\longrightarrow \exp(\nu y^2/c^2).
+\]
+\end{corollary}
+\begin{proof}
+当 $y=0$ 时由定理即得，其中 $k=0$ 时显然。否则，由式 \eqref{eq:taylor} 及 $Lx^2=O_{b,y}(1)$，知 $B_N e^{L(f-cz)}-e^{L\nu z^2}$ 在式 \eqref{eq:maj} 中的范数为 $O_{b,y}(x+Lx^3)=o(1)$。保留二次指数项后，归一化系数为
+\[
+ \sum_{j=0}^{\lfloor k/2\rfloor}
+ \frac{(\nu/c^2)^j}{j!}\frac{k!}{(k-2j)!\,L^j}.
+\]
+对固定的 $j$，最后一个因子趋于 $y^{2j}$，且不超过 $(k^2/L)^j$。指数级数给出可求和的控制项。
+\end{proof}
+
+\section{首次到达时刻和零点的数位表示}\label{sec:records}
+为确定定理~\ref{th:ratio} 中的因子 $C_0(N)$，需要按递增顺序列出零点。先从式 \eqref{eq:block} 直接导出文献 \cite{bruin} 中首次到达与零点描述在本族中的形式。
+
+\begin{proposition}\label{pr:zeros}
+对 $r\ge0$ 及 $0\le j<a$，首次到达高度 $ar+j$ 的时刻为 $v_r+j u_r$。将零点从 $Z(0)=0$ 开始递增编号。对 $D$ 进制展开 $m=\sum_{i\ge1}e_iD^{i-1}$，有
+\begin{equation}\label{eq:digits}
+ Z(m)=\sum_{i\ge1}e_i w_i,\qquad
+ w_i=2v_i=\frac{\lambda^i-\lambda^{-i}}s .
+\end{equation}
+等价地，对 $0\le e\le b$ 有
+\begin{equation}\label{eq:ceiling}
+ Z(Dm+e)=\lceil\lambda Z(m)\rceil+4be .
+\end{equation}
+\end{proposition}
+\begin{proof}
+高度 $H_r$ 在 $\mathcal U_r$ 中首次出现于时刻 $v_r$。当 $r\ge1$ 时这正是首个反射分块的起点，$r=0$ 时则为时刻零。在 $\mathcal V_{r+1}$ 中，首个能达到 $H_r+j$ 的分块为 $\mathcal U_r+j$，由此得到首次到达公式。
+
+在 $\mathcal V_{r+1}$ 中，全部零点均来自首个 $\mathcal U_r$ 副本。反射字 $\mathcal V_{r+1}^*$ 没有零点。因此若 $\Zc_r$ 为 $\mathcal U_r$ 中零点的有序表，则 $\Zc_{r+1}$ 依次由下列各表连接而成
+\[
+ \Zc_r,\quad 2v_{r+1}+\Zc_r,\quad\ldots,\quad 2b v_{r+1}+\Zc_r.
+\]
+从 $\Zc_0=(0)$ 出发，结合 $P_i$ 递推式的两个特征根 $\beta,-\alpha$ 即得式 \eqref{eq:digits}。最后，$w_{i+1}-\lambda w_i=4b\lambda^{-i}$。故当 $m>0$ 时，将其所有数位向高位移动一位得到
+\[
+ 0<Z(Dm)-\lambda Z(m)<\frac{4b^2}{\lambda-1}<1.
+\]
+平移后的零点即为上整值。$m=0$ 时显然，末位的贡献由 $w_1=4b$ 给出。
+\end{proof}
+
+\subsection{三个 OEIS 条目的特例}
+取 $b=1$，首次到达 $2r$ 和 $2r+1$ 的时刻依次为 $P_{2r}$ 和 $P_{2r}+P_{2r+1}$。将两列交织并略去高度零，得到
+\[
+ 1,\ 2,\ 7,\ 12,\ 41,\ 70,\ 239,\ 408,\ldots .
+\]
+由佩尔数递推，这些时刻满足 $a_{2r}=2a_{2r-1}-a_{2r-2}$ 和 $a_{2r+1}=4a_{2r}-a_{2r-1}$，其中 $a_0=0$。这正是 Song 对游走 A348295 所提出的 A084068。又因 $P_{2i}/2$ 的首两项为 $0,1$ 且满足 $x_{i+2}=6x_{i+1}-x_i$，它就是 A001109。故式 \eqref{eq:digits} 给出 A348299 的二进制公式，该数列第 $n$ 项为 $Z(n-1)$。每个零点都能被四整除，式 \eqref{eq:ceiling} 给出猜想中乘数为 $3+2\sqrt2$ 的递推。由定理~\ref{th:ratio}，游走无穷多次到达每个非负整数高度。
+
+\section{精确周期因子及其极值}
+令 $E_0,E_1,\ldots$ 为独立且均匀分布在 $\{0,\ldots,b\}$ 上的数位。定义
+\[
+ X=\sum_{i\ge0}E_i\lambda^{-i},\qquad F(x)=\Prb(X\le x).
+\]
+其支集包含于 $[0,B]$。以任一数位的权重为单位，后续各位的贡献至多为 $b/(\lambda-1)<1$，因此不同数位串按字典序排列，编码为单射。每个单独数位串的概率为零，故 $F$ 连续。
+
+\subsection{精确耦合}
+对任意正整数 $J$，将前 $J$ 个数位逆序，置 $Z_J=\sum_{i=1}^J E_{J-i}w_i$。该变量均匀分布在最初 $D^J$ 个零点上。利用此二次单位的恒等式，得到
+\begin{align*}
+ 0\le \frac{\lambda^J X}s-Z_J
+ &=\frac1s\left(\sum_{i=1}^J E_{J-i}\lambda^{-i}
+              +\sum_{i\ge J} E_i\lambda^{J-i}\right)\\
+ &< \frac{b(\lambda+1)}{s(\lambda-1)}=1 .
+\end{align*}
+因此恰有 $Z_J=\lfloor\lambda^J X/s\rfloor$。若 $\lambda^J\ge sN$，则下一个零点 $w_{J+1}$ 超过 $N$，由连续性和整数截止条件得
+\begin{equation}\label{eq:F}
+ C_0(N)=D^J\Prb(Z_J<N)=D^J F(sN/\lambda^J).
+\end{equation}
+取 $J=\lceil\log_\lambda(sN)\rceil$ 即得式 \eqref{eq:profile}，其中
+\[
+ \Phi(t)=\frac{F(\lambda^{t-\lceil t\rceil})}{(\lambda^{t-\lceil t\rceil})^\delta}.
+\]
+对首位数作条件分解，得 $0\le x\le1$ 时 $F(x)=F(\lambda x)/D$，其中端点处由连续性成立。因此周期函数的两端取值相接。
+
+\subsection{尖锐界}
+下证在 $[0,B]$ 上有
+\begin{equation}\label{eq:sharp}
+ x^\delta/D\le F(x)\le(x/B)^\delta.
+\end{equation}
+对支集中的点 $x=\sum_{i\ge0}e_i\lambda^{-i}$，按字典序计数得 $F(x)=\sum_{i\ge0}e_i D^{-i-1}$。记 $p=1/\delta>1$。则
+\[
+ x=\sum_{i\ge0} e_i D^{-pi}
+ \le\left(\sum_{i\ge0}e_iD^{-i}\right)^p=(DF(x))^p ,
+\]
+这给出第一个不等式。对于第二个不等式，先逐次给有限数位串添加首位，证明 $x\ge BF(x)^p$，再取极限。若尾串的值为 $x'$ 且 $F(x')=y$，在前面添加 $j$ 得 $x=j+x'/\lambda$ 和 $F(x)=(j+y)/D$。归纳步骤来自
+\[
+ (j+y)^p-y^p\le (j+1)^p-1
+ \le \frac{j}{b}(D^p-1)=\frac{j\lambda}{B}.
+\]
+第一个界利用 $y\le1$，第二个界利用关于 $j$ 的函数在 $[0,b]$ 上的凸性。归纳由全零串开始。在支集的间隙内 $F$ 为常数，故由两端的界即得式 \eqref{eq:sharp}。
+
+下界在 $x=1$ 处取等，上界在 $x=B/\lambda=b/(\lambda-1)$ 处取等，此处 $F(x)=1/D$。两点均在 $[1/\lambda,1]$ 内。令 $j\to\infty$ 并取最接近 $\lambda^{j+t}/s$ 的整数 $N$，可知 $\log_\lambda(sN)$ 的小数部分在圆周上以任意相位为聚点。因此两个极值都可逼近。结合式 \eqref{eq:profile} 和定理~\ref{th:ratio} 即证定理~\ref{th:profile}。
+\hfill$\square$
+
+\section{有限范围的精确核对}
+程序 \texttt{pellwalk.py} 按整数恒等式 $\lfloor n\alpha\rfloor=\lfloor\sqrt{(b^2+1)n^2}\rfloor-bn$ 计算每一步。对表~\ref{tab:sample} 中每个 $b$，程序枚举前一百万项，逐个核对命题~\ref{pr:zeros} 中的首次到达时刻与零点，并将每个以 $u_r$ 或 $v_r$ 为截止时刻的完整高度分布与式 \eqref{eq:gen} 导出的递推结果比较。四次枚举中，非空完整分布的个数依次为 $16,10,8,6$。文件 \texttt{pellwalk.csv} 还列出较短的前缀。所有核对均不使用浮点近似。
+\begin{table}[htbp]
+\centering
+\caption{在 $0\le n<10^6$ 内的各高度访问次数及到达的最高高度。}\label{tab:sample}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$ & $C_0$ & $C_1$ & $C_2$ & $C_3$ & $C_4$ & $\max S$\\
+\midrule
+1 & 192 & 1568 & 6752 & 20016 & 45232 & 16\\
+2 & 162 & 1080 & 3915 & 10383 & 22345 & 20\\
+3 & 128 & 768 & 2496 & 5952 & 11784 & 24\\
+5 & 180 & 924 & 2504 & 4984 & 8370 & 30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section*{研究贡献与评议状态}
+杨质文发起研究并要求公开发布。选题、推导与复核、撰稿、编程和计算均由 OpenAI 语言模型完成。本稿未经独立同行评议，文献检索范围有限，不作首创性声明。
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{oeis} J. Song, B. Cloitre and contributors. The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A348295}, \url{https://oeis.org/A348299}, \url{https://oeis.org/A084068}, \url{https://oeis.org/A001109}.
+\bibitem{bruin} H. Bruin and R. Fokkink. On the records and zeros of a deterministic random walk. \emph{Adv. Appl. Math.} \textbf{172} (2026), 102963. \url{https://doi.org/10.1016/j.aam.2025.102963}. Theorem numbers refer to \url{https://arxiv.org/abs/2503.11734v2}.
+\bibitem{adam} T. Adamczewski. OEIS Open: How many conjectures can language models turn into theorems? Preprint (2026), Appendix A, p.~16. \url{https://arxiv.org/abs/2608.11941v2}.
+\bibitem{fokkink} R. Fokkink. On the automaticity of zeros of deterministic random walks. Preprint (2026). \url{https://arxiv.org/abs/2612.33655v2}.
+\bibitem{aaron} J. Aaronson, M. Bromberg and H. Nakada. Discrepancy skew products and affine random walks. \emph{Israel J. Math.} \textbf{221} (2017), 973--1010. \url{https://arxiv.org/abs/1603.07233v5}.
+\bibitem{sarig} D. Dolgopyat and O. Sarig. Generic points on the staircase and irregularities in uniform distribution. Preprint (2026). \url{https://arxiv.org/abs/2609.33590v1}.
+\end{thebibliography}
+\end{document}
